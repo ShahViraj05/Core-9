@@ -146,7 +146,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .coll{position:relative;display:grid;grid-template-rows:auto auto;text-align:start;padding:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .coll .im{position:relative;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#e3e6ea 75%)}
 .coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.coll .spr{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .4s}.coll .spr.on{opacity:1}.coll .spr.on~img,.coll img:has(+.spr.on){opacity:0}
+.coll .spr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.coll .spr.on{opacity:1}.coll .spr.on~img,.coll img:has(+.spr.on){opacity:0}
 .coll img.ok{opacity:1}@media(hover:hover) and (pointer:fine){.coll:hover img{transform:scale(1.04)}}
 .coll .tx{display:flex;align-items:center;gap:16px;padding:20px 24px}
 .coll h3{font-size:clamp(28px,3vw,36px)}
@@ -224,6 +224,7 @@ select.field{font-weight:600}
 .price{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .unit{font-size:16px;color:var(--mute)}
 .cb .btn{margin-top:12px;width:100%;min-height:54px}
+.cadd{display:grid;gap:8px;margin-top:12px}.cadd .btn{margin-top:0}.cadd .qty{display:flex;width:100%;border-radius:12px}.cadd .qty button{flex:none;width:52px;height:46px}.cadd .qty input{flex:1;min-width:0;width:auto;height:46px}
 .empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:22px}
 @media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tabs{grid-column:1/-1}.tabs button{flex:1;justify-content:center;padding:0 8px}.srch{grid-column:1/-1}}
 @media(max-width:640px){.tools .size{grid-column:1/-1}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px)}.chips::-webkit-scrollbar{display:none}}
@@ -406,7 +407,7 @@ details.more[open] summary::after{content:"−"}
 .specs th{color:var(--mute);font-weight:500;width:40%}
 @media(max-width:860px){.acts{position:sticky;bottom:0;z-index:3;background:#fff;margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(20,24,28,.08)}.acts .wa{min-height:56px}}
 @media(max-width:560px){.acts .btn{padding:0 12px;white-space:nowrap}.acts #pAdd svg{display:none}.qty button{width:46px}.qty input{width:46px}}
-@media(max-width:860px){.pd{grid-template-columns:1fr;min-height:0}.viewer{position:relative;height:48svh}.info{padding:20px}.modal{padding:0;align-items:end}.mbox{border-radius:24px 24px 0 0;max-height:95svh}.gal{margin-inline-end:60px}}
+@media(max-width:860px){.pd{grid-template-columns:1fr;min-height:0}.viewer{position:relative;height:auto;display:flex;flex-direction:column}.vbox{position:relative;inset:auto;height:44svh}.vfoot{position:static;padding:10px 12px;background:var(--pearl);border-top:1px solid var(--line)}.vfoot:empty{display:none}.vfoot{padding:8px 10px;gap:6px;flex-wrap:nowrap}.vb{min-height:40px;padding:0 11px;font-size:14.5px;gap:6px;border-radius:10px}.angle{flex:1;min-width:0;min-height:40px;padding:0 10px;gap:8px;font-size:14.5px;border-radius:10px}.angle input{flex:1;width:auto;min-width:40px}.info{padding:20px}.modal{padding:0;align-items:end}.mbox{border-radius:24px 24px 0 0;max-height:95svh}.gal{margin-inline-end:60px}}
 .done{padding:36px 30px;display:grid;gap:16px;justify-items:center;text-align:center;max-width:560px;margin:0 auto}
 .done .ok{width:84px;height:84px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center}
 .done h2{font-size:32px}
@@ -494,7 +495,7 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
 
 @page{size:A4;margin:0}
 @media print{body.adm .atop,body.adm .toast{display:none!important}#admin{position:static;background:#fff;overflow:visible}.paper{padding:0;display:block}.sc{transform:none!important;margin:0!important}.bill{box-shadow:none;width:210mm;min-height:296mm}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));background:var(--graph);color:#fff;padding:14px 20px;border-radius:16px;z-index:80;font-weight:700;font-size:17px;transition:transform .35s;display:flex;gap:16px;align-items:center;max-width:calc(100% - 24px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));background:var(--graph);color:#fff;padding:14px 20px;border-radius:16px;z-index:80;font-weight:700;font-size:17px;transition:transform .35s;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100% - 24px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .toast.on{transform:translate(-50%,0)}
 .toast button{border:0;background:var(--gold);color:#1d2125;font-weight:800;border-radius:10px;min-height:44px;padding:0 14px;flex:none}
 </style>
@@ -804,7 +805,7 @@ function card(p) {
     <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}<span class="badge ${p.real ? 'gold' : ''}">${p.real ? p.v.length + ' ' + esc(t('sizes')) : esc(t('sample'))}</span><span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
     <div class="cb"><h3><button data-open="${p.id}">${esc(tr(p.n))}</button></h3><span class="m">${esc(tr(p.sub))}</span>
       <div class="pr">${priceHTML(p)}<span class="unit">/ ${esc(unit(p))}</span></div>
-      ${many ? `<button class="btn" data-open="${p.id}">${esc(t('select'))}</button>` : `<button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>`}
+      ${many ? `<button class="btn" data-open="${p.id}">${esc(t('select'))}</button>` : `<div class="cadd"><div class="qty"><button data-cardq="-1" aria-label="Less">−</button><input class="cq" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button data-cardq="1" aria-label="More">+</button></div><button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>`}
     </div></article>`;
 }
 // ---------- product finder: pick the job, see the right product ----------
@@ -842,7 +843,8 @@ $('#size').addEventListener('change', e => { st.size = e.target.value; render();
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); st.cat = c.dataset.cat; st.size = ''; st.fin = ''; render(); goShop(); return; }
   const o = e.target.closest('[data-open]'); if (o) { location.hash = 'p-' + o.dataset.open; return; }
-  const a = e.target.closest('[data-add]'); if (a) { const now = Date.now(); if (a.dataset.add === lastAdd[0] && now - lastAdd[1] < 700) return; lastAdd = [a.dataset.add, now]; const p = byId[a.dataset.add]; addToCart(p.id, p.v[0].s, 1); return; }
+  const a = e.target.closest('[data-add]'); if (a) { const now = Date.now(); if (a.dataset.add === lastAdd[0] && now - lastAdd[1] < 700) return; lastAdd = [a.dataset.add, now]; const p = byId[a.dataset.add], qi = a.closest('.cadd')?.querySelector('.cq'), n = Math.max(1, Math.floor(+qi?.value) || 1); addToCart(p.id, p.v[0].s, n); if (qi) qi.value = 1; return; }
+  const cq = e.target.closest('[data-cardq]'); if (cq) { const qi = cq.parentElement.querySelector('.cq'); qi.value = Math.max(1, (Math.floor(+qi.value) || 1) + +cq.dataset.cardq); return; }
   if (e.target.closest('[data-reset]')) { Object.assign(st, {q:'', size:'', fin:'', cat:''}); $('#q').value = ''; render(); }
 });
 
@@ -875,7 +877,7 @@ function vnote() { const p = byId[cur.id], v = p.v.find(x => x.s === cur.s); ret
 function vfoot() {
   const p = byId[cur.id], hinge = ['butt', 'piano', 'glass'].includes(p.model.type), a = $('#ang')?.value || (p.model.type === 'glass' ? 120 : 150);
   $('#vnote').textContent = vnote();
-  $('#vfoot').innerHTML = `<button class="vb" id="spin" aria-pressed="${$('#spin')?.getAttribute('aria-pressed') ?? 'true'}"><svg width="18" height="18"><use href="#i-touch"/></svg>${esc(t('rotate'))}</button><button class="vb" id="resetV">${esc(t('reset'))}</button>
+  $('#vfoot').innerHTML = `<button class="vb" id="resetV">${esc(t('reset'))}</button>
     ${hinge ? `<label class="angle">${esc(t('open'))}<input type="range" id="ang" min="20" max="180" value="${a}" aria-label="${esc(t('open'))}"><span id="angOut">${a}°</span></label>` : ''}`;
 }
 function openProduct(id) {
@@ -1476,34 +1478,50 @@ async function shot(make, {w = STILL, h = STILL, rot = [0, 0, 0], dir = [0, .5, 
   await new Promise(r => setTimeout(r, 0));
   return url;
 }
-// a row of pieces, each turning on its own axis: N frames drawn once into one sheet, then played like a flip-book
-async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], cols = 6, rows = 5, fit = 'h', tilt = 0} = {}) {
+// category cards: a tidy row of pieces in live 3D, drawn only while the card is on screen.
+// One shared renderer paints both cards; a phone that cannot keep up keeps the still picture.
+const LIVE = [];
+async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', tilt = 0, swing = 0, spin = .5} = {}) {
   if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
-  const fw = FINE ? 720 : 640, fh = Math.round(fw * 11 / 16), N = cols * rows, row = new THREE.Group(), spins = [];
+  const row = new THREE.Group(), spins = [];
   makers.forEach((mk, i) => {
     const o = mk(), inner = new THREE.Group(), sp = new THREE.Group(); inner.add(o); inner.updateMatrixWorld(true);
     const bb = new THREE.Box3(); inner.traverseVisible(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } });
-    const c = bb.getCenter(new THREE.Vector3()), h = bb.max.y - bb.min.y;
+    const c = bb.getCenter(new THREE.Vector3()), h = bb.max.y - bb.min.y, sz = bb.getSize(new THREE.Vector3());
     o.position.x -= c.x; o.position.z -= c.z; o.position.y -= bb.min.y;      // stand every piece on the same line, centred on its own axis
-    const sz = bb.getSize(new THREE.Vector3()); inner.scale.setScalar(1 / (fit === 'h' ? h : Math.max(sz.x, sz.y, sz.z))); sp.add(inner); const tl = new THREE.Group(); tl.add(sp); tl.rotation.z = tilt; tl.position.x = (i - (makers.length - 1) / 2) * gap; row.add(tl); spins.push(sp);
+    inner.scale.setScalar(1 / (fit === 'h' ? h : Math.max(sz.x, sz.y, sz.z)));
+    sp.add(inner); const tl = new THREE.Group(); tl.add(sp); tl.rotation.z = tilt; tl.position.x = (i - (makers.length - 1) / 2) * gap; row.add(tl); spins.push(sp);
   });
-  const w = place(row, [0, 0, 0], T.S); T.S.scene.add(w); const op = T.S.ground.material.opacity; T.S.ground.material.opacity = .2;
-  T.r.setPixelRatio(1); T.r.setSize(fw, fh, false); frame(T.cam, fw / fh, dir, k);
-  const sheet = document.createElement('canvas'); sheet.width = fw * cols; sheet.height = fh * rows; const x = sheet.getContext('2d');
-  for (let i = 0; i < N; i++) {
-    spins.forEach((s, j) => s.rotation.y = i / N * Math.PI * 2 + .5);
-    T.r.render(T.S.scene, T.cam); x.drawImage(T.r.domElement, (i % cols) * fw, Math.floor(i / cols) * fh);
-    if (!i) SHOP.setImg(key, 0, await new Promise(res => T.r.domElement.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .92)));
-    if (i % 6 === 5) await new Promise(r => setTimeout(r, 0));
-  }
-  T.S.scene.remove(w); dispose(w); T.S.ground.material.opacity = op;
-  const url = await new Promise(res => sheet.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .9));
-  const im = document.querySelector(`img[data-k="${key}"]`), el = document.createElement('div'); el.className = 'spr';
-  el.style.cssText = `background-image:url(${url});background-size:${cols * 100}% ${rows * 100}%`; im.after(el);
-  const pre = new Image(); pre.onload = () => { el.classList.add('on'); let i = 0, seen = false;
-    new IntersectionObserver(e => seen = e[0].isIntersecting).observe(el);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!seen || document.hidden) return; i = (i + 1) % N; el.style.backgroundPosition = `${(i % cols) / (cols - 1) * 100}% ${Math.floor(i / cols) / (rows - 1) * 100}%`; }, 110);
-  }; pre.src = url;
+  const w = place(row, [0, 0, 0], T.S), gy = T.S.ground.position.y, im = document.querySelector(`img[data-k="${key}"]`), box = im.parentElement;
+  const cv = document.createElement('canvas'); cv.className = 'spr'; im.after(cv);
+  const c = {key, w, row, spins, gy, dir, k, swing, spin, cv, x:cv.getContext('2d'), box, seen:false, first:true};
+  new IntersectionObserver(e => { c.seen = e[0].isIntersecting; if (c.seen) liveLoop(); }, {rootMargin:'80px'}).observe(box);
+  paint(c, 0);
+  SHOP.setImg(key, 0, await new Promise(res => cv.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .92)));
+  LIVE.push(c);
+}
+function paint(c, t) {
+  const d = Math.min(devicePixelRatio, 2), W = Math.round(c.box.clientWidth * d) || 640, H = Math.round(c.box.clientHeight * d) || 440;
+  if (c.cv.width !== W || c.cv.height !== H) { c.cv.width = W; c.cv.height = H; }
+  c.spins.forEach(s => s.rotation.y = .5 + t * c.spin); c.row.rotation.y = Math.sin(t * .7) * c.swing;
+  const op = T.S.ground.material.opacity; T.S.ground.material.opacity = .2; T.S.ground.position.y = c.gy;
+  T.S.scene.add(c.w); T.r.setPixelRatio(1); T.r.setSize(W, H, false); frame(T.cam, W / H, c.dir, c.k); T.r.render(T.S.scene, T.cam); T.S.scene.remove(c.w);
+  T.S.ground.material.opacity = op;
+  c.x.clearRect(0, 0, W, H); c.x.drawImage(T.r.domElement, 0, 0);
+}
+let liveOn = false, liveOff = false, slow = 0, frames = 0;
+function liveLoop() {
+  if (liveOn || liveOff || reduce || !LIVE.ready) return; liveOn = true;
+  const t0 = performance.now(); let last = t0;
+  const step = now => {
+    const vis = LIVE.filter(c => c.seen);
+    if (!vis.length || document.hidden || document.body.classList.contains('adm')) { liveOn = false; return; }
+    const a = performance.now(); for (const c of vis) { paint(c, now / 1000); c.cv.classList.add('on'); }
+    const cost = performance.now() - a; frames++; if (cost > 40) slow++;
+    if (frames === 40 && slow > 20 && !window.__forceLive) { liveOff = true; liveOn = false; LIVE.forEach(c => c.cv.classList.remove('on')); return; }   // too slow: go back to the still picture
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 const POSE = {
   screw:[[[.2, .5, -1.0], [0, .55, 1]], [[-.15, 2.2, -1.25], [.3, .3, 1]]],
@@ -1535,17 +1553,6 @@ async function stills() {
     const ps = POSE[p.model.type];
     for (let i = 0; i < (FINE ? 2 : 1); i++) SHOP.setImg(p.id, i, await shot(() => build({...p.model, angle:i ? 95 : undefined}, v).obj, {rot:ps[i][0], dir:ps[i][1], k:p.model.type === 'screw' ? .82 : .95}));
   }
-  // category pictures: one tidy row, every piece turning together
-  await turn('collScrews', [
-    () => screw({len:50, gauge:10, head:'csk'}).obj,
-    () => screw({len:50, gauge:10, head:'pan'}).obj,
-    () => screw({len:50, gauge:8, head:'bugle', fin:'black', fine:true}).obj,
-    () => screw({len:50, gauge:10, head:'hex', fin:'zinc', tip:'drill'}).obj
-  ], {gap:.36, k:.78, dir:[0, .22, 1], tilt:-.3});
-  await turn('collHinges', [
-    () => butt({fin:'stainless', angle:120}).obj,
-    () => butt({fin:'brass', angle:120}).obj
-  ], {gap:1.05, k:.84, dir:[0, .3, 1], fit:'r'});
   const anchors = [];
   SHOP.setImg('lineup', 0, await shot(() => {
     const g = new THREE.Group(); let x = 0;
@@ -1555,6 +1562,17 @@ async function stills() {
     }
     return g;
   }, {w:1600, h:1000, dir:[0, .1, 1], k:.66, labels:anchors}));
+  await turn('collScrews', [
+    () => screw({len:50, gauge:10, head:'csk'}).obj,
+    () => screw({len:50, gauge:10, head:'pan'}).obj,
+    () => screw({len:50, gauge:8, head:'bugle', fin:'black', fine:true}).obj,
+    () => screw({len:50, gauge:10, head:'hex', fin:'zinc', tip:'drill'}).obj
+  ], {gap:.36, k:.8, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
+  await turn('collHinges', [
+    () => butt({fin:'stainless', angle:120}).obj,
+    () => butt({fin:'brass', angle:120}).obj
+  ], {gap:1.05, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
+  LIVE.ready = true; liveLoop();
 }
 
 // ---------- hero ----------
@@ -1618,7 +1636,7 @@ function viewInit() {
   V.canvas = document.createElement('canvas'); V.r = renderer(V.canvas); V.S = studio(V.r);
   V.r.setPixelRatio(Math.min(devicePixelRatio, FINE ? 2 : 1.5));
   V.cam = new THREE.PerspectiveCamera(28, 1, .05, 100);
-  V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9});
+  V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9}); V.ctl.addEventListener('start', () => V.ctl.autoRotate = false);   // stops turning by itself once the customer touches it
   V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
 }
 const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0]};
@@ -1641,7 +1659,7 @@ window.SE3D = {
   update(p, v) { if (V.on) setModel(p, v, false); },
   angle(a) { V.angle = a; V.api?.setAngle?.(a); },
   spin(on) { V.ctl.autoRotate = on; },
-  reset() { V.ctl.reset(); },
+  reset() { V.ctl.reset(); V.ctl.autoRotate = !reduce; },
   stop() { V.on = false; if (V.canvas?.parentElement) { V.ro.unobserve(V.canvas.parentElement); V.canvas.remove(); } }
 };
 try { hero(); } catch (e) { console.warn(e); }
