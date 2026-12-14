@@ -92,7 +92,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .cta .btn{min-height:62px;padding:0 30px;font-size:19px}
 .stage{position:relative;height:100%;min-height:440px}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-.tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .6s;will-change:transform}
+.tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .3s;will-change:transform}
 .tag em{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 5px rgba(163,116,42,.2);flex:none}
 .tag.on{opacity:1}
@@ -1469,7 +1469,8 @@ function hero() {
   comp.add(tilt, hi.obj, pan.obj);
   const w = place(comp, [0, -.25, 0], S, .08);
   const root = new THREE.Group(); root.add(w); S.scene.add(root);
-  const tags = [[sc.anchor, document.getElementById('tag0')], [hi.anchor, document.getElementById('tag1')]];
+  const tags = [[sc.anchor, document.getElementById('tag0'), hi.obj], [hi.anchor, document.getElementById('tag1'), null]];
+  const ray = new THREE.Raycaster(), dirV = new THREE.Vector3(); let fr = 0;
   let vis = true, W = 1, H = 1, mx = 0, my = 0, tx = 0, ty = 0, wide = true;
   const size = () => {
     W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false);
@@ -1489,11 +1490,18 @@ function hero() {
       root.rotation.y = tx * .28 + (reduce ? 0 : t * .45); root.rotation.x = ty * .1;
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
       r.render(S.scene, cam);
-      for (const [a, el] of tags) {
-        a.getWorldPosition(v); v.project(cam);
+      fr++;
+      for (const tg of tags) {
+        const [a, el, occ] = tg;
+        a.getWorldPosition(v);
+        if (occ && fr % 4 === 0) {   // hide a label while its part is behind the hinge
+          const dist = dirV.copy(v).sub(cam.position).length(); ray.set(cam.position, dirV.normalize());
+          const hit = ray.intersectObject(occ, true)[0]; tg[3] = !!hit && hit.distance < dist - .03;
+        }
+        v.project(cam);
         const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H;
         el.style.transform = `translate(${x - 5 + box.offsetLeft}px,${y - el.offsetHeight / 2 + box.offsetTop}px)`;
-        el.classList.toggle('on', wide && v.z < 1);
+        el.classList.toggle('on', wide && v.z < 1 && !tg[3]);
       }
       requestAnimationFrame(step);
     };
