@@ -48,11 +48,10 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 header{position:sticky;top:0;z-index:30;background:rgba(246,246,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:20px;height:80px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.logo b{display:flex;align-items:center;font:400 25px/1 Michroma,Manrope,sans-serif;letter-spacing:.02em;transform:skewX(-12deg);transform-origin:left bottom;padding-bottom:2px;-webkit-text-stroke:.085em #a3742a;paint-order:stroke fill;background:linear-gradient(180deg,#7a5216 0%,#c79a4a 45%,#8a5f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{display:flex;align-items:baseline;font:400 25px/1 Michroma,Manrope,sans-serif;letter-spacing:.02em;transform:skewX(-12deg);transform-origin:left bottom;padding-bottom:2px;-webkit-text-stroke:.085em #a3742a;paint-order:stroke fill;background:linear-gradient(180deg,#7a5216 0%,#c79a4a 45%,#8a5f1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo b em{font-style:normal}
 .logo b sup{font:700 9px Manrope,sans-serif;-webkit-text-stroke:0;color:#8a5f1c;align-self:flex-start;margin-left:3px;letter-spacing:0}
-.logo .nut{display:inline-block;width:.98em;height:.98em;margin:0 .03em;flex:none;-webkit-text-stroke:0}
-.logo .nut svg{width:100%;height:100%;display:block}
+.logo .nut{display:block;flex:none;margin:0 .065em -.055em .05em;-webkit-text-stroke:0}
 .logo small{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-weight:500}
 nav.main{display:flex;gap:6px;margin-inline-start:auto}
 nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px;border-radius:10px;color:var(--ink)}
@@ -70,7 +69,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 </style>
 <header id="hdr">
   <div class="wrap hd">
-    <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg  viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="hna" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="hnb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#555a61"/></linearGradient></defs><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="url(#hna)"/><path d="M20 5.2l12.8 7.4v14.8L20 34.8 7.2 27.4V12.6z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/><circle cx="20" cy="20" r="8" fill="url(#hnb)"/><circle cx="20" cy="20" r="6.4" fill="#f6f6f4"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
+    <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;" aria-hidden="true"><defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#hn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
     <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#guide" data-t="guide">Size guide</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
     <div class="lang lang1" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button><button data-l="gu" aria-pressed="false" lang="gu">ગુ</button></div>
     <a class="chat" id="chatLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22"><use href="#i-wa"/></svg><span data-t="chat">Chat</span></a>
@@ -395,7 +394,7 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
 .bill{border-top:8px solid #b8893b}
 .bh{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:18px;border-bottom:2px solid #14171a}
 .bb{display:flex;gap:14px;align-items:flex-start}
-.bb b{display:flex;align-items:center;font:400 30px/1.1 Michroma,Manrope,sans-serif;letter-spacing:.02em;transform:skewX(-12deg);transform-origin:left bottom;color:#a3742a;-webkit-text-stroke:.085em #a3742a}
+.bb b{display:flex;align-items:baseline;font:400 30px/1.1 Michroma,Manrope,sans-serif;letter-spacing:.02em;transform:skewX(-12deg);transform-origin:left bottom;color:#a3742a;-webkit-text-stroke:.085em #a3742a}
 .bb b sup{font:700 9px Manrope,sans-serif;-webkit-text-stroke:0;align-self:flex-start;margin-left:3px}
 .bb span{display:block;font-size:15px;font-weight:700;margin-top:4px}
 .bb em{display:block;font-style:normal;font-size:13.5px;color:#8a5f1c;font-weight:700;margin-top:6px}
@@ -979,7 +978,7 @@ function billData(o) {
 function billHTML(o, b, pdf) {
   const dt = new Date(o.t), m = String(o.m || '');
   return `<div class="bill" id="billDoc">
-    <div class="bh"><div class="bb"><div><b class="wm">C${pdf ? 'O' : `<svg width="29" height="29" style="margin:0 2px" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bna" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="bnb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#555a61"/></linearGradient></defs><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="url(#bna)"/><path d="M20 5.2l12.8 7.4v14.8L20 34.8 7.2 27.4V12.6z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/><circle cx="20" cy="20" r="8" fill="url(#bnb)"/><circle cx="20" cy="20" r="6.4" fill="#ffffff"/></svg>`}RE-9<sup>TM</sup></b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
+    <div class="bh"><div class="bb"><div><b class="wm">C${pdf ? 'O' : `<svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;margin:0 .065em -.055em .05em;flex:none" aria-hidden="true"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#bn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg>`}RE-9<sup>TM</sup></b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
       <div class="bt"><h2>BILL</h2><div>Bill no: <b>${esc(o.i)}</b></div><div>Date: <b>${dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})}</b></div><div>Time: ${dt.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</div></div></div>
     <div class="from">${esc(SHOP.addr)} · Phone: ${esc(SHOP.phone || 'to be added')}${SHOP.gstin ? ' · GSTIN: ' + esc(SHOP.gstin) : ''}</div>
     <div class="parties">
