@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core-9 by Shah Enterprises</title>
+<meta name="claude:search" content="An online store for a house brand of stainless steel screws and cabinet hinges, shown as realistic 3D metal models. Shoppers pick a size, turn the product in 3D and send the order on WhatsApp, in English, Hindi or Gujarati; the shop opens a printable bill from the message and tracks orders in an order book. Light brushed-metal look with graphite type and brass-gold accents, large text and big buttons, like a premium hardware brand site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Brushed-metal palette from the products: aluminium grey and pearl ground, graphite type, brass gold from Core-9 packaging and brass hinges, WhatsApp green for ordering. Fixed in both themes. */
+:root{color-scheme:light;--bg:#eceef1;--pearl:#f6f6f4;--card:#fff;--ink:#15181c;--mute:#50565e;--line:#d2d6db;--graph:#1d2125;--brass:#a3742a;--wa:#11864a;--metal:linear-gradient(135deg,#fbfbfc 0%,#dfe2e6 36%,#f4f5f6 54%,#c8ccd2 100%);--gold:linear-gradient(135deg,#e6c983 0%,#b8893b 55%,#dcbd78 100%);--font:Manrope,Hind,"Hind Vadodara",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:14px;border:2px solid var(--graph);background:var(--graph);color:#fff;font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s,box-shadow .2s;text-align:center;line-height:1.2}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,24,28,.18)}}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa)}
+.btn svg{flex:none}
+.muted{color:var(--mute)}
+.scroll{overflow-x:auto}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
+  <symbol id="i-screw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 4H9z"/><path d="M10 7v10l2 4 2-4V7"/><path d="M10 10l4-1.5M10 13l4-1.5M10 16l4-1.5"/></symbol>
+  <symbol id="i-hinge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><rect x="10.5" y="3" width="3" height="18" rx="1.5"/><circle cx="6.8" cy="8" r=".9" fill="currentColor"/><circle cx="6.8" cy="16" r=".9" fill="currentColor"/><circle cx="17.2" cy="8" r=".9" fill="currentColor"/><circle cx="17.2" cy="16" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M12 11v7M9 15l3 3 3-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+</svg>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(246,246,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:80px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo b{display:flex;align-items:center;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.nut3d{display:inline-block;width:.86em;height:.86em;margin:0 .02em 0 .03em;position:relative;top:.02em;background-repeat:no-repeat;background-size:30.96em .86em;flex:none}
+.nut3d svg{width:100%;height:100%;display:block;transform:scale(.84)}
+.nut3d.on svg{visibility:hidden}.nut3d.on{animation:nutspin 1.5s steps(36) infinite}
+@media(prefers-reduced-motion:reduce){.nut3d.on{animation:none}}
+@keyframes nutspin{to{background-position:-30.96em 0}}
+.logo small{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-weight:500}
+nav.main{display:flex;gap:6px;margin-inline-start:auto}
+nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px;border-radius:10px;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){nav.main a:hover{background:#fff}}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;flex:none}
+.lang button{border:0;background:none;min-width:48px;height:46px;font-size:16px;font-weight:700;color:var(--mute);padding:0 10px}
+.lang button[aria-pressed=true]{background:var(--graph);color:#fff}
+.chat{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 16px;border-radius:12px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px;flex:none}
+.cartbtn{position:relative;display:flex;align-items:center;gap:10px;height:50px;padding:0 18px;border-radius:12px;border:0;background:var(--graph);color:#fff;font-size:17px;font-weight:700;flex:none}
+.cartbtn i{font-style:normal;background:var(--gold);color:#1d2125;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:15px;font-weight:800;padding:0 7px}
+@media(max-width:1060px){nav.main{display:none}.lang{margin-inline-start:auto}}
+.langbar{display:none}
+@media(max-width:640px){.hd{gap:8px;height:70px}.logo .mark{width:28px}.logo b{font-size:24px}.logo small{font-size:13px}.chat span,.cartbtn span{display:none}.chat{width:50px;padding:0;margin-inline-start:auto}.cartbtn{padding:0 12px}.lang1{display:none}
+.langbar{display:block;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}.langbar .lang{width:100%}.langbar .lang button{flex:1;height:46px;font-size:17px}}
+</style>
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><svg class="mark" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5a4f"/><stop offset=".5" stop-color="#c8231b"/><stop offset="1" stop-color="#8e140e"/></linearGradient><linearGradient id="mk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d110c"/><stop offset="1" stop-color="#e2493f"/></linearGradient></defs><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="url(#mk)"/><path d="M20 5.2l12.8 7.4v14.8L20 34.8 7.2 27.4V12.6z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/><circle cx="20" cy="20" r="8" fill="url(#mk2)"/><circle cx="20" cy="20" r="6.4" fill="#f6f6f4"/></svg><span><b>C<i class="nut3d" id="nut3d"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#4a5058" fill-rule="evenodd" d="M20 1.5 36 10.75v18.5L20 38.5 4 29.25v-18.5zM20 11.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z"/></svg></i>re-9</b><small>by Shah Enterprises</small></span></a>
+    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#guide" data-t="guide">Size guide</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
+    <div class="lang lang1" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button><button data-l="gu" aria-pressed="false" lang="gu">ગુ</button></div>
+    <a class="chat" id="chatLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22"><use href="#i-wa"/></svg><span data-t="chat">Chat</span></a>
+    <button class="cartbtn" id="cartOpen" aria-label="Open cart"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-t="cart">Cart</span><i id="cartCount">0</i></button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 70% at 72% 45%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.018) 1px 3px),var(--metal);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;min-height:min(78svh,720px)}
+.hero .copy{padding-block:48px;position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;font-size:15px;font-weight:600;margin-bottom:22px}
+.pill b{background:var(--gold);color:#1d2125;border-radius:99px;padding:2px 10px;font-size:14px}
+.hero h1{font-size:clamp(42px,4.7vw,66px)}
+.hero h1 span{display:block}
+.hero h1{max-width:9em}
+.hero h1 span{background:linear-gradient(100deg,#8a5f1c,#c79a4a 45%,#8a5f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(19px,1.7vw,21px);color:var(--mute);margin:18px 0 30px;max-width:26em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{min-height:62px;padding:0 30px;font-size:19px}
+.stage{position:relative;height:100%;min-height:440px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .6s;will-change:transform}
+.tag em{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 5px rgba(163,116,42,.2);flex:none}
+.tag.on{opacity:1}
+.hint{display:flex;align-items:center;gap:8px;margin-top:26px;font-size:15px;color:var(--mute)}
+.loading .stage::after{content:"…";position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:var(--mute)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;min-height:0}.stage{order:-1;min-height:0;height:46svh}.hero .copy{padding-block:8px 44px}.tag{display:none}}
+</style>
+<div class="langbar"><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">English</button><button data-l="hi" aria-pressed="false" lang="hi">हिंदी</button><button data-l="gu" aria-pressed="false" lang="gu">ગુજરાતી</button></div></div>
+<section class="hero loading" id="top">
+  <div class="wrap in">
+    <div class="copy">
+      <div class="pill"><b>Core-9</b><span>by Shah Enterprises</span></div>
+      <h1 id="h1"><span>Perfection</span> at the core.</h1>
+      <p data-t="hero_sub">Precision-made stainless screws and hinges that hold strong for years and finish every interior beautifully.</p>
+      <div class="cta"><a class="btn" href="#shop" data-cat="screws"><svg width="26" height="26"><use href="#i-screw"/></svg><span data-t="screws">Screws</span></a><a class="btn ghost" href="#shop" data-cat="hinges"><svg width="26" height="26"><use href="#i-hinge"/></svg><span data-t="hinges">Hinges</span></a></div>
+      <div class="hint"><svg width="22" height="22"><use href="#i-touch"/></svg><span data-t="hint">Every product can be turned in 3D</span></div>
+    </div>
+    <div class="stage" id="heroStage"></div>
+  </div>
+  <span class="tag" id="tag0"><em data-t="tag0">Stainless CSK screw</em></span>
+  <span class="tag" id="tag1"><em data-t="tag1">Stainless butt hinge</em></span>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-1px;padding-block:28px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1;background:linear-gradient(100deg,#8a5f1c,#b98b3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts span{font-size:16px;color:var(--mute);font-weight:500}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:25px}.facts div{padding:16px}}
+</style>
+<div class="wrap"><div class="facts">
+  <div><b>122</b><span data-t="f1">screw sizes</span></div>
+  <div><b>No. 4–14</b><span data-t="f2">screw thickness</span></div>
+  <div><b>6</b><span data-t="f3">types of hinges</span></div>
+  <div><b>3D</b><span data-t="f4">view of every product</span></div>
+</div></div>
+
+<style>
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px;margin-bottom:28px}
+.sh h2{font-size:clamp(32px,4vw,48px)}
+.sh p{margin:0;font-size:18px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.coll{position:relative;display:grid;grid-template-rows:auto auto;text-align:start;padding:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.coll .im{position:relative;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#e3e6ea 75%)}
+.coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.coll img.ok{opacity:1}@media(hover:hover) and (pointer:fine){.coll:hover img{transform:scale(1.04)}}
+.coll .tx{display:flex;align-items:center;gap:16px;padding:20px 24px}
+.coll h3{font-size:clamp(28px,3vw,36px)}
+.coll .tx div span{display:block;color:var(--mute);font-size:17px;margin-top:2px}
+.coll .tx .go{margin-inline-start:auto;width:56px;height:56px;border-radius:50%;background:var(--graph);color:#fff;display:grid;place-items:center;flex:none;transition:background .2s}
+.coll .go svg{display:block}
+@media(hover:hover) and (pointer:fine){.coll:hover .go{background:var(--brass)}}
+.ld{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.06),transparent 70%);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="collections" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><h2 data-t="coll_title">Shop by category</h2></div>
+    <div class="cols">
+      <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Soft-close, butt, piano and glass</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+    </div>
+  </div>
+</section>
+
+<style>
+#shop{background:var(--pearl);border-block:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:auto minmax(0,1fr) 220px;gap:12px;margin-bottom:14px}
+.tabs{display:flex;padding:5px;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.tabs button{border:0;background:none;padding:0 22px;min-height:50px;border-radius:12px;font-size:18px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--graph);color:#fff}
+.srch{position:relative}
+.srch svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.field{width:100%;height:62px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:0 18px;font-size:18px}
+.srch .field{padding-left:52px}
+select.field{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:26px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:600}
+.chip i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chip[aria-pressed=true]{border-color:var(--graph);background:var(--graph);color:#fff}
+.count{margin-inline-start:auto;font-size:16px;color:var(--mute);font-weight:600;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(20,24,28,.1)}}
+.ph{position:relative;aspect-ratio:1;border:0;padding:0;width:100%;display:block;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#e6e9ec 72%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ph img:not(.ok){opacity:0}.ph img.b{opacity:0}
+@media(hover:hover) and (pointer:fine){.card:hover .ph img.b.ok{opacity:1}.card:hover .ph img.a.ok.has2{opacity:0}.card:hover .ph img{transform:scale(1.04)}}
+.badge{position:absolute;left:12px;top:12px;font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mute)}
+.badge.gold{background:var(--gold);border:0;color:#1d2125}
+.v3d{position:absolute;right:12px;top:12px;height:34px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.9);border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cb h3{font-size:21px;font-weight:800;line-height:1.2}
+.cb h3 button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:44px;width:100%}.cb h3 button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.cb .m{font-size:16px;color:var(--mute)}
+.pr{margin-top:auto;padding-top:12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.price{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.unit{font-size:16px;color:var(--mute)}
+.cb .btn{margin-top:12px;width:100%;min-height:54px}
+.empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:22px}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tabs{grid-column:1/-1}.tabs button{flex:1;justify-content:center;padding:0 8px}.srch{grid-column:1/-1}}
+@media(max-width:640px){.tools .size{grid-column:1/-1}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,40px));padding-inline:clamp(16px,4vw,40px)}.chips::-webkit-scrollbar{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:12px}.cb h3{font-size:17px}.cb .m{font-size:14.5px}.price{font-size:22px}.unit{font-size:14px}.cb .btn{font-size:16px;min-height:50px;padding:0 10px}.v3d{display:none}.badge{font-size:13px;left:8px;top:8px;padding:3px 9px}}
+</style>
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sh"><h2 data-t="all_products">All products</h2><p data-t="gst">Prices include GST</p></div>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Category"><button data-c="" aria-pressed="true" data-t="all">All</button><button data-c="screws" aria-pressed="false"><svg width="22" height="22"><use href="#i-screw"/></svg><span data-t="screws">Screws</span></button><button data-c="hinges" aria-pressed="false"><svg width="22" height="22"><use href="#i-hinge"/></svg><span data-t="hinges">Hinges</span></button></div>
+      <label class="srch"><svg width="22" height="22"><use href="#i-search"/></svg><input class="field" id="q" type="search" placeholder="Search, e.g. 25×8" aria-label="Search products"></label>
+      <select class="field size" id="size" aria-label="Size"></select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.lineup{position:relative;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#fff,#e2e5e9 75%);border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
+.lineup img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}.lineup img.ok{opacity:1}
+.bars{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.bars h3{font-size:24px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:4.4em minmax(0,1fr) 4.6em;gap:14px;align-items:center;font-size:17px;font-weight:600}
+.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#9aa0a7,#d9dce0 60%,#a9aeb5)}
+.bar b{text-align:end;font-weight:700}
+.eg{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px;font-size:19px}
+.eg b{font-size:30px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+@media(max-width:860px){.guide{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="guide">
+  <div class="wrap">
+    <div class="sh"><h2 data-t="guide_title">Understand screw size</h2></div>
+    <div class="eg"><b>25 × 8</b><span data-t="guide_eg">= 25 mm long, No. 8 thick (about 4.2 mm)</span></div>
+    <div class="guide">
+      <div class="lineup"><span class="ld"></span><img id="lineupImg" alt="Core-9 CSK screws in six sizes at true relative scale: 13 × 4, 25 × 6, 38 × 8, 50 × 10, 75 × 12, 125 × 14"></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#bulk{background:linear-gradient(135deg,#23272c,#16191d);color:#fff}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+#bulk h2{font-size:clamp(32px,4vw,46px)}
+.bulkp{font-size:20px;line-height:1.6;color:#d5d8dc;margin:18px 0 26px;max-width:26em}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 20px;font-size:19px;font-weight:600}
+.tier b{font-size:24px;font-weight:800;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps{display:grid;gap:12px;margin-top:22px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;font-size:19px;font-weight:600}
+.step span{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#1d2125;display:grid;place-items:center}
+@media(max-width:860px){.bk{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="sec" id="bulk">
+  <div class="wrap bk">
+    <div>
+      <h2 data-t="bulk_title">Buying in bulk?</h2>
+      <p class="bulkp" data-t="bulk_sub">Need many boxes for a site or a shop? Send us your list. We will reply with the best price.</p>
+      <a class="btn wa" id="bulkLink" href="#" target="_blank" rel="noopener"><svg width="24" height="24"><use href="#i-wa"/></svg><span data-t="bulk_btn">Ask bulk price on WhatsApp</span></a>
+    </div>
+    <div>
+      <h2 data-t="how_title">How to order</h2>
+      <div class="steps">
+        <div class="step"><span><svg width="28" height="28"><use href="#i-screw"/></svg></span><div data-t="s1">Choose product and size</div></div>
+        <div class="step"><span><svg width="28" height="28"><use href="#i-cart"/></svg></span><div data-t="s2">Add to cart</div></div>
+        <div class="step"><span><svg width="28" height="28"><use href="#i-wa"/></svg></span><div data-t="s3">Send on WhatsApp. We call and deliver.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding-block:44px 32px;background:var(--pearl)}
+.fc{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;font-size:17px}
+footer h3{font-size:21px;margin-bottom:8px}
+footer p,footer li{color:var(--mute);margin:0}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+@media(max-width:720px){.fc{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap fc">
+    <div><h3>Core-9 by Shah Enterprises</h3><p style="font-weight:700;color:var(--ink);margin-bottom:6px" data-t="slogan">Perfection at the core.</p><p data-t="about">Hardware wholesaler in Mumbai. Core-9 is our own brand. Our shop also has other top brands.</p></div>
+    <div><h3 data-t="contact">Contact</h3><ul><li>Shop No. 5, Patel Nagar, M.G. Road,<br>Kandivali (W), Mumbai 400067</li><li><span data-t="phone_l">Phone / WhatsApp</span>: <span data-t="tba">to be added</span></li></ul></div>
+    <div><h3 data-t="good">Good to know</h3><ul><li data-t="gst">Prices include GST</li><li data-t="freedel">Free delivery above ₹999</li><li data-t="pay">Cash or UPI on delivery</li></ul></div>
+  </div>
+  <div class="wrap muted" style="margin-top:28px;font-size:15px">© Shah Enterprises · <span data-t="imgnote">Product pictures are 3D models.</span> · <a href="#orders">Shop owner: bills and orders</a></div>
+</footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(20,24,28,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--pearl);z-index:60;display:flex;flex-direction:column;visibility:hidden;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+.drawer.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:#fff}
+.dh h2{font-size:28px}
+.x{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:26px;line-height:1;flex:none;font-weight:500}
+.lines{flex:1;overflow:auto;padding:6px 20px}
+.line{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.th{border-radius:14px;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#fff,#e3e6ea);position:relative;overflow:hidden;border:1px solid var(--line)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.line b{font-size:18px;font-weight:800;display:block;line-height:1.25}
+.line .m{font-size:16px;color:var(--mute)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.qty button{width:52px;height:52px;border:0;background:none;font-size:24px;font-weight:600}
+.qty input{width:56px;text-align:center;border:0;background:none;font-size:20px;font-weight:800;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.lt{font-size:20px;font-weight:800}
+.rm{border:0;background:none;color:var(--mute);font-size:16px;text-decoration:underline;min-height:44px;padding:0 4px}
+.sum{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:18px;background:#fff}
+.sum .r{display:flex;justify-content:space-between}
+.sum .tot{font-size:26px;font-weight:800;padding-top:4px}
+.save{color:#137a3e;font-weight:700}
+#cartWa .btn{width:100%;min-height:62px;font-size:19px}
+.opt summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--mute);padding:8px 0;list-style:none}
+.opt summary::before{content:"+ "}
+.opt[open] summary::before{content:"− "}
+.opt input,.opt textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:18px;margin-top:8px;background:var(--pearl)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.modal.on{opacity:1;visibility:visible;transition:opacity .3s}
+.mbox{pointer-events:none;background:#fff;border-radius:26px;width:min(1120px,100%);max-height:calc(100svh - 32px);overflow:auto;position:relative;transform:translateY(16px);transition:transform .35s;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.modal.on .mbox{transform:none;pointer-events:auto}
+@media(max-width:860px){.mbox{scroll-padding-bottom:190px}}
+.mbox>.x{position:absolute;top:14px;right:14px;z-index:5}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100svh - 34px)}
+.viewer{position:sticky;top:0;align-self:start;height:calc(100svh - 34px);background:radial-gradient(ellipse at 50% 45%,#fff 0%,#dfe2e6 80%)}
+.vbox{position:absolute;inset:0}.vbox canvas{width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab}
+.vtop{position:absolute;left:16px;top:16px;right:16px;display:flex;gap:8px;align-items:center;z-index:2;flex-wrap:wrap}
+.vnote{font-size:15px;font-weight:600;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.vfoot{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
+.vb{min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.9);font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.vb[aria-pressed=true]{background:var(--graph);color:#fff;border-color:var(--graph)}
+.angle{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.9);font-size:16px;font-weight:700}
+.angle input{width:130px;accent-color:var(--brass)}
+.gal button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0;overflow:hidden;font-weight:800;font-size:14px}
+.gal{display:flex;gap:8px;margin-inline-start:auto;margin-inline-end:64px}
+.gal button[aria-pressed=true]{border-color:var(--graph);box-shadow:0 0 0 2px var(--graph)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.photo{position:absolute;inset:0;display:none;background:#f1f1ef}
+.photo img{width:100%;height:100%;object-fit:contain}
+.viewer.showphoto .photo{display:block}
+.info{padding:30px 30px 28px;display:grid;gap:18px;align-content:start}
+.info h2{font-size:clamp(30px,3.2vw,40px);padding-right:56px}
+.info .sub{font-size:17px;color:var(--mute);font-weight:600}
+.info .price{font-size:36px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pl{min-height:50px;min-width:62px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700}
+.pl[aria-pressed=true]{background:var(--graph);color:#fff;border-color:var(--graph)}
+.lbl{font-size:17px;font-weight:800}
+.acts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.acts .wa{grid-column:1/-1;min-height:62px;font-size:19px}
+.desc{margin:0;font-size:18px;color:var(--mute)}
+details.more summary{cursor:pointer;font-size:18px;font-weight:800;padding:14px 0;border-top:1px solid var(--line);list-style:none;display:flex;justify-content:space-between}
+details.more summary::after{content:"+";font-size:24px;line-height:1}
+details.more[open] summary::after{content:"−"}
+.specs{width:100%;border-collapse:collapse;font-size:16px}
+.specs th,.specs td{text-align:start;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.specs th{color:var(--mute);font-weight:500;width:40%}
+@media(max-width:860px){.acts{position:sticky;bottom:0;z-index:3;background:#fff;margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px rgba(20,24,28,.08)}.acts .wa{min-height:56px}}
+@media(max-width:560px){.acts .btn{padding:0 12px;white-space:nowrap}.acts #pAdd svg{display:none}.qty button{width:46px}.qty input{width:46px}}
+@media(max-width:860px){.pd{grid-template-columns:1fr;min-height:0}.viewer{position:relative;height:48svh}.info{padding:20px}.modal{padding:0;align-items:end}.mbox{border-radius:24px 24px 0 0;max-height:95svh}.gal{margin-inline-end:60px}}
+.done{padding:36px 30px;display:grid;gap:16px;justify-items:center;text-align:center;max-width:560px;margin:0 auto}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center}
+.done h2{font-size:32px}
+.done p{margin:0;font-size:19px;color:var(--mute)}
+.done .no{font-size:18px;background:var(--pearl);border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.done .btn{width:100%}
+.det{display:grid;gap:14px;padding:14px 0 20px}
+.det label{display:grid;gap:6px;font-size:17px;font-weight:700}
+.det input,.det textarea{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:19px;background:#fff;min-height:56px;font-weight:500;width:100%}
+.det .mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;display:grid;gap:4px}
+.det .mini div{display:flex;justify-content:space-between;gap:10px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.seg2.three{grid-template-columns:repeat(3,1fr)}
+.seg2 button{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;text-align:center;line-height:1.2}
+.seg2 button[aria-pressed=true]{background:var(--graph);color:#fff;border-color:var(--graph)}
+.note{background:#fff8e8;border:1px solid #ead6a6;border-radius:12px;padding:10px 14px;font-size:16px}
+.err{color:#b3261e;font-weight:700;font-size:17px}
+#sendWa{width:100%;min-height:64px;font-size:19px}
+.back{border:0;background:none;font-size:17px;font-weight:700;color:var(--mute);min-height:48px;text-decoration:underline}
+#admin{display:none;position:fixed;inset:0;z-index:95;background:#e6e8eb;overflow:auto}
+body.adm #admin{display:block}
+body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe){display:none!important}
+.pdfwrap{position:absolute;left:-12000px;top:0;width:794px;background:#fff}
+.pdfwrap .bill,.pdfwrap .bill *{font-family:Arial,Helvetica,Hind,"Hind Vadodara",sans-serif!important}.pdfwrap .bb b{line-height:1.3}.pdfwrap .bt h2{line-height:1.3}.pdfwrap .bill{box-shadow:none}
+.atop{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
+.atop .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.atop h1{font-size:22px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.atop .btn{min-height:50px;font-size:16px;padding:0 18px}
+.st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:16px;font-weight:700}
+.st select{height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;font-weight:700;background:#fff}
+.st label{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.st input{width:20px;height:20px;accent-color:#11864a}
+.tagok{color:#137a3e}.tagno{color:var(--mute);font-weight:500}
+.paper{padding:20px 12px 60px;display:flex;justify-content:center;overflow:hidden}
+.sc{width:794px;flex:none;transform-origin:top center}
+.bill{width:794px;min-height:1060px;background:#fff;color:#14171a;padding:48px 52px 40px;box-shadow:0 12px 40px rgba(0,0,0,.14);font:15px/1.45 Manrope,Hind,"Hind Vadodara",sans-serif;position:relative;display:flex;flex-direction:column}
+.bill{border-top:8px solid #b8893b}
+.bh{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:18px;border-bottom:2px solid #14171a}
+.bb{display:flex;gap:14px;align-items:flex-start}
+.bb b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.bb span{display:block;font-size:15px;font-weight:700;margin-top:4px}
+.bb em{display:block;font-style:normal;font-size:13.5px;color:#8a5f1c;font-weight:700;margin-top:6px}
+.bt{text-align:right}
+.bt h2{font-size:30px;letter-spacing:.08em;margin-bottom:6px}
+.bt div{font-size:14px}.bt div b{font-weight:800}
+.from{font-size:13.5px;color:#444;padding:10px 0 16px;border-bottom:1px solid #d9dce0}
+.parties{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:18px 0}
+.parties small{display:block;font-size:12.5px;font-weight:800;color:#8a5f1c;margin-bottom:4px}
+.parties b{display:block;font-size:18px;font-weight:800}
+.parties span{display:block;font-size:14.5px}
+.items{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.items th{background:#14171a;color:#fff;font-weight:700;font-size:13px;text-align:left;padding:9px 10px}
+.items td{padding:10px;border-bottom:1px solid #e1e4e8;vertical-align:top}
+.items tbody tr:nth-child(even) td{background:#f7f8f9}
+.items .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.items small{display:block;color:#666;font-size:12.5px}
+.items .warn{color:#b3261e;font-weight:700}
+.btot{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:16px;align-items:start}
+.words{font-size:14px;background:#f7f8f9;border:1px solid #e1e4e8;border-radius:8px;padding:12px 14px}
+.words b{display:block;font-size:12.5px;color:#8a5f1c;margin-bottom:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td{padding:6px 0}.tbl td+td{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .gt td{border-top:2px solid #14171a;padding-top:10px;font-size:20px;font-weight:800}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;padding-top:70px;font-size:13.5px}
+.sign div{border-top:1px solid #14171a;padding-top:6px}.sign div+div{text-align:right}
+.bfoot{margin-top:24px;text-align:center;font-size:13px;color:#555;border-top:1px dashed #c9cdd2;padding-top:12px}
+.bfoot b{color:#14171a}
+.book{padding-block:20px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stats b{display:block;font-size:26px;font-weight:800}.stats span{font-size:15px;color:var(--mute);font-weight:600}
+.bkt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.bkt input{flex:1 1 240px;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff}
+.orow{display:grid;grid-template-columns:100px minmax(0,1.5fr) 100px 100px 150px auto auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px;font-size:16px}
+.orow b{font-weight:800;display:block}.orow .m{color:var(--mute);font-size:14.5px;display:block}
+.orow select{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font-size:15px;font-weight:700;background:#fff}
+.orow label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:15px;min-height:46px}
+.orow input{width:20px;height:20px;accent-color:#11864a}
+.orow .btn{min-height:46px;font-size:15px;padding:0 16px}
+.paste{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.paste label{display:grid;gap:2px;font-size:18px}.paste label span{color:var(--mute);font-size:15px}
+.paste textarea{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;min-height:96px;background:var(--pearl);width:100%}
+.msgbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center;font-size:18px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.orow{grid-template-columns:1fr 1fr}.orow>div:nth-child(2){grid-column:1/-1;order:-1}}
+
+@page{size:A4;margin:0}
+@media print{body.adm .atop,body.adm .toast{display:none!important}#admin{position:static;background:#fff;overflow:visible}.paper{padding:0;display:block}.sc{transform:none!important;margin:0!important}.bill{box-shadow:none;width:210mm;min-height:296mm}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));background:var(--graph);color:#fff;padding:14px 20px;border-radius:16px;z-index:80;font-weight:700;font-size:17px;transition:transform .35s;display:flex;gap:16px;align-items:center;max-width:calc(100% - 24px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.on{transform:translate(-50%,0)}
+.toast button{border:0;background:var(--gold);color:#1d2125;font-weight:800;border-radius:10px;min-height:44px;padding:0 14px;flex:none}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h2 id="dTitle">Your cart</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum"></div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<section id="admin" aria-live="polite"></section>
+
+<script>
+{
+// Store settings: the shop's WhatsApp number with country code, digits only, e.g. '919XXXXXXXXX'
+const OWNER_WHATSAPP = '19086365693';
+const FREE_SHIP = 999, SHIP = 79;
+const GD = {4:2.84,5:3.18,6:3.51,7:3.84,8:4.17,10:4.83,12:5.49,14:6.30};
+
+// ---------- words (English, Hindi, Gujarati) ----------
+const T = {
+ en:{screws:'Screws',hinges:'Hinges',guide:'Size guide',bulk:'Bulk order',chat:'Chat',cart:'Cart',brandline:'Our own brand',hero_title:'<span>Core-9</span> screws and hinges',hero_sub:'Stainless steel. Strong and rust-free. Order on WhatsApp.',hint:'Every product can be turned in 3D',tag0:'Stainless CSK screw',tag1:'Stainless butt hinge',
+  f1:'screw sizes',f2:'screw thickness',f3:'types of hinges',f4:'view of every product',coll_title:'Shop by category',coll_s:'CSK, pan head, drywall and more',coll_h:'Soft-close, butt, piano and glass',
+  all_products:'All products',gst:'Prices include GST',all:'All',search:'Search, e.g. 25×8',size:'Size',all_sizes:'All sizes',all_fin:'All finishes',products:'products',nothing:'Nothing found',clear:'Show all',
+  from:'From',add:'Add to cart',select:'Select size',sizes:'sizes',sample:'Sample price',thick:'Thickness (gauge)',length:'Length',choose:'Choose',
+  order_wa:'Order on WhatsApp',bulk_hint:'10+ packs: 5% off · 50+ packs: 10% off',bulk_on:'Bulk discount applied',details:'Product details',true_size:'Real shape',drag:'Touch and turn',rotate:'Rotate',reset:'Reset',open:'Open',
+  your_cart:'Your cart',empty:'Your cart is empty',see:'See products',remove:'Remove',undo:'Undo',subtotal:'Price',discount:'Bulk discount',delivery:'Delivery',free:'Free',total:'Total',
+  more_free:x=>`Add ${x} more for free delivery`,addr_opt:'Add name and address (optional)',name:'Your name',address:'Address or area',
+  sent_t:'Your order is ready in WhatsApp',sent_p:'Press Send in WhatsApp. We will call you to confirm.',order_no:'Order number',again:'Open WhatsApp again',done:'Done',added:'Added to cart',view_cart:'View cart',
+  guide_title:'Understand screw size',guide_eg:'= 25 mm long, No. 8 thick (about 4.2 mm)',bars:'Thickness by gauge',
+  bulk_title:'Buying in bulk?',t1:'1 to 9 packs',t1v:'Normal price',t2:'10 to 49 packs',t3:'50 packs or more',off:'off',bulk_btn:'Ask bulk price on WhatsApp',
+  how_title:'How to order',s1:'Choose product and size',s2:'Add to cart',s3:'Send on WhatsApp. We call and deliver.',
+  about:'Hardware wholesaler in Mumbai. Core-9 is our own brand. Our shop also has other top brands.',contact:'Contact',addr_l:'Shop address',tba:'to be added',good:'Good to know',freedel:'Free delivery above ₹999',pay:'Cash or UPI on delivery',imgnote:'Product pictures are 3D models.',box:(b,n)=>`Full box: ${b} pcs (${n} packs)`},
+ hi:{screws:'स्क्रू',hinges:'कब्ज़े',guide:'साइज़ गाइड',bulk:'थोक ऑर्डर',chat:'चैट',cart:'कार्ट',brandline:'हमारा अपना ब्रांड',hero_title:'<span>Core-9</span> स्क्रू और कब्ज़े',hero_sub:'स्टेनलेस स्टील। मज़बूत और जंग-मुक्त। WhatsApp पर ऑर्डर करें।',hint:'हर प्रोडक्ट को 3D में घुमाकर देखें',tag0:'स्टेनलेस CSK स्क्रू',tag1:'स्टेनलेस बट कब्ज़ा',
+  f1:'स्क्रू साइज़',f2:'स्क्रू की मोटाई',f3:'तरह के कब्ज़े',f4:'हर प्रोडक्ट 3D में देखें',coll_title:'श्रेणी चुनें',coll_s:'CSK, पैन हेड, ड्राईवॉल और भी',coll_h:'सॉफ्ट-क्लोज़, बट, पियानो और ग्लास',
+  all_products:'सभी प्रोडक्ट',gst:'कीमत में GST शामिल है',all:'सभी',search:'खोजें, जैसे 25×8',size:'साइज़',all_sizes:'सभी साइज़',all_fin:'सभी फ़िनिश',products:'प्रोडक्ट',nothing:'कुछ नहीं मिला',clear:'सब दिखाएँ',
+  from:'से शुरू',add:'कार्ट में डालें',select:'साइज़ चुनें',sizes:'साइज़',sample:'नमूना कीमत',thick:'मोटाई (गेज)',length:'लंबाई',choose:'चुनें',
+  order_wa:'WhatsApp पर ऑर्डर करें',bulk_hint:'10+ पैक: 5% छूट · 50+ पैक: 10% छूट',bulk_on:'थोक छूट लागू',details:'प्रोडक्ट जानकारी',true_size:'असली आकार',drag:'छूकर घुमाएँ',rotate:'घुमाएँ',reset:'रीसेट',open:'खोलें',
+  your_cart:'आपका कार्ट',empty:'कार्ट खाली है',see:'प्रोडक्ट देखें',remove:'हटाएँ',undo:'वापस लाएँ',subtotal:'कीमत',discount:'थोक छूट',delivery:'डिलीवरी',free:'फ्री',total:'कुल',
+  more_free:x=>`${x} और जोड़ें, डिलीवरी फ्री`,addr_opt:'नाम और पता जोड़ें (ज़रूरी नहीं)',name:'आपका नाम',address:'पता या इलाका',
+  sent_t:'आपका ऑर्डर WhatsApp में तैयार है',sent_p:'WhatsApp में Send दबाएँ। हम कॉल करके पक्का करेंगे।',order_no:'ऑर्डर नंबर',again:'WhatsApp फिर खोलें',done:'ठीक है',added:'कार्ट में जोड़ा',view_cart:'कार्ट देखें',
+  guide_title:'स्क्रू का साइज़ समझें',guide_eg:'= 25 mm लंबा, नंबर 8 मोटा (लगभग 4.2 mm)',bars:'गेज के हिसाब से मोटाई',
+  bulk_title:'थोक में खरीदना है?',t1:'1 से 9 पैक',t1v:'सामान्य कीमत',t2:'10 से 49 पैक',t3:'50 या ज़्यादा पैक',off:'छूट',bulk_btn:'थोक भाव WhatsApp पर पूछें',
+  how_title:'ऑर्डर कैसे करें',s1:'प्रोडक्ट और साइज़ चुनें',s2:'कार्ट में डालें',s3:'WhatsApp पर भेजें। हम कॉल करके डिलीवर करेंगे।',
+  about:'मुंबई में हार्डवेयर के थोक व्यापारी। Core-9 हमारा अपना ब्रांड है। हमारी दुकान में दूसरे बड़े ब्रांड भी हैं।',contact:'संपर्क',addr_l:'दुकान का पता',tba:'जल्द जोड़ा जाएगा',good:'जानकारी',freedel:'₹999 से ऊपर डिलीवरी फ्री',pay:'डिलीवरी पर नकद या UPI',imgnote:'प्रोडक्ट की तस्वीरें 3D मॉडल हैं।',box:(b,n)=>`पूरा बॉक्स: ${b} पीस (${n} पैक)`},
+ gu:{screws:'સ્ક્રૂ',hinges:'મિજાગરા',guide:'સાઇઝ ગાઇડ',bulk:'જથ્થાબંધ ઓર્ડર',chat:'ચેટ',cart:'કાર્ટ',brandline:'અમારી પોતાની બ્રાન્ડ',hero_title:'<span>Core-9</span> સ્ક્રૂ અને મિજાગરા',hero_sub:'સ્ટેનલેસ સ્ટીલ. મજબૂત અને કાટ-મુક્ત. WhatsApp પર ઓર્ડર કરો.',hint:'દરેક પ્રોડક્ટને 3Dમાં ફેરવીને જુઓ',tag0:'સ્ટેનલેસ CSK સ્ક્રૂ',tag1:'સ્ટેનલેસ બટ મિજાગરું',
+  f1:'સ્ક્રૂ સાઇઝ',f2:'સ્ક્રૂની જાડાઈ',f3:'પ્રકારના મિજાગરા',f4:'દરેક પ્રોડક્ટ 3Dમાં જુઓ',coll_title:'કેટેગરી પસંદ કરો',coll_s:'CSK, પેન હેડ, ડ્રાયવોલ અને વધુ',coll_h:'સોફ્ટ-ક્લોઝ, બટ, પિયાનો અને ગ્લાસ',
+  all_products:'બધા પ્રોડક્ટ',gst:'કિંમતમાં GST સામેલ છે',all:'બધા',search:'શોધો, જેમ કે 25×8',size:'સાઇઝ',all_sizes:'બધી સાઇઝ',all_fin:'બધી ફિનિશ',products:'પ્રોડક્ટ',nothing:'કંઈ મળ્યું નહીં',clear:'બધું બતાવો',
+  from:'થી શરૂ',add:'કાર્ટમાં ઉમેરો',select:'સાઇઝ પસંદ કરો',sizes:'સાઇઝ',sample:'નમૂના કિંમત',thick:'જાડાઈ (ગેજ)',length:'લંબાઈ',choose:'પસંદ કરો',
+  order_wa:'WhatsApp પર ઓર્ડર કરો',bulk_hint:'10+ પેક: 5% છૂટ · 50+ પેક: 10% છૂટ',bulk_on:'જથ્થાબંધ છૂટ લાગુ',details:'પ્રોડક્ટ માહિતી',true_size:'સાચો આકાર',drag:'સ્પર્શ કરીને ફેરવો',rotate:'ફેરવો',reset:'રીસેટ',open:'ખોલો',
+  your_cart:'તમારું કાર્ટ',empty:'કાર્ટ ખાલી છે',see:'પ્રોડક્ટ જુઓ',remove:'કાઢો',undo:'પાછું લાવો',subtotal:'કિંમત',discount:'જથ્થાબંધ છૂટ',delivery:'ડિલિવરી',free:'ફ્રી',total:'કુલ',
+  more_free:x=>`${x} વધુ ઉમેરો, ડિલિવરી ફ્રી`,addr_opt:'નામ અને સરનામું ઉમેરો (જરૂરી નથી)',name:'તમારું નામ',address:'સરનામું અથવા વિસ્તાર',
+  sent_t:'તમારો ઓર્ડર WhatsAppમાં તૈયાર છે',sent_p:'WhatsAppમાં Send દબાવો. અમે કોલ કરીને પાકું કરીશું.',order_no:'ઓર્ડર નંબર',again:'WhatsApp ફરી ખોલો',done:'બરાબર',added:'કાર્ટમાં ઉમેર્યું',view_cart:'કાર્ટ જુઓ',
+  guide_title:'સ્ક્રૂની સાઇઝ સમજો',guide_eg:'= 25 mm લાંબો, નંબર 8 જાડો (આશરે 4.2 mm)',bars:'ગેજ પ્રમાણે જાડાઈ',
+  bulk_title:'જથ્થાબંધ ખરીદવું છે?',t1:'1 થી 9 પેક',t1v:'સામાન્ય કિંમત',t2:'10 થી 49 પેક',t3:'50 કે વધુ પેક',off:'છૂટ',bulk_btn:'જથ્થાબંધ ભાવ WhatsApp પર પૂછો',
+  how_title:'ઓર્ડર કેવી રીતે કરવો',s1:'પ્રોડક્ટ અને સાઇઝ પસંદ કરો',s2:'કાર્ટમાં ઉમેરો',s3:'WhatsApp પર મોકલો. અમે કોલ કરીને ડિલિવર કરીશું.',
+  about:'મુંબઈમાં હાર્ડવેરના જથ્થાબંધ વેપારી. Core-9 અમારી પોતાની બ્રાન્ડ છે. અમારી દુકાનમાં બીજી મોટી બ્રાન્ડ પણ છે.',contact:'સંપર્ક',addr_l:'દુકાનનું સરનામું',tba:'જલ્દી ઉમેરાશે',good:'જાણવા જેવું',freedel:'₹999 થી વધુ પર ડિલિવરી ફ્રી',pay:'ડિલિવરી વખતે રોકડ અથવા UPI',imgnote:'પ્રોડક્ટના ફોટા 3D મોડલ છે.',box:(b,n)=>`આખું બોક્સ: ${b} પીસ (${n} પેક)`}
+};
+Object.assign(T.en, {bulk_sub:'Need many boxes for a site or a shop? Send us your list. We will reply with the best price.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'Precision-made stainless screws and hinges that hold strong for years and finish every interior beautifully.',
+  place_order:'Place order', your_details:'Your details', name:'Your name', mobile:'Mobile number', how_get:'How do you want it?', delivery_opt:'Home delivery', pickup_opt:'Pickup from shop', pickup_at:'Pickup from',
+  address_opt:'Delivery address (optional)', shop_opt:'Shop or company name (optional)', when:'When?', asap:'Soon', tomorrow:'Tomorrow', pick_date:'Choose date', send_order:'Send order on WhatsApp', back:'Back to cart', back_shop:'Back',
+  err_name:'Please write your name', err_mob:'Please write a 10-digit mobile number', no_pay:'No online payment. Pay by cash or UPI when you get your order.', saved_next:'We remember your details for next time.',
+  s3:'Send on WhatsApp. We deliver, or you pick up.', pay:'Cash or UPI at delivery or pickup', phone_l:'Phone / WhatsApp',
+  confirm:(n, id, tot, mode) => `Namaste ${n}, your Core-9 order ${id} is confirmed. Total ${tot}. ${mode === 'P' ? 'It will be ready for pickup at our Kandivali shop.' : 'We will deliver it soon.'} Thank you, Shah Enterprises`});
+Object.assign(T.hi, {bulk_sub:'साइट या दुकान के लिए ज़्यादा बॉक्स चाहिए? अपनी लिस्ट भेजें। हम सबसे अच्छा भाव बताएँगे।', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'सटीकता से बने स्टेनलेस स्क्रू और कब्ज़े, जो सालों तक मज़बूत रहते हैं और हर इंटीरियर को सुंदर बनाते हैं।',
+  place_order:'ऑर्डर करें', your_details:'आपकी जानकारी', name:'आपका नाम', mobile:'मोबाइल नंबर', how_get:'सामान कैसे चाहिए?', delivery_opt:'घर पर डिलीवरी', pickup_opt:'दुकान से लेंगे', pickup_at:'यहाँ से लें',
+  address_opt:'डिलीवरी का पता (ज़रूरी नहीं)', shop_opt:'दुकान या कंपनी का नाम (ज़रूरी नहीं)', when:'कब?', asap:'जल्दी', tomorrow:'कल', pick_date:'तारीख चुनें', send_order:'WhatsApp पर ऑर्डर भेजें', back:'कार्ट पर वापस', back_shop:'वापस',
+  err_name:'कृपया अपना नाम लिखें', err_mob:'कृपया 10 अंकों का मोबाइल नंबर लिखें', no_pay:'ऑनलाइन पेमेंट नहीं। सामान मिलने पर नकद या UPI से दें।', saved_next:'अगली बार के लिए आपकी जानकारी याद रहेगी।',
+  s3:'WhatsApp पर भेजें। हम डिलीवर करेंगे या आप दुकान से लें।', pay:'डिलीवरी या पिकअप पर नकद या UPI', phone_l:'फ़ोन / WhatsApp',
+  confirm:(n, id, tot, mode) => `नमस्ते ${n}, आपका Core-9 ऑर्डर ${id} पक्का हो गया है। कुल ${tot}। ${mode === 'P' ? 'यह हमारी कांदिवली दुकान पर लेने के लिए तैयार रहेगा।' : 'हम जल्दी डिलीवर करेंगे।'} धन्यवाद, शाह एंटरप्राइज़ेज़`});
+Object.assign(T.gu, {bulk_sub:'સાઇટ કે દુકાન માટે વધુ બોક્સ જોઈએ છે? તમારી યાદી મોકલો. અમે સૌથી સારો ભાવ જણાવીશું.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'ચોકસાઈથી બનેલા સ્ટેનલેસ સ્ક્રૂ અને મિજાગરા, જે વર્ષો સુધી મજબૂત રહે છે અને દરેક ઇન્ટિરિયરને સુંદર બનાવે છે.',
+  place_order:'ઓર્ડર કરો', your_details:'તમારી માહિતી', name:'તમારું નામ', mobile:'મોબાઇલ નંબર', how_get:'માલ કેવી રીતે જોઈએ?', delivery_opt:'ઘરે ડિલિવરી', pickup_opt:'દુકાનેથી લઈશું', pickup_at:'અહીંથી લો',
+  address_opt:'ડિલિવરીનું સરનામું (જરૂરી નથી)', shop_opt:'દુકાન અથવા કંપનીનું નામ (જરૂરી નથી)', when:'ક્યારે?', asap:'જલ્દી', tomorrow:'કાલે', pick_date:'તારીખ પસંદ કરો', send_order:'WhatsApp પર ઓર્ડર મોકલો', back:'કાર્ટ પર પાછા', back_shop:'પાછા',
+  err_name:'કૃપા કરીને તમારું નામ લખો', err_mob:'કૃપા કરીને 10 આંકડાનો મોબાઇલ નંબર લખો', no_pay:'ઓનલાઇન પેમેન્ટ નથી. માલ મળે ત્યારે રોકડ અથવા UPIથી ચૂકવો.', saved_next:'આગલી વખત માટે તમારી માહિતી યાદ રહેશે.',
+  s3:'WhatsApp પર મોકલો. અમે ડિલિવર કરીશું અથવા તમે દુકાનેથી લો.', pay:'ડિલિવરી અથવા પિકઅપ વખતે રોકડ અથવા UPI', phone_l:'ફોન / WhatsApp',
+  confirm:(n, id, tot, mode) => `નમસ્તે ${n}, તમારો Core-9 ઓર્ડર ${id} પાકો થઈ ગયો છે. કુલ ${tot}. ${mode === 'P' ? 'તે અમારી કાંદિવલી દુકાને લેવા માટે તૈયાર રહેશે.' : 'અમે જલ્દી ડિલિવર કરીશું.'} આભાર, શાહ એન્ટરપ્રાઇઝ`});
+
+const UNITS = {'Pack of 100':['pack of 100','100 पीस का पैक','100 પીસનું પેક'],'Box of 200':['box of 200','200 पीस का बॉक्स','200 પીસનું બોક્સ'],'Box of 100':['box of 100','100 पीस का बॉक्स','100 પીસનું બોક્સ'],Pair:['pair','जोड़ी','જોડી'],Piece:['piece','पीस','પીસ']};
+const FINS = {'Stainless steel':['Stainless steel','स्टेनलेस स्टील','સ્ટેનલેસ સ્ટીલ','#b9bec4'],'Satin steel':['Satin steel','सैटिन स्टील','સાટિન સ્ટીલ','#a9aeb4'],Nickel:['Nickel','निकल','નિકલ','#cfc9bd'],Chrome:['Chrome','क्रोम','ક્રોમ','#e8ebee'],Zinc:['Zinc','ज़िंक','ઝિંક','#bfc9d2'],'Antique brass':['Antique brass','एंटीक पीतल','એન્ટિક પિત્તળ','#b8893b'],Black:['Black','काला','કાળો','#2a2b2e']};
+let L = 'en';
+try { L = localStorage.getItem('se-lang') || 'en'; } catch (e) {}
+const LI = () => ({en:0, hi:1, gu:2})[L];
+const t = k => T[L][k] ?? T.en[k];
+const tr = o => typeof o === 'string' ? o : (o[L] || o.en);
+
+// ---------- products ----------
+const CORE9 = [
+ [9.5,4,1000,60,66],[13,4,1000,63,69],[16,4,1000,70,77],[19,4,1000,77,82],[25,4,700,81,88],[32,4,400,132,145],
+ [13,5,1000,73,78],[16,5,1000,81,89],[19,5,700,92,103],[25,5,500,108,121],
+ [9.5,6,1000,70,76],[13,6,700,76,84],[16,6,700,86,93],[19,6,500,94,104],[25,6,400,130,135],[32,6,300,148,158],[38,6,200,184,208],[45,6,200,234,260],[50,6,200,264,290],[60,6,200,421,462],[75,6,200,582,638],
+ [19,7,500,132,145],[25,7,400,151,169],[30,7,300,184,215],[35,7,200,199,219],
+ [9.5,8,500,120,130],[13,8,500,127,140],[16,8,500,132,157],[19,8,400,143,165],[25,8,300,165,189],[32,8,200,200,229],[35,8,200,215,244],[38,8,200,229,259],[45,8,200,263,285],[50,8,200,283,305],[60,8,200,421,463],[75,8,100,650,709],[100,8,100,890,970],
+ [16,10,200,201,220],[19,10,200,222,244],[25,10,200,240,266],[32,10,200,269,294],[35,10,200,275,302],[38,10,200,294,333],[45,10,200,334,378],[50,10,100,378,425],[60,10,100,750,825],[75,10,100,1240,1364],[100,10,100,1528,1680],
+ [19,12,200,302,324],[25,12,200,320,346],[32,12,200,345,379],[38,12,100,381,421],[50,12,100,447,491],[60,12,100,828,910],[75,12,100,1340,1474],[100,12,50,2010,2211],[125,12,50,3015,3316],[150,12,50,3980,4378],
+ [125,14,50,3205,3525],[150,14,50,4052,4457]
+];
+const scr = (len, gauge, p, box) => ({s:`${len} × ${gauge}`, g:`No. ${gauge}`, len, gauge, p, box, alias:`${len}x${gauge} ${len}*${gauge} ${gauge}x${len} ${len}mm`});
+const SS = {en:'Stainless steel', hi:'स्टेनलेस स्टील', gu:'સ્ટેનલેસ સ્ટીલ'};
+const core9 = (id, head, col, n, d) => ({id, c:'screws', real:true, grouped:true, n, sub:SS, fin:'Stainless steel', u:'Pack of 100', photo:'core9-box.jpg',
+  model:{type:'screw', head, fin:'stainless'}, pose:head === 'csk' ? {len:38, gauge:8} : {len:25, gauge:8}, d,
+  x:{'Manufactured by':'Ashutosh Industries, Gujarat', Material:'Stainless steel', Head:(head === 'csk' ? 'Countersunk (flat)' : 'Pan (round)') + ', Phillips', Thread:'Self-tapping', 'Size format':'Length mm × gauge'},
+  v:CORE9.map(r => scr(r[0], r[1], r[col], r[2]))});
+const P = [
+ core9('core9-csk', 'csk', 3, {en:'CSK Phillips screw', hi:'CSK फिलिप्स स्क्रू', gu:'CSK ફિલિપ્સ સ્ક્રૂ'},
+  {en:'Flat head sits level with the surface. For hinges, channels and handles. Does not rust.', hi:'सपाट हेड सतह के बराबर बैठता है। कब्ज़े, चैनल और हैंडल के लिए। जंग नहीं लगता।', gu:'સપાટ હેડ સપાટી સાથે બરાબર બેસે છે. મિજાગરા, ચેનલ અને હેન્ડલ માટે. કાટ લાગતો નથી.'}),
+ core9('core9-pan', 'pan', 4, {en:'Pan head Phillips screw', hi:'पैन हेड फिलिप्स स्क्रू', gu:'પેન હેડ ફિલિપ્સ સ્ક્રૂ'},
+  {en:'Round head stays on top. For metal sheet, plastic and fittings. Does not rust.', hi:'गोल हेड ऊपर रहता है। शीट मेटल, प्लास्टिक और फिटिंग के लिए। जंग नहीं लगता।', gu:'ગોળ હેડ ઉપર રહે છે. શીટ મેટલ, પ્લાસ્ટિક અને ફિટિંગ માટે. કાટ લાગતો નથી.'}),
+ {id:'drywall', c:'screws', n:{en:'Drywall screw', hi:'ड्राईवॉल स्क्रू', gu:'ડ્રાયવોલ સ્ક્રૂ'}, sub:{en:'Black, fine thread', hi:'काला, बारीक चूड़ी', gu:'કાળો, બારીક આંટા'}, fin:'Black', u:'Box of 200',
+  model:{type:'screw', head:'bugle', fin:'black', fine:true}, pose:{len:38, gauge:6}, d:{en:'For gypsum board on a metal frame.', hi:'मेटल फ्रेम पर जिप्सम बोर्ड के लिए।', gu:'મેટલ ફ્રેમ પર જિપ્સમ બોર્ડ માટે.'}, x:{Material:'Hardened steel', Head:'Bugle, Phillips', Thread:'Fine'}, v:[scr(25,6,160), scr(32,6,190), scr(50,6,280)]},
+ {id:'chipboard', c:'screws', n:{en:'Chipboard screw', hi:'चिपबोर्ड स्क्रू', gu:'ચિપબોર્ડ સ્ક્રૂ'}, sub:{en:'Zinc, flat head', hi:'ज़िंक, सपाट हेड', gu:'ઝિંક, સપાટ હેડ'}, fin:'Zinc', u:'Box of 200',
+  model:{type:'screw', head:'csk', fin:'zinc'}, pose:{len:30, gauge:8}, d:{en:'For particle board, MDF and modular furniture.', hi:'पार्टिकल बोर्ड, MDF और मॉड्यूलर फ़र्नीचर के लिए।', gu:'પાર્ટિકલ બોર્ડ, MDF અને મોડ્યુલર ફર્નિચર માટે.'}, x:{Material:'Mild steel', Head:'Countersunk'}, v:[scr(16,6,120), scr(30,8,170), scr(40,8,210)]},
+ {id:'selfdrill', c:'screws', n:{en:'Self-drilling screw', hi:'सेल्फ-ड्रिलिंग स्क्रू', gu:'સેલ્ફ-ડ્રિલિંગ સ્ક્રૂ'}, sub:{en:'Hex head, for metal', hi:'हेक्स हेड, धातु के लिए', gu:'હેક્સ હેડ, ધાતુ માટે'}, fin:'Zinc', u:'Box of 100',
+  model:{type:'screw', head:'hex', fin:'zinc', tip:'drill'}, pose:{len:25, gauge:10}, d:{en:'Drills and fixes metal sheet in one step.', hi:'एक बार में धातु की शीट में छेद करके कसता है।', gu:'એક જ વારમાં ધાતુની શીટમાં કાણું પાડીને ફિટ કરે છે.'}, x:{Material:'Carbon steel', Head:'Hex with washer'}, v:[scr(19,8,220), scr(25,10,280)]},
+ {id:'softclose', c:'hinges', n:{en:'Soft-close hinge', hi:'सॉफ्ट-क्लोज़ कब्ज़ा', gu:'સોફ્ટ-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup, clip-on', hi:'35 mm कप, क्लिप-ऑन', gu:'35 mm કપ, ક્લિપ-ઓન'}, fin:'Nickel', u:'Pair',
+  model:{type:'concealed', fin:'nickel', damper:true}, d:{en:'Cabinet doors close slowly and without noise.', hi:'कैबिनेट का दरवाज़ा धीरे और बिना आवाज़ बंद होता है।', gu:'કેબિનેટનો દરવાજો ધીમેથી અને અવાજ વગર બંધ થાય છે.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'110°', Mounting:'Clip-on plate'}, v:[{s:'Full overlay', p:240}, {s:'Half overlay', p:240}, {s:'Inset', p:250}]},
+ {id:'autoclose', c:'hinges', n:{en:'Auto-close hinge', hi:'ऑटो-क्लोज़ कब्ज़ा', gu:'ઓટો-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup', hi:'35 mm कप', gu:'35 mm કપ'}, fin:'Nickel', u:'Pair',
+  model:{type:'concealed', fin:'nickel'}, d:{en:'Closes the door by itself. Good everyday price.', hi:'दरवाज़ा अपने आप बंद करता है। रोज़ के काम के लिए सही दाम।', gu:'દરવાજો જાતે બંધ કરે છે. રોજિંદા ઉપયોગ માટે સારો ભાવ.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'105°'}, v:[{s:'Full overlay', p:150}, {s:'Half overlay', p:150}, {s:'Inset', p:160}]},
+ {id:'ssbutt', c:'hinges', n:{en:'Steel butt hinge', hi:'स्टील बट कब्ज़ा', gu:'સ્ટીલ બટ મિજાગરું'}, sub:{en:'Stainless, with bearing', hi:'स्टेनलेस, बेयरिंग के साथ', gu:'સ્ટેનલેસ, બેરિંગ સાથે'}, fin:'Satin steel', u:'Pair',
+  model:{type:'butt', fin:'satin'}, d:{en:'Strong hinge for main doors and room doors.', hi:'मेन दरवाज़े और कमरे के दरवाज़े के लिए मज़बूत कब्ज़ा।', gu:'મુખ્ય દરવાજા અને રૂમના દરવાજા માટે મજબૂત મિજાગરું.'}, x:{Thickness:'2.5 mm', Material:'Stainless steel'}, v:[{s:'3 inch', p:180, h:76}, {s:'4 inch', p:260, h:102}, {s:'5 inch', p:360, h:127}]},
+ {id:'brassbutt', c:'hinges', n:{en:'Brass butt hinge', hi:'पीतल बट कब्ज़ा', gu:'પિત્તળ બટ મિજાગરું'}, sub:{en:'Solid brass, antique', hi:'ठोस पीतल, एंटीक', gu:'નક્કર પિત્તળ, એન્ટિક'}, fin:'Antique brass', u:'Pair',
+  model:{type:'butt', fin:'brass'}, d:{en:'Classic look for teak doors and old-style furniture.', hi:'सागौन के दरवाज़े और पुराने स्टाइल फ़र्नीचर के लिए।', gu:'સાગના દરવાજા અને જૂની સ્ટાઇલના ફર્નિચર માટે.'}, x:{Thickness:'2.5 mm', Material:'Solid brass'}, v:[{s:'3 inch', p:420, h:76}, {s:'4 inch', p:560, h:102}]},
+ {id:'piano', c:'hinges', n:{en:'Piano hinge', hi:'पियानो कब्ज़ा', gu:'પિયાનો મિજાગરું'}, sub:{en:'Long, cut to size', hi:'लंबा, नाप से कटता है', gu:'લાંબું, માપ પ્રમાણે કપાય'}, fin:'Stainless steel', u:'Piece',
+  model:{type:'piano', fin:'stainless'}, d:{en:'For bed boxes, chests and folding panels.', hi:'बेड बॉक्स, संदूक और फोल्डिंग पैनल के लिए।', gu:'બેડ બોક્સ, પેટી અને ફોલ્ડિંગ પેનલ માટે.'}, x:{'Open width':'32 mm'}, v:[{s:'2 feet', p:190}, {s:'4 feet', p:340}, {s:'6 feet', p:480}]},
+ {id:'glass', c:'hinges', n:{en:'Glass door hinge', hi:'काँच दरवाज़ा कब्ज़ा', gu:'કાચના દરવાજાનું મિજાગરું'}, sub:{en:'Clamp-on, no drilling', hi:'क्लैंप वाला, छेद नहीं', gu:'ક્લેમ્પ વાળું, કાણું નહીં'}, fin:'Chrome', u:'Pair',
+  model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:260}, {s:'8 mm glass', p:280}]}
+];
+P.forEach(p => { p.brand = 'Core-9'; p.x = {Brand:'Core-9 (Shah Enterprises)', Finish:p.fin, ...p.x}; });
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+const minP = p => Math.min(...p.v.map(v => v.p));
+const $ = s => document.querySelector(s);
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const unit = p => UNITS[p.u][LI()];
+const fin = f => FINS[f][LI()];
+
+// ---------- images from the 3D studio ----------
+const IMG = {};
+const FALLBACK = c => 'data:image/svg+xml,' + encodeURIComponent(c === 'screws'
+  ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g transform="rotate(-35 60 60)" fill="#c3c7cc" stroke="#6b7178" stroke-width="1.5"><rect x="40" y="18" width="40" height="10" rx="4"/><path d="M52 28h16v58l-8 18-8-18z"/></g></svg>'
+  : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#c3c7cc" stroke="#6b7178" stroke-width="1.5"><rect x="20" y="28" width="38" height="64" rx="4"/><rect x="62" y="28" width="38" height="64" rx="4"/><rect x="54" y="22" width="12" height="76" rx="6"/></svg>');
+function setImg(key, i, url) {
+  (IMG[key] = IMG[key] || [])[i] = url;
+  document.querySelectorAll(`img[data-k="${key}"][data-i="${i}"]`).forEach(im => { im.src = url; im.classList.add('ok'); im.parentElement.querySelector('.ld')?.remove(); });
+  if (IMG[key][1]) document.querySelectorAll(`img[data-k="${key}"][data-i="0"]`).forEach(im => im.classList.add('has2'));
+}
+const imgTag = (key, i, cls, alt) => IMG[key]?.[i] ? `<img class="${cls} ok${i === 0 && IMG[key][1] ? ' has2' : ''}" data-k="${key}" data-i="${i}" src="${IMG[key][i]}" alt="${esc(alt)}">` : `<img class="${cls}" data-k="${key}" data-i="${i}" alt="${esc(alt)}">`;
+
+// ---------- state ----------
+const st = {cat:'', q:'', size:'', fin:''};
+let cart = [], cust = {};
+try { cart = JSON.parse(localStorage.getItem('se-cart3')) || []; cust = JSON.parse(localStorage.getItem('se-cust')) || {}; } catch (e) {}
+cart = cart.filter(l => byId[l.id]?.v.some(v => v.s === l.s));
+const saveCart = () => { try { localStorage.setItem('se-cart3', JSON.stringify(cart)); } catch (e) {} };
+const tier = q => 0;   // no automatic discounts: bulk prices are quoted on WhatsApp
+const norm = s => s.toLowerCase().replace(/[×*]/g, 'x');
+
+// ---------- WhatsApp order ----------
+const waLink = text => 'https://wa.me/' + OWNER_WHATSAPP + '?text=' + encodeURIComponent(text);
+function newId() { const n = new Date(), p = x => String(x).padStart(2, '0'); return `SE-${String(n.getFullYear()).slice(2)}${p(n.getMonth() + 1)}${p(n.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`; }
+function totals(items, mode) {
+  let sub = 0, disc = 0, n = 0;
+  for (const l of items) { const v = byId[l.id].v.find(x => x.s === l.s); sub += v.p * l.qty; disc += v.p * l.qty * tier(l.qty); n += l.qty; }
+  const after = sub - disc, ship = !items.length || after >= FREE_SHIP || mode === 'P' ? 0 : SHIP;
+  return {sub, disc, ship, after, total:after + ship, n};
+}
+// ---------- order details step ----------
+let dmode = 'cart', buyNow = null, pendingId = null;
+const orderItems = () => buyNow || cart;
+const PICKUP_AT = 'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W)';
+const fmtDate = d => d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+function whenText() {
+  if (cust.when === 'tomorrow') { const d = new Date(); d.setDate(d.getDate() + 1); return fmtDate(d); }
+  if (cust.when === 'date' && cust.date) { const [y, m, d] = cust.date.split('-').map(Number); return fmtDate(new Date(y, m - 1, d)); }
+  return 'As soon as possible';
+}
+function openDetails(items) {
+  buyNow = items; dmode = 'details'; pendingId = newId();
+  if (!cust.mode) cust.mode = 'D'; if (!cust.when) cust.when = 'soon';
+  closeAll(true); renderCart(); show('drawer');
+}
+function renderDetails() {
+  const items = orderItems(), tt = totals(items, cust.mode);
+  $('#dTitle').textContent = t('your_details');
+  $('#lines').innerHTML = `<form class="det" id="det" novalidate>
+    <div class="mini">${items.map(l => `<div><span>${esc(tr(byId[l.id].n))} · ${esc(l.s)}</span><b>× ${l.qty}</b></div>`).join('')}<div style="border-top:1px solid var(--line);padding-top:6px;margin-top:2px"><b>${esc(t('total'))}</b><b>${inr(tt.total)}</b></div></div>
+    <label>${esc(t('name'))} *<input id="fName" autocomplete="name" value="${esc(cust.name || '')}"></label>
+    <label>${esc(t('mobile'))} *<input id="fMob" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98XXXXXXXX" value="${esc(cust.mobile || '')}"></label>
+    <div><span class="lbl">${esc(t('how_get'))}</span><div class="seg2"><button type="button" data-mode="D" aria-pressed="${cust.mode !== 'P'}"><svg width="24" height="24"><use href="#i-truck"/></svg>${esc(t('delivery_opt'))}</button><button type="button" data-mode="P" aria-pressed="${cust.mode === 'P'}"><svg width="24" height="24"><use href="#i-shop"/></svg>${esc(t('pickup_opt'))}</button></div></div>
+    ${cust.mode === 'P' ? `<div class="note">${esc(t('pickup_at'))}: ${PICKUP_AT}</div>` : `<label>${esc(t('address_opt'))}<textarea id="fAddr" rows="2" autocomplete="street-address">${esc(cust.addr || '')}</textarea></label>`}
+    <label>${esc(t('shop_opt'))}<input id="fShop" autocomplete="organization" value="${esc(cust.shop || '')}"></label>
+    <div><span class="lbl">${esc(t('when'))}</span><div class="seg2 three"><button type="button" data-when="soon" aria-pressed="${cust.when === 'soon'}">${esc(t('asap'))}</button><button type="button" data-when="tomorrow" aria-pressed="${cust.when === 'tomorrow'}">${esc(t('tomorrow'))}</button><button type="button" data-when="date" aria-pressed="${cust.when === 'date'}">${esc(t('pick_date'))}</button></div>
+    ${cust.when === 'date' ? `<div class="det" style="padding:8px 0 0"><input type="date" id="fDate" value="${esc(cust.date || '')}" aria-label="${esc(t('pick_date'))}"></div>` : ''}</div>
+    <div class="err" id="fErr" role="alert"></div>
+    <p class="muted" style="margin:0;font-size:15px">${esc(t('no_pay'))} ${esc(t('saved_next'))}</p>
+  </form>`;
+  $('#sum').innerHTML = `<a class="btn wa" id="sendWa" data-order="${pendingId}" href="#" target="_blank" rel="noopener"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('send_order'))}</a>
+    <button class="back" id="backCart">← ${esc(buyNow ? t('back_shop') : t('back'))}</button>`;
+  updateSend();
+}
+const mobOk = m => /^[6-9]\d{9}$/.test(m);
+const cleanMob = v => String(v || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+const saveCust = () => { try { localStorage.setItem('se-cust', JSON.stringify(cust)); } catch (x) {} };
+function updateSend() {
+  const a = $('#sendWa'); if (!a) return;
+  const ok = !!cust.name && mobOk(cleanMob(cust.mobile));
+  a.href = ok ? waLink(orderText(orderItems(), pendingId)) : '#';
+  a.dataset.ok = ok ? '1' : '';
+  a.style.opacity = ok ? 1 : .6;
+}
+$('#lines').addEventListener('input', e => {
+  const m = {fName:'name', fMob:'mobile', fAddr:'addr', fShop:'shop', fDate:'date'}[e.target.id]; if (!m) return;
+  cust[m] = e.target.value.trim(); saveCust(); updateSend();
+  if (m === 'name' || m === 'mobile') $('#fErr').textContent = '';
+});
+$('#lines').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode],[data-when]'); if (!b) return;
+  if (b.dataset.mode) cust.mode = b.dataset.mode; else cust.when = b.dataset.when;
+  saveCust(); renderDetails();
+  if (b.dataset.when === 'date') $('#fDate')?.focus();
+});
+
+// ---------- order message and bill link ----------
+const SITE_URL = 'https://shahviraj05.github.io/Core-9/';
+const B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+function enc(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj)); let n = 1n;
+  for (const b of bytes) n = n * 256n + BigInt(b);
+  let out = ''; while (n > 0n) { out = B62[Number(n % 62n)] + out; n /= 62n; } return out;
+}
+function dec(str) {
+  str = String(str).replace(/[^0-9A-Za-z]/g, '');
+  let n = 0n; for (const ch of str) { const i = B62.indexOf(ch); if (i < 0) throw new Error('bad code'); n = n * 62n + BigInt(i); }
+  const bytes = []; while (n > 1n) { bytes.unshift(Number(n % 256n)); n /= 256n; }
+  return JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)));
+}
+function orderPayload(items, id) {
+  return {v:1, i:id, t:Date.now(), n:cust.name || '', m:cleanMob(cust.mobile), s:cust.shop || '', a:cust.mode === 'P' ? '' : (cust.addr || ''), d:cust.mode === 'P' ? 'P' : 'D', w:whenText(), l:L,
+    it:items.map(l => { const p = byId[l.id], vi = p.v.findIndex(x => x.s === l.s); return [P.indexOf(p), vi, l.qty, p.v[vi].p]; })};
+}
+function orderText(items, id) {
+  const tt = totals(items, cust.mode), pl = orderPayload(items, id), m = pl.m;
+  const lines = items.map((l, k) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty); return `${k + 1}. ${p.n.en} ${l.s}\n    ${l.qty} × ${inr(v.p)} (${p.u})${d ? ` −${d * 100}%` : ''} = *${inr(v.p * l.qty * (1 - d))}*`; });
+  return [`*CORE-9 · NEW ORDER*`, `Bill no: *${id}*`, new Date().toLocaleString('en-IN', {day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'}), '',
+    `*Customer:* ${pl.n}`, `*Mobile:* +91 ${m.slice(0, 5)} ${m.slice(5)}`, pl.s ? `*Shop:* ${pl.s}` : null,
+    pl.d === 'P' ? `*Pickup from shop*` : `*Home delivery*${pl.a ? `\n*Address:* ${pl.a}` : ''}`, `*When:* ${pl.w}`, '',
+    `*Items*`, ...lines, '', tt.disc ? `Bulk discount: −${inr(tt.disc)}` : null, `Delivery: ${tt.ship ? inr(tt.ship) : 'Free'}`, `*TOTAL: ${inr(tt.total)}*`, `Payment: cash or UPI on ${pl.d === 'P' ? 'pickup' : 'delivery'}`, '',
+    `Bill (for shop): ${SITE_URL}#bill-${enc(pl)}`].filter(x => x !== null).join('\n');
+}
+let sentFrom = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-order]'); if (!a) return;
+  if (a.id === 'sendWa' && !a.dataset.ok) {
+    e.preventDefault();
+    const bad = !cust.name ? ['fName', 'err_name'] : ['fMob', 'err_mob'];
+    $('#fErr').textContent = t(bad[1]); $('#' + bad[0])?.focus(); return;
+  }
+  const id = a.dataset.order, href = a.href; sentFrom = buyNow ? 'item' : 'cart';
+  setTimeout(() => showSent(id, href), 300);
+});
+function showSent(id, href) {
+  if (sentFrom === 'cart') { cart = []; saveCart(); }
+  dmode = 'cart'; buyNow = null; renderCart();
+  closeAll(true);
+  $('#mbox').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="done">
+    <span class="ok"><svg width="46" height="46"><use href="#i-check"/></svg></span>
+    <h2 id="mt">${esc(t('sent_t'))}</h2><p>${esc(t('sent_p'))}</p>
+    <span class="no">${esc(t('order_no'))}: <b>${esc(id)}</b></span>
+    <a class="btn wa" href="${esc(href)}" target="_blank" rel="noopener"><svg width="24" height="24"><use href="#i-wa"/></svg>${esc(t('again'))}</a>
+    <button class="btn ghost" data-close>${esc(t('done'))}</button></div>`;
+  show('modal');
+}
+
+// ---------- language ----------
+function applyLang() {
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('#h1').innerHTML = t('hero_title');
+  $('#q').placeholder = t('search');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  $('#bars').innerHTML = `<h3>${esc(t('bars'))}</h3>` + Object.entries(GD).map(([g, d]) => `<div class="bar"><span>No. ${g}</span><span><i style="width:${(d / 6.3 * 100).toFixed(0)}%"></i></span><b>${d.toFixed(1)} mm</b></div>`).join('');
+  render(); renderCart();
+  if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
+}
+document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
+
+// ---------- shop ----------
+function list() {
+  const words = norm(st.q).split(/\s+/).filter(Boolean);
+  return P.filter(p => {
+    if (st.cat && p.c !== st.cat) return false;
+    if (st.fin && p.fin !== st.fin) return false;
+    if (st.size && !p.v.some(v => v.s === st.size)) return false;
+    if (words.length) {
+      const hay = norm([...Object.values(p.n), ...Object.values(p.sub), p.brand, ...FINS[p.fin], T.en[p.c], T.hi[p.c], T.gu[p.c], ...p.v.map(v => v.s + ' ' + (v.alias || ''))].join(' '));
+      if (!words.every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+}
+const priceHTML = p => p.v.length > 1 ? (L === 'en' ? `<span class="unit">${esc(t('from'))}</span> <span class="price">${inr(minP(p))}</span>` : `<span class="price">${inr(minP(p))}</span> <span class="unit">${esc(t('from'))}</span>`) : `<span class="price">${inr(minP(p))}</span>`;
+function card(p) {
+  const many = p.v.length > 3;
+  return `<article class="card">
+    <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}<span class="badge ${p.real ? 'gold' : ''}">${p.real ? p.v.length + ' ' + esc(t('sizes')) : esc(t('sample'))}</span><span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
+    <div class="cb"><h3><button data-open="${p.id}">${esc(tr(p.n))}</button></h3><span class="m">${esc(tr(p.sub))}</span>
+      <div class="pr">${priceHTML(p)}<span class="unit">/ ${esc(unit(p))}</span></div>
+      ${many ? `<button class="btn" data-open="${p.id}">${esc(t('select'))}</button>` : `<button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>`}
+    </div></article>`;
+}
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.cat));
+  const sizes = st.cat ? [...new Set(P.filter(p => p.c === st.cat).flatMap(p => p.v.map(v => v.s)))] : [];
+  $('#size').innerHTML = `<option value="">${esc(st.cat ? t('all_sizes') : t('size'))}</option>` + sizes.map(s => `<option ${st.size === s ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $('#size').disabled = !st.cat;
+  const fins = [...new Set(P.filter(p => !st.cat || p.c === st.cat).map(p => p.fin))];
+  const r = list();
+  $('#chips').innerHTML = `<button class="chip" data-fin="" aria-pressed="${!st.fin}">${esc(t('all_fin'))}</button>` + fins.map(f => `<button class="chip" data-fin="${esc(f)}" aria-pressed="${st.fin === f}"><i style="background:${FINS[f][3]}"></i>${esc(fin(f))}</button>`).join('') + `<span class="count">${r.length} ${esc(t('products'))}</span>`;
+  $('#grid').innerHTML = r.length ? r.map(card).join('') : `<div class="empty"><h3 style="font-size:26px;margin-bottom:14px">${esc(t('nothing'))}</h3><button class="btn ghost" data-reset>${esc(t('clear'))}</button></div>`;
+}
+const goShop = () => document.getElementById('shop').scrollIntoView();
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; render(); });
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
+$('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('#size').addEventListener('change', e => { st.size = e.target.value; render(); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); st.cat = c.dataset.cat; st.size = ''; st.fin = ''; render(); goShop(); return; }
+  const o = e.target.closest('[data-open]'); if (o) { location.hash = 'p-' + o.dataset.open; return; }
+  const a = e.target.closest('[data-add]'); if (a) { const p = byId[a.dataset.add]; addToCart(p.id, p.v[0].s, 1); return; }
+  if (e.target.closest('[data-reset]')) { Object.assign(st, {q:'', size:'', fin:'', cat:''}); $('#q').value = ''; render(); }
+});
+
+// ---------- product view ----------
+let cur = null;
+function sizePicker(p) {
+  const pills = arr => arr.map(x => `<button class="pl" data-s="${esc(x.s)}" aria-pressed="${x.s === cur.s}">${esc(p.grouped ? x.len + ' mm' : x.s)}</button>`).join('');
+  if (!p.grouped) return `<div><span class="lbl">${esc(t(p.c === 'screws' ? 'size' : 'choose'))}</span><div class="pills">${pills(p.v)}</div></div>`;
+  const g = p.v.find(x => x.s === cur.s).g;
+  return `<div><span class="lbl">${esc(t('thick'))}</span><div class="pills">${[...new Set(p.v.map(x => x.g))].map(x => `<button class="pl" data-g="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join('')}</div></div>
+    <div><span class="lbl">${esc(t('length'))}</span><div class="pills">${pills(p.v.filter(x => x.g === g))}</div></div>`;
+}
+function infoHTML() {
+  const p = byId[cur.id], v = p.v.find(x => x.s === cur.s), d = tier(cur.qty);
+  const specs = {...p.x}; if (v.box) specs['Box quantity'] = `${v.box.toLocaleString('en-IN')} pcs`; if (v.gauge) specs['Size'] = `${v.len} mm long, ${GD[v.gauge].toFixed(1)} mm thick`;
+  return `<span class="sub">Core-9 · ${esc(tr(p.sub))}</span>
+    <h2 id="mt">${esc(tr(p.n))}</h2>
+    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p))}${p.real ? '' : ' · ' + esc(t('sample'))}</span>${v.box > 100 ? `<div class="unit">${esc(t('box')(v.box.toLocaleString('en-IN'), v.box / 100))}</div>` : ''}</div>
+    ${sizePicker(p)}
+    <div class="acts">
+      <div class="qty"><button data-q="-1" aria-label="Less">−</button><input id="pQty" type="number" min="1" value="${cur.qty}" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>
+      <button class="btn" id="pAdd"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>
+      <button class="btn wa" id="pOrder"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('order_wa'))}</button>
+    </div>
+    <p class="desc">${esc(tr(p.d))}</p>
+    <details class="more"><summary>${esc(t('details'))}</summary><table class="specs">${Object.entries(specs).map(([k, val]) => `<tr><th>${esc(k)}</th><td>${esc(val)}</td></tr>`).join('')}</table></details>`;
+}
+function vnote() { const p = byId[cur.id], v = p.v.find(x => x.s === cur.s); return v.gauge ? `${t('true_size')} · ${v.len} × ${GD[v.gauge].toFixed(1)} mm` : t('drag'); }
+function vfoot() {
+  const p = byId[cur.id], hinge = ['butt', 'piano', 'glass'].includes(p.model.type), a = $('#ang')?.value || (p.model.type === 'glass' ? 120 : 150);
+  $('#vnote').textContent = vnote();
+  $('#vfoot').innerHTML = `<button class="vb" id="spin" aria-pressed="${$('#spin')?.getAttribute('aria-pressed') ?? 'true'}"><svg width="18" height="18"><use href="#i-touch"/></svg>${esc(t('rotate'))}</button><button class="vb" id="resetV">${esc(t('reset'))}</button>
+    ${hinge ? `<label class="angle">${esc(t('open'))}<input type="range" id="ang" min="20" max="180" value="${a}" aria-label="${esc(t('open'))}"><span id="angOut">${a}°</span></label>` : ''}`;
+}
+function openProduct(id) {
+  const p = byId[id]; if (!p) return;
+  const qn = norm(st.q).replace(/\s+/g, '');
+  const hit = p.v.find(x => x.s === st.size) || (qn && p.v.find(x => (x.alias || '').split(' ').includes(qn)));
+  const pop = p.pose && p.v.find(x => x.len === p.pose.len && x.gauge === p.pose.gauge);
+  cur = {id, s:(hit || pop || p.v[0]).s, qty:1};
+  $('#mbox').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="pd">
+    <div class="viewer" id="viewer"><div class="vbox" id="vbox"></div>
+      <div class="photo"><img src="${p.photo || ''}" alt="Core-9 box"></div>
+      <div class="vtop"><span class="vnote" id="vnote"></span>${p.photo ? `<div class="gal"><button data-view="3d" aria-pressed="true">3D</button><button data-view="photo" aria-pressed="false" aria-label="Box photo"><img src="${p.photo}" alt=""></button></div>` : ''}</div>
+      <div class="vfoot" id="vfoot"></div>
+    </div>
+    <div class="info" id="info"></div></div>`;
+  $('#info').innerHTML = infoHTML(); vfoot();
+  $('#modal').setAttribute('aria-labelledby', 'mt');
+  show('modal'); mount3d();
+}
+function mount3d() {
+  if (!cur) return;
+  const p = byId[cur.id], v = p.v.find(x => x.s === cur.s);
+  if (window.SE3D) window.SE3D.view($('#vbox'), p, v);
+  else if (!$('#vbox img')) $('#vbox').innerHTML = `<img src="${IMG[p.id]?.[0] || FALLBACK(p.c)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
+}
+function refreshInfo(sizeChanged) {
+  $('#info').innerHTML = infoHTML(); $('#vnote').textContent = vnote();
+  if (sizeChanged && window.SE3D) { const p = byId[cur.id]; window.SE3D.update(p, p.v.find(x => x.s === cur.s)); }
+}
+$('#mbox').addEventListener('click', e => {
+  if (!cur) return;
+  const s = e.target.closest('[data-s]'); if (s) { cur.s = s.dataset.s; refreshInfo(true); return; }
+  const g = e.target.closest('[data-g]'); if (g) { cur.s = byId[cur.id].v.find(x => x.g === g.dataset.g).s; refreshInfo(true); return; }
+  const q = e.target.closest('[data-q]'); if (q) { cur.qty = Math.max(1, cur.qty + +q.dataset.q); refreshInfo(); return; }
+  const vw = e.target.closest('[data-view]'); if (vw) { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === vw)); $('#viewer').classList.toggle('showphoto', vw.dataset.view === 'photo'); return; }
+  const sp = e.target.closest('#spin'); if (sp) { const on = sp.getAttribute('aria-pressed') !== 'true'; sp.setAttribute('aria-pressed', on); window.SE3D?.spin(on); return; }
+  if (e.target.closest('#resetV')) { window.SE3D?.reset(); return; }
+  if (e.target.closest('#pAdd')) { addToCart(cur.id, cur.s, cur.qty); closeAll(); }
+  if (e.target.closest('#pOrder')) { const items = [{id:cur.id, s:cur.s, qty:cur.qty}]; closeAll(); openDetails(items); }
+});
+$('#mbox').addEventListener('input', e => { if (e.target.id === 'ang') { $('#angOut').textContent = e.target.value + '°'; window.SE3D?.angle(+e.target.value); } });
+$('#mbox').addEventListener('change', e => { if (e.target.id === 'pQty' && cur) { cur.qty = Math.max(1, Math.floor(+e.target.value) || 1); refreshInfo(); } });
+
+// ---------- cart ----------
+function renderCart() {
+  if (dmode === 'details') { $('#cartCount').textContent = totals(cart).n; renderDetails(); return; }
+  $('#dTitle').textContent = t('your_cart');
+  const tt = totals(cart);
+  $('#cartCount').textContent = tt.n;
+  $('#lines').innerHTML = cart.length ? cart.map((l, i) => {
+    const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty);
+    return `<div class="line"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div>
+      <div><b>${esc(tr(p.n))}</b><span class="m">${esc(l.s)} · ${inr(v.p)} / ${esc(unit(p))}</span>${d ? `<div class="save">✓ ${d * 100}% ${esc(t('off'))}</div>` : ''}
+      <div class="lrow"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><input data-ci="${i}" type="number" min="1" value="${l.qty}" aria-label="Quantity"><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><span class="lt">${inr(v.p * l.qty * (1 - d))}</span></div>
+      <button class="rm" data-rmi="${i}">${esc(t('remove'))}</button></div></div>`;
+  }).join('') : `<div class="empty" style="margin-top:20px"><h3 style="font-size:24px;margin-bottom:14px">${esc(t('empty'))}</h3><button class="btn" data-close data-goshop>${esc(t('see'))}</button></div>`;
+  $('#sum').innerHTML = cart.length ? `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
+    ${tt.disc ? `<div class="r save"><span>${esc(t('discount'))}</span><span>− ${inr(tt.disc)}</span></div>` : ''}
+    <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
+    ${tt.ship ? `<div class="muted" style="font-size:16px">${esc(t('more_free')(inr(FREE_SHIP - tt.after)))}</div>` : ''}
+    <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>
+    <button class="btn wa" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>
+    <div class="muted" style="font-size:15px;text-align:center">${esc(t('no_pay'))}</div>` : '';
+  document.querySelectorAll('#lines img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
+}
+$('#sum').addEventListener('click', e => {
+  if (e.target.closest('#placeOrder')) openDetails(null);
+  if (e.target.closest('#backCart')) { const bn = buyNow; dmode = 'cart'; buyNow = null; if (bn) closeAll(); else renderCart(); }
+});
+function addToCart(id, s, qty) {
+  const l = cart.find(x => x.id === id && x.s === s);
+  l ? l.qty += qty : cart.push({id, s, qty});
+  saveCart(); renderCart();
+  toast(`✓ ${t('added')}`, t('view_cart'), openCart);
+}
+$('#lines').addEventListener('click', e => {
+  const q = e.target.closest('[data-cq]'); if (q) { const l = cart[+q.dataset.cq]; l.qty = Math.max(1, l.qty + +q.dataset.d); saveCart(); renderCart(); return; }
+  const r = e.target.closest('[data-rmi]'); if (r) { const [gone] = cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); toast(tr(byId[gone.id].n), t('undo'), () => { cart.push(gone); saveCart(); renderCart(); }); return; }
+  if (e.target.closest('[data-goshop]')) goShop();
+});
+$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null) return; cart[+i].qty = Math.max(1, Math.floor(+e.target.value) || 1); saveCart(); renderCart(); });
+$('#cartOpen').addEventListener('click', () => openCart());
+function openCart() { closeAll(); dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
+
+// ---------- overlays ----------
+let lastFocus = null;
+function show(which) {
+  lastFocus = lastFocus || document.activeElement;
+  $('#toast').classList.remove('on');
+  $('#shade').classList.add('on');
+  const el = $('#' + which); el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => el.querySelector('.x')?.focus({preventScroll:true}), 40);
+}
+function closeAll(keep) {
+  $('#shade').classList.remove('on');
+  for (const el of [$('#drawer'), $('#modal')]) { el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); }
+  document.body.style.overflow = '';
+  window.SE3D?.stop();
+  if (location.hash.startsWith('#p-')) history.replaceState(null, '', location.pathname + location.search);
+  cur = null;
+  if (!keep) { lastFocus?.focus?.({preventScroll:true}); lastFocus = null; }
+}
+$('#shade').addEventListener('click', () => closeAll());
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeAll(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+let tt0;
+function toast(text, action, fn) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${esc(text)}</span>${action ? `<button>${esc(action)}</button>` : ''}`;
+  if (action) el.querySelector('button').onclick = () => { el.classList.remove('on'); fn(); };
+  el.classList.add('on'); clearTimeout(tt0); tt0 = setTimeout(() => el.classList.remove('on'), 3600);
+}
+$('#chatLink').href = waLink('Hello Shah Enterprises, I have a question about Core-9 products.');
+$('#bulkLink').href = waLink('Hello Shah Enterprises, please send bulk price for:\n');
+const route = () => { const h = location.hash.slice(1);
+  if (h.startsWith('bill-')) return showBill(h.slice(5));
+  if (h === 'orders') return showBook();
+  if (document.body.classList.contains('adm')) { document.body.classList.remove('adm'); $('#admin').innerHTML = ''; curBill = null; }
+  if (h.startsWith('p-') && byId[h.slice(2)] && (!cur || cur.id !== h.slice(2))) openProduct(h.slice(2)); };
+addEventListener('hashchange', route);
+
+// ---------- 3D hand-off ----------
+function useFallback() {
+  if (window.SE3D) return;
+  $('#top').classList.remove('loading');
+  P.forEach(p => setImg(p.id, 0, p.photo || FALLBACK(p.c)));
+  setImg('collScrews', 0, FALLBACK('screws')); setImg('collHinges', 0, FALLBACK('hinges'));
+}
+addEventListener('se3d-fail', useFallback);
+addEventListener('se3d', () => { $('#top').classList.remove('loading'); if (cur && byId[cur.id]) mount3d(); });
+setTimeout(() => { if (!window.SE3D) useFallback(); }, 12000);
+window.SHOP = {P, setImg, GD, tag:k => t(k)};
+for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['lineupImg', 'lineup']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
+// ---------- shop owner: printable bill and order book ----------
+// Fill these in: they print on every bill.
+const SHOP = {addr:'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W), Mumbai 400067', phone:'', gstin:''};
+const STATUSES = ['New', 'Confirmed', 'Ready', 'Delivered', 'Picked up', 'Cancelled'];
+const LOGO = '<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#c8231b"/><circle cx="20" cy="20" r="7" fill="#fff"/></svg>';
+const capCache = {};
+function cap(name) {
+  return capCache[name] || (capCache[name] = (async () => {
+    for (let i = 0; i < 20 && !window.claude?.use; i++) await new Promise(r => setTimeout(r, 250));
+    if (!window.claude?.use) return null;
+    try { return await Promise.race([window.claude.use(name), new Promise(r => setTimeout(() => r(null), 20000))]); } catch (e) { return null; }
+  })());
+}
+const localDate = ts => { const d = new Date(ts), p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+function words(n) {
+  n = Math.round(n); if (!n) return 'Zero';
+  const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : '');
+  const three = x => x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' + two(x % 100) : '') : two(x);
+  const out = [], cr = Math.floor(n / 1e7); n %= 1e7; const lk = Math.floor(n / 1e5); n %= 1e5; const th = Math.floor(n / 1000); n %= 1000;
+  if (cr) out.push(three(cr) + ' Crore'); if (lk) out.push(two(lk) + ' Lakh'); if (th) out.push(two(th) + ' Thousand'); if (n) out.push(three(n));
+  return out.join(' ');
+}
+function billData(o) {
+  const items = (o.it || []).map(([pi, vi, q, pAt]) => {
+    const p = P[pi], v = p?.v[vi];
+    if (!v) return {name:'Unknown item', size:'', unit:'', q, rate:pAt || 0, d:0, amt:(pAt || 0) * q, warn:null};
+    const d = tier(q);
+    return {name:'Core-9 ' + p.n.en, size:v.s, unit:p.u, q, rate:v.p, d, amt:v.p * q * (1 - d), warn:pAt != null && pAt !== v.p ? pAt : null};
+  });
+  const sub = items.reduce((s, x) => s + x.rate * x.q, 0), disc = items.reduce((s, x) => s + x.rate * x.q * x.d, 0), after = sub - disc;
+  const ship = o.d === 'P' || after >= FREE_SHIP ? 0 : SHIP;
+  return {items, sub, disc, ship, total:after + ship};
+}
+function billHTML(o, b) {
+  const dt = new Date(o.t), m = String(o.m || '');
+  return `<div class="bill" id="billDoc">
+    <div class="bh"><div class="bb"><div><b>C<svg width="28" height="28" viewBox="0 0 40 40" style="vertical-align:-3px;margin:0 1px" aria-hidden="true"><path fill="#c8231b" fill-rule="evenodd" d="M20 1.5 36 10.75v18.5L20 38.5 4 29.25v-18.5zM20 11.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z"/></svg>re-9</b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
+      <div class="bt"><h2>BILL</h2><div>Bill no: <b>${esc(o.i)}</b></div><div>Date: <b>${dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})}</b></div><div>Time: ${dt.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</div></div></div>
+    <div class="from">${esc(SHOP.addr)} · Phone: ${esc(SHOP.phone || 'to be added')}${SHOP.gstin ? ' · GSTIN: ' + esc(SHOP.gstin) : ''}</div>
+    <div class="parties">
+      <div><small>BILL TO</small><b>${esc(o.n || '—')}</b><span>Mobile: +91 ${esc(m.slice(0, 5))} ${esc(m.slice(5))}</span>${o.s ? `<span>${esc(o.s)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</div>
+      <div><small>ORDER</small><b>${o.d === 'P' ? 'Pickup from shop' : 'Home delivery'}</b><span>When: ${esc(o.w || 'As soon as possible')}</span><span>Payment: cash or UPI on ${o.d === 'P' ? 'pickup' : 'delivery'}</span><span>Ordered on WhatsApp${o.l && o.l !== 'en' ? ' · ' + ({hi:'Hindi', gu:'Gujarati'})[o.l] : ''}</span></div>
+    </div>
+    <table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Disc.</th><th class="n">Amount</th></tr></thead><tbody>
+    ${b.items.map((x, k) => `<tr><td>${k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Customer saw ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n">${x.d ? x.d * 100 + '%' : '—'}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}
+    </tbody></table>
+    <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(b.total)} only</div>
+      <table class="tbl"><tr><td>Subtotal</td><td>${inr(b.sub)}</td></tr>${b.disc ? `<tr><td>Bulk discount</td><td>− ${inr(b.disc)}</td></tr>` : ''}<tr><td>Delivery</td><td>${b.ship ? inr(b.ship) : 'Free'}</td></tr><tr class="gt"><td>Total</td><td>${inr(b.total)}</td></tr></table></div>
+    <div class="sign"><div>Customer signature</div><div>For Shah Enterprises<br>Authorised signatory</div></div>
+    <div class="bfoot">Prices include GST · <b>Thank you for choosing Core-9</b></div>
+  </div>`;
+}
+const adminOn = () => { closeAll(true); document.body.classList.add('adm'); window.scrollTo(0, 0); $('#admin').scrollTop = 0; };
+let curBill = null;
+function showBill(code) {
+  let o = null; try { o = dec(code); } catch (e) {}
+  adminOn();
+  if (!o || !Array.isArray(o.it)) { $('#admin').innerHTML = `<div class="atop"><div class="wrap"><h1>${LOGO} Bill</h1><a class="btn ghost" href="#top">Shop</a></div></div><div class="wrap book"><div class="msgbox">This bill link is not complete. Please open it again from WhatsApp.</div></div>`; return; }
+  const b = billData(o); curBill = {o, b, code};
+  const msg = (T[o.l] || T.en).confirm(o.n || '', o.i, inr(b.total), o.d);
+  $('#admin').innerHTML = `<div class="atop"><div class="wrap"><h1>${LOGO} Bill ${esc(o.i)}</h1>
+      <button class="btn" id="bPrint" onclick="window.print()"><svg width="22" height="22"><use href="#i-pdf"/></svg>Print bill</button>
+      <button class="btn ghost" id="bPdf"><svg width="22" height="22"><use href="#i-pdf"/></svg>Download PDF</button>
+      ${/^\d{10}$/.test(o.m || '') ? `<a class="btn wa" id="bCust" href="${esc('https://wa.me/91' + o.m + '?text=' + encodeURIComponent(msg))}" target="_blank" rel="noopener"><svg width="22" height="22"><use href="#i-wa"/></svg>Confirm to customer</a>` : ''}
+      <a class="btn ghost" href="#orders"><svg width="22" height="22"><use href="#i-book"/></svg>Order book</a>
+      <a class="btn ghost" href="#top">Shop</a></div>
+      <div class="wrap st" id="bSt"><span class="tagno">Checking the order book…</span></div></div>
+    <div class="paper"><div class="sc" id="sc">${billHTML(o, b)}</div></div>`;
+  fitBill(); saveOrder(o, b, code);
+}
+function fitBill() {
+  const sc = $('#sc'); if (!sc) return;
+  const s = Math.min(1, (innerWidth - 24) / 794);
+  sc.style.transform = `scale(${s})`; sc.style.marginBottom = `${-(1 - s) * sc.offsetHeight}px`;
+}
+addEventListener('resize', fitBill);
+function freshGet(ref) {
+  return new Promise((res, rej) => {
+    let un = null; const timer = setTimeout(() => { un?.(); rej({code:'timeout'}); }, 10000);
+    un = ref.onSnapshot(s => { if (!s.metadata?.fromCache) { clearTimeout(timer); un?.(); res(s); } }, e => { clearTimeout(timer); rej(e); });
+  });
+}
+async function saveOrder(o, b, code) {
+  const db = await cap('db'), box = () => $('#bSt');
+  if (!box()) return;
+  if (!db) { box().innerHTML = '<span class="tagno">The order book is kept for the shop owner signed in to Claude.</span>'; return; }
+  const ref = db.doc('orders/' + o.i);
+  try {
+    const snap = await freshGet(ref);
+    let rec = snap.exists ? {...snap.data()} : null;
+    if (!rec) {
+      rec = {id:o.i, ts:o.t, date:localDate(o.t), name:o.n || '', mobile:o.m || '', shop:o.s || '', addr:o.a || '', mode:o.d, when:o.w || '', lang:o.l || 'en',
+        items:b.items.map(x => ({n:x.name, s:x.size, u:x.unit, q:x.q, p:x.rate, d:x.d, amt:x.amt})), sub:b.sub, disc:b.disc, ship:b.ship, total:b.total, status:'New', paid:false, code, savedAt:Date.now()};
+      await ref.set(rec);
+    }
+    if (!box()) return;
+    box().innerHTML = `<span class="tagok">✓ ${snap.exists ? 'Already in order book' : 'Saved to order book'}</span>
+      <select id="bStatus" aria-label="Order status">${STATUSES.map(x => `<option ${rec.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <label><input type="checkbox" id="bPaid" ${rec.paid ? 'checked' : ''}>Paid</label>`;
+    $('#bStatus').onchange = e => ref.update({status:e.target.value}).then(() => toast('Status: ' + e.target.value)).catch(() => toast('Could not save. Try again.'));
+    $('#bPaid').onchange = e => ref.update({paid:e.target.checked}).then(() => toast(e.target.checked ? 'Marked as paid' : 'Marked as not paid')).catch(() => toast('Could not save. Try again.'));
+  } catch (e) {
+    if (box()) box().innerHTML = `<span class="tagno">The order book can’t be reached right now. The bill still works.</span>`;
+  }
+}
+const loadJs = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+async function saveFile(name, data) {
+  const dl = await cap('downloads');
+  if (dl) return dl.save({filename:name, data});
+  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return {status:'saved'};
+}
+async function billPdf() {
+  if (!curBill) return;
+  const btn = $('#bPdf'), old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Preparing PDF…';
+  try {
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await document.fonts.ready;
+    const wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.innerHTML = billHTML(curBill.o, curBill.b); wrap.firstElementChild.removeAttribute('id'); document.body.appendChild(wrap);
+    let canvas;
+    try { canvas = await window.html2canvas(wrap.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false, width:794, windowWidth:1200, scrollX:0, scrollY:0}); } finally { wrap.remove(); }
+    if (!canvas.width || !canvas.height) throw new Error('empty canvas');
+    const pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', compress:true});
+    const w = 210, h = canvas.height * w / canvas.width, img = canvas.toDataURL('image/jpeg', .93);
+    for (let y = 0; y < h - .5; y += 297) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, w, h); }
+    window.__lastPdf = await saveFile(`Core-9 bill ${curBill.o.i}.pdf`, pdf.output('blob'));
+    toast('Bill PDF ready to print');
+  } catch (e) {
+    console.warn('pdf', e?.code || e?.message || e);
+    toast(e?.code === 'declined' ? 'Download cancelled' : e?.code === 'host_unavailable' ? 'Open this page in a browser to save the PDF' : 'Could not make the PDF. Please try again.');
+  } finally { btn.disabled = false; btn.innerHTML = old; }
+}
+let ORD = null, unsubBook = null, bkFilter = 'open', bkQ = '';
+const isDone = x => ['Delivered', 'Picked up', 'Cancelled'].includes(x.status);
+async function showBook() {
+  adminOn();
+  $('#admin').innerHTML = `<div class="atop"><div class="wrap"><h1>${LOGO} Core-9 order book</h1><button class="btn ghost" id="csv"><svg width="22" height="22"><use href="#i-pdf"/></svg>Download for Excel</button><a class="btn ghost" href="#top">Shop</a></div></div>
+    <div class="wrap" style="padding-top:20px"><div class="paste"><label for="pasteBox"><b>Open a bill from a WhatsApp order</b><span>In WhatsApp, long-press the order message, tap Copy, then paste it here.</span></label>
+      <textarea id="pasteBox" rows="3" placeholder="Paste the order message here"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="pasteGo"><svg width="22" height="22"><use href="#i-pdf"/></svg>Open bill</button><span class="err" id="pasteErr"></span></div></div></div>
+    <div class="wrap book" id="bk"><div class="msgbox">Loading orders…</div></div>`;
+  $('#csv').onclick = exportCsv;
+  $('#pasteGo').onclick = () => openPasted(true);
+  $('#pasteBox').addEventListener('input', () => openPasted(false));
+  const db = await cap('db');
+  if (location.hash !== '#orders') return;
+  if (!db) { $('#bk').innerHTML = '<div class="msgbox">The order book opens only for the shop owner, signed in to Claude. Customers never see it.</div>'; return; }
+  if (ORD) drawBook();
+  if (!unsubBook) {
+    const timer = setTimeout(() => { if (!ORD && $('#bk')) $('#bk').innerHTML = '<div class="msgbox">The order book can’t be reached yet. Please check the internet connection.</div>'; }, 10000);
+    unsubBook = db.collection('orders').orderBy('ts', 'desc').limit(1000).onSnapshot(s => { clearTimeout(timer); ORD = s.docs.map(d => d.data()); if (location.hash === '#orders') drawBook(); },
+      e => { clearTimeout(timer); unsubBook = null; if ($('#bk')) $('#bk').innerHTML = '<div class="msgbox">Could not open the order book. Please reload the page.</div>'; });
+  }
+}
+function codeFrom(text) {
+  const m = String(text).match(/bill-([0-9A-Za-z\-\s]{20,})/);
+  if (m) return m[1].replace(/[^0-9A-Za-z]/g, '');
+  const bare = String(text).replace(/\s|-/g, '');
+  return /^[0-9A-Za-z]{40,}$/.test(bare) ? bare : null;
+}
+function openPasted(loud) {
+  const v = $('#pasteBox').value; if (!v.trim()) { if (loud) $('#pasteErr').textContent = 'Paste the WhatsApp order message first.'; return; }
+  const code = codeFrom(v);
+  let ok = false; try { ok = !!(code && Array.isArray(dec(code).it)); } catch (e) {}
+  if (ok) { location.hash = 'bill-' + code; return; }
+  if (loud || v.length > 60) $('#pasteErr').textContent = 'This message has no bill code. Copy the whole order message, including the last line.';
+}
+function drawBook() {
+  const bk = $('#bk'); if (!bk || !ORD) return;
+  if (!$('#bkList')) bk.innerHTML = `<div class="stats" id="bkStats"></div><div class="bkt"><input id="bkQ" type="search" placeholder="Search name, mobile or bill no" aria-label="Search orders" value="${esc(bkQ)}"></div><div class="chips" id="bkF"></div><div id="bkList"></div>`;
+  const today = localDate(Date.now()), month = today.slice(0, 7), live = ORD.filter(x => x.status !== 'Cancelled');
+  const sum = a => a.reduce((s, x) => s + (+x.total || 0), 0);
+  const td = live.filter(x => x.date === today), mo = live.filter(x => String(x.date || '').startsWith(month));
+  $('#bkStats').innerHTML = [[`${td.length} orders`, `Today · ${inr(sum(td))}`], [inr(sum(mo)), `This month · ${mo.length} orders`], [String(ORD.filter(x => !isDone(x)).length), 'Open orders'], [inr(sum(live.filter(x => !x.paid))), 'Not paid yet']]
+    .map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const F = [['open', 'Open'], ['New', 'New'], ['Ready', 'Ready'], ['done', 'Completed'], ['unpaid', 'Not paid'], ['all', 'All']];
+  $('#bkF').innerHTML = F.map(([k, l]) => `<button class="chip" data-bf="${k}" aria-pressed="${bkFilter === k}">${l}</button>`).join('');
+  const q = bkQ.trim().toLowerCase();
+  const rows = ORD.filter(x => (bkFilter === 'all' || (bkFilter === 'open' && !isDone(x)) || (bkFilter === 'done' && isDone(x)) || (bkFilter === 'unpaid' && !x.paid && x.status !== 'Cancelled') || x.status === bkFilter)
+    && (!q || [x.name, x.mobile, x.id, x.shop].join(' ').toLowerCase().includes(q)));
+  $('#bkList').innerHTML = rows.length ? rows.map(x => {
+    const n = (x.items || []).length, d = new Date(x.ts);
+    return `<div class="orow" data-id="${esc(x.id)}">
+      <div><b>${d.toLocaleDateString('en-IN', {day:'numeric', month:'short'})}</b><span class="m">${d.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</span></div>
+      <div><b>${esc(x.name || '—')}</b><span class="m">+91 ${esc(x.mobile || '')}${x.shop ? ' · ' + esc(x.shop) : ''} · ${esc(x.id)}</span></div>
+      <div><span class="m">${x.mode === 'P' ? 'Pickup' : 'Delivery'}</span><b>${n} item${n === 1 ? '' : 's'}</b></div>
+      <div><b>${inr(+x.total || 0)}</b></div>
+      <select data-st aria-label="Status">${STATUSES.map(s => `<option ${x.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <label><input type="checkbox" data-paid ${x.paid ? 'checked' : ''}>Paid</label>
+      ${/^[0-9A-Za-z]+$/.test(x.code || '') ? `<a class="btn ghost" href="#bill-${x.code}">Bill</a>` : ''}</div>`;
+  }).join('') : `<div class="msgbox">${ORD.length ? 'No orders match.' : 'No orders yet. Each order is saved here when you open its bill link from WhatsApp.'}</div>`;
+}
+$('#admin').addEventListener('input', e => { if (e.target.id === 'bkQ') { bkQ = e.target.value; drawBook(); } });
+$('#admin').addEventListener('click', e => {
+  const f = e.target.closest('[data-bf]'); if (f) { bkFilter = f.dataset.bf; drawBook(); return; }
+  if (e.target.closest('#bPdf')) billPdf();
+});
+$('#admin').addEventListener('change', async e => {
+  const row = e.target.closest('.orow'); if (!row) return;
+  const db = await cap('db'); if (!db) return;
+  const ref = db.doc('orders/' + row.dataset.id);
+  const patch = e.target.matches('[data-st]') ? {status:e.target.value} : e.target.matches('[data-paid]') ? {paid:e.target.checked} : null;
+  if (patch) ref.update(patch).then(() => toast('Saved')).catch(() => toast('Could not save. Try again.'));
+});
+async function exportCsv() {
+  if (!ORD) { toast('Open the order book first'); return; }
+  const rows = [['Date', 'Time', 'Bill no', 'Customer', 'Mobile', 'Shop', 'Address', 'Type', 'When', 'Items', 'Total', 'Status', 'Paid']];
+  for (const x of ORD) { const d = new Date(x.ts); rows.push([x.date, d.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'}), x.id, x.name, x.mobile, x.shop, x.addr, x.mode === 'P' ? 'Pickup' : 'Delivery', x.when, (x.items || []).map(i => `${i.n} ${i.s} x${i.q}`).join('; '), Math.round(x.total || 0), x.status, x.paid ? 'Yes' : 'No']); }
+  const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  try { await saveFile(`Core-9 orders ${localDate(Date.now())}.csv`, csv); toast('Order list saved'); } catch (e) { toast(e?.code === 'declined' ? 'Download cancelled' : 'Could not save the file'); }
+}
+
+applyLang(); route();
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const SHOP = window.SHOP, GD = SHOP.GD;
+try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw new Error('no webgl'); }
+catch (e) { dispatchEvent(new Event('se3d-fail')); throw e; }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- materials ----------
+const brushed = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d'); x.fillStyle = '#d9d9d9'; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 3200; i++) {
+    const y = Math.random() * 512, v = 160 + Math.random() * 95 | 0, sx = Math.random() * 512;
+    x.strokeStyle = `rgb(${v},${v},${v})`; x.globalAlpha = .28; x.lineWidth = Math.random() * 1.2 + .3;
+    x.beginPath(); x.moveTo(sx - 300, y); x.lineTo(sx + 300, y); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+})();
+// [colour, roughness, metalness]
+const FIN = {stainless:[0xc9ccd0,.15,1], satin:[0xbfc2c6,.3,1], nickel:[0xd6d0c4,.16,1], chrome:[0xf1f3f5,.04,1], zinc:[0xc8d1da,.22,1], brass:[0xc89d55,.2,1], black:[0x1b1c1f,.36,.6]};
+const MATS = {}, DARKS = {};
+const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, clearcoat:f === 'black' ? .4 : f === 'chrome' ? .6 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
+// darker, duller copy for recesses and cavities, where little light reaches
+const cavity = f => DARKS[f] || (DARKS[f] = new THREE.MeshPhysicalMaterial({color:new THREE.Color(FIN[f][0]).multiplyScalar(.42), roughness:Math.min(1, FIN[f][1] + .25), metalness:FIN[f][2], side:THREE.DoubleSide}));
+const dark = new THREE.MeshStandardMaterial({color:0x060708, roughness:.75, metalness:.4});
+const glassMat = new THREE.MeshPhysicalMaterial({color:0xd6efe9, metalness:0, roughness:.03, transparent:true, opacity:.26, clearcoat:1, envMapIntensity:1.6, side:THREE.DoubleSide, depthWrite:false});
+const mesh = (g, m) => new THREE.Mesh(g, m);
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// ---------- models (millimetres) ----------
+// Phillips recess: a cross-shaped hole in the top face with tapered walls going down into the head
+function phillips(g, d, topR, armL, h, f, rot = .5) {
+  const a = d * .07, b = d * .13, l = armL, dp = d * .34;
+  const pts = [[l, -a], [l, a], [b, b], [a, l], [-a, l], [-b, b], [-l, a], [-l, -a], [-b, -b], [-a, -l], [a, -l], [b, -b]]
+    .map(([x, z]) => [x * Math.cos(rot) - z * Math.sin(rot), x * Math.sin(rot) + z * Math.cos(rot)]);
+  const top = new THREE.Shape(); top.absarc(0, 0, topR, 0, Math.PI * 2, false);
+  const hole = new THREE.Path(); [...pts].reverse().forEach(([x, z], i) => i ? hole.lineTo(x, -z) : hole.moveTo(x, -z)); hole.closePath(); top.holes.push(hole);
+  const cap = mesh(new THREE.ShapeGeometry(top, 48).rotateX(-Math.PI / 2), metal(f)); cap.position.y = h; g.add(cap);
+  const pos = [], s = .12, n = pts.length;
+  for (let k = 0; k < n; k++) {
+    const [x1, z1] = pts[k], [x2, z2] = pts[(k + 1) % n];
+    const p1 = [x1, h, z1], p2 = [x2, h, z2], q1 = [x1 * s, h - dp, z1 * s], q2 = [x2 * s, h - dp, z2 * s];
+    pos.push(...p1, ...q1, ...p2, ...p2, ...q1, ...q2);
+  }
+  for (let k = 1; k < n - 1; k++) pos.push(pts[0][0] * s, h - dp, pts[0][1] * s, pts[k][0] * s, h - dp, pts[k][1] * s, pts[k + 1][0] * s, h - dp, pts[k + 1][1] * s);
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); wg.computeVertexNormals();
+  g.add(mesh(wg, cavity(f)));
+}
+function head(type, d, m, f = 'stainless') {
+  const R = d / 2, rc = R * .7, g = new THREE.Group(); let h, rh;
+  if (type === 'hex') {
+    h = d * .62; rh = d * .78;
+    const w = mesh(new THREE.CylinderGeometry(d * 1.08, d * 1.1, d * .16, 64), m); w.position.y = d * .08;
+    const hx = mesh(new THREE.CylinderGeometry(rh, rh, h - d * .16, 6), m); hx.position.y = d * .16 + (h - d * .16) / 2;
+    const ch = mesh(new THREE.CylinderGeometry(rh * .82, rh, d * .06, 6), m); ch.position.y = h + d * .03;
+    g.add(w, hx, ch); return {g, h:h + d * .06};
+  }
+  let pts, topR, armL;
+  if (type === 'pan') { rh = d * .96; h = d * .64; topR = rh * .52; armL = rh * .44; pts = [[rc, 0], [rh * .97, 0], [rh, h * .1], [rh, h * .42], [rh * .92, h * .74], [rh * .72, h * .94], [topR, h]]; }
+  else if (type === 'bugle') { rh = d * 1.04; h = d * .6; topR = rh * .97; armL = rh * .62; pts = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([rc + (rh - rc) * (1 - Math.cos(t * Math.PI / 2)), h * .88 * Math.sin(t * Math.PI / 2) ** 1.6]); } pts.push([rh, h * .94], [topR, h]); }
+  else { rh = d * 1.0; h = rh * .58; topR = rh * .96; armL = rh * .64; pts = [[rc, 0], [rh * .99, h * .88], [rh, h * .94], [topR, h]]; }
+  g.add(mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(Math.max(x, .001), y)), 96), m));
+  phillips(g, d, topR, armL, h, f);
+  return {g, h};
+}
+// self-tapping (type AB) thread pitch in mm by gauge
+const AB = {4:1.06, 5:1.27, 6:1.27, 7:1.41, 8:1.41, 10:1.59, 12:1.81, 14:1.81};
+function screw({len = 38, gauge = 8, head: ht = 'csk', fin = 'stainless', fine = false, tip = 'sharp'} = {}) {
+  const d = GD[gauge] || 4.17, R = d / 2;
+  const pitch = fine ? d * .28 : tip === 'drill' ? (AB[gauge] || d * .35) : ht === 'csk' && fin === 'zinc' ? d * .45 : (AB[gauge] || d * .35);
+  const rc = R * (fine ? .74 : .7), depth = R - rc, tipLen = tip === 'drill' ? d * 1.5 : Math.max(d * 1.1, pitch * 2.2);
+  const m = metal(fin), g = new THREE.Group();
+  const U = 72, V = Math.max(80, Math.ceil(len / pitch * 22)), pos = new Float32Array((U + 1) * (V + 1) * 3), uv = new Float32Array((U + 1) * (V + 1) * 2), idx = [];
+  let p = 0, q = 0;
+  for (let j = 0; j <= V; j++) {
+    const z = len * j / V, k = Math.min(1, (len - z) / tipLen);
+    let amp = sm(0, pitch * 1.2, z);
+    if (tip === 'drill') amp *= sm(d * .9, d * 1.5, len - z);
+    for (let i = 0; i <= U; i++) {
+      const th = i / U * Math.PI * 2; let t = (z / pitch - i / U) % 1; if (t < 0) t += 1;
+      const tri = 1 - Math.abs(2 * t - 1), prof = Math.pow(Math.max(0, (tri - .2) / .8), 1.15);
+      const core = tip === 'drill' && k < 1 ? rc * Math.pow(k, .55) : rc * Math.pow(k, .8);
+      const r = core + depth * prof * amp * Math.min(1, k * 1.6);
+      pos[p++] = r * Math.cos(th); pos[p++] = -z; pos[p++] = r * Math.sin(th);
+      uv[q++] = i / U * 2; uv[q++] = z / len;
+    }
+  }
+  for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) { const a = j * (U + 1) + i, b = a + U + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+  const nr = geo.attributes.normal;   // weld the seam so no line shows down the shank
+  for (let j = 0; j <= V; j++) { const a = j * (U + 1), b = a + U; for (let c = 0; c < 3; c++) { const v = (nr.array[a * 3 + c] + nr.array[b * 3 + c]) / 2; nr.array[a * 3 + c] = nr.array[b * 3 + c] = v; } }
+  g.add(mesh(geo, m));
+  const hd = head(ht, d, m, fin); g.add(hd.g);
+  const top = new THREE.Object3D(); top.position.y = hd.h; g.add(top);
+  return {obj:g, anchor:top, height:len + hd.h};
+}
+function leafGeo(W, H, t, R, holes, holeR, corner) {
+  const s = new THREE.Shape(), x0 = R * .3, c = corner;
+  s.moveTo(x0, -H / 2); s.lineTo(W - c, -H / 2); s.quadraticCurveTo(W, -H / 2, W, -H / 2 + c); s.lineTo(W, H / 2 - c); s.quadraticCurveTo(W, H / 2, W - c, H / 2); s.lineTo(x0, H / 2); s.lineTo(x0, -H / 2);
+  for (const [hx, hy] of holes) { const h = new THREE.Path(); h.absarc(hx, hy, holeR, 0, Math.PI * 2, true); s.holes.push(h); }
+  const g = new THREE.ExtrudeGeometry(s, {depth:t, bevelEnabled:true, bevelThickness:t * .16, bevelSize:t * .16, bevelSegments:3, curveSegments:36});
+  g.translate(0, 0, -t / 2); return g;
+}
+function butt({H = 89, fin = 'satin', angle = 150, piano = false} = {}) {
+  const m = metal(fin), W = piano ? 16 : H * .47, t = piano ? 1.2 : 2.6, R = piano ? 2.3 : Math.max(4.6, H * .062), n = piano ? 26 : 5;
+  const holes = [];   // staggered pattern: 3 holes per leaf on 3 inch, 4 on 4 and 5 inch
+  if (piano) for (let i = 0; i < 6; i++) holes.push([W * .6, -H / 2 + H * (i + .5) / 6]);
+  else if (H < 90) holes.push([W * .64, H * .33], [W * .44, 0], [W * .64, -H * .33]);
+  else holes.push([W * .66, H * .37], [W * .42, H * .13], [W * .42, -H * .13], [W * .66, -H * .37]);
+  const r1 = piano ? 1.4 : 2.5, r2 = piano ? 2.2 : 4.6;      // screw hole and countersink radius
+  const geo = leafGeo(W, H, t, R, holes, r2, piano ? 1 : 2.5);
+  const sink = new THREE.LatheGeometry([new THREE.Vector2(r1, -t / 2 - t * .14), new THREE.Vector2(r1, -t * .1), new THREE.Vector2(r2, t / 2 + t * .14)], 48).rotateX(Math.PI / 2);
+  const leaf = new THREE.Group(); leaf.add(mesh(geo, m));
+  for (const [hx, hy] of holes) { const c = mesh(sink, cavity(fin)); c.position.set(hx, hy, 0); leaf.add(c); }
+  const A = new THREE.Group(), B = new THREE.Group();
+  A.add(leaf); const lb = leaf.clone(); lb.scale.x = -1; B.add(lb);
+  const gap = piano ? .25 : .6, h = (H - (n - 1) * gap) / n, e = Math.min(R * .18, h * .2);
+  const kg = new THREE.LatheGeometry([[.001, -h / 2], [R - e, -h / 2], [R - e * .3, -h / 2 + e * .3], [R, -h / 2 + e], [R, h / 2 - e], [R - e * .3, h / 2 - e * .3], [R - e, h / 2], [.001, h / 2]].map(([x, y]) => new THREE.Vector2(x, y)), 64);
+  for (let i = 0; i < n; i++) { const k = mesh(kg, m); k.position.y = -H / 2 + h / 2 + i * (h + gap); (i % 2 ? B : A).add(k); }
+  if (!piano) for (const i of [0, n - 2]) { const br = mesh(new THREE.CylinderGeometry(R * .93, R * .93, gap + .5, 48), cavity(fin)); br.position.y = -H / 2 + (i + 1) * (h + gap) - gap / 2; A.add(br); }   // ball bearing rings
+  if (!piano) for (const sg of [1, -1]) {
+    const fin2 = mesh(new THREE.LatheGeometry([[.001, 0], [R * .86, 0], [R * .86, .9], [R * .7, 1.6], [R * .45, 2.3], [.001, 2.6]].map(([x, y]) => new THREE.Vector2(x, y)), 48), m);
+    fin2.position.y = sg * H / 2 + sg * .2; if (sg < 0) fin2.rotation.x = Math.PI; A.add(fin2);
+  }
+  const g = new THREE.Group(); g.add(A, B);
+  const set = a => { B.rotation.y = Math.PI - a * Math.PI / 180; }; set(angle);
+  const top = new THREE.Object3D(); top.position.y = H / 2 + 2; g.add(top);
+  return {obj:g, setAngle:set, anchor:top};
+}
+function concealed({fin = 'nickel', overlay = 'Full overlay', damper = false} = {}) {
+  const m = metal(fin), g = new THREE.Group(), crank = overlay.startsWith('Half') ? 3.5 : overlay.startsWith('Inset') ? 7 : 0;
+  const s = new THREE.Shape(); for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), x = -2.5 + 20.5 * Math.sign(c) * Math.abs(c) ** .7, y = 28.5 * Math.sign(sn) * Math.abs(sn) ** .6; i ? s.lineTo(x, y) : s.moveTo(x, y); }
+  for (const [hx, hy, r] of [[0, 0, 17.6], [-9.5, -22.5, 2.3], [-9.5, 22.5, 2.3]]) { const h = new THREE.Path(); h.absarc(hx, hy, r, 0, Math.PI * 2, true); s.holes.push(h); }
+  const fl = mesh(new THREE.ExtrudeGeometry(s, {depth:1.3, bevelEnabled:true, bevelThickness:.35, bevelSize:.35, bevelSegments:2, curveSegments:48}).rotateX(-Math.PI / 2), m); g.add(fl);
+  const V2 = (x, y) => new THREE.Vector2(x, y);
+  g.add(mesh(new THREE.LatheGeometry([V2(.01, -12.6), V2(14, -12.4), V2(17.2, -11.4), V2(17.5, -9), V2(17.5, .2)], 72), m));
+  g.add(mesh(new THREE.LatheGeometry([V2(16.5, .3), V2(16.5, -10.2), V2(13, -11.2), V2(.01, -11.5)], 72), cavity(fin)));
+  const link = mesh(new RoundedBoxGeometry(14, 10, 12, 3, 2), m); link.position.set(6, -4, 0); g.add(link);
+  const pin = mesh(new THREE.CylinderGeometry(1.4, 1.4, 15, 24).rotateX(Math.PI / 2), m); pin.position.set(9, -1.5, 0); g.add(pin);
+  if (damper) { const dm = mesh(new THREE.CylinderGeometry(3.2, 3.2, 13, 32).rotateX(Math.PI / 2), metal('black')); dm.position.set(-6, -6, 0); g.add(dm); }
+  const c = crank, ap = new THREE.Shape();   // side profile of the pressed-steel arm: gooseneck out of the cup, long flat back
+  ap.moveTo(5, -2); ap.quadraticCurveTo(12, 8.5 + c, 26, 10.5 + c); ap.lineTo(70, 10.5 + c); ap.quadraticCurveTo(75, 10.5 + c, 75, 6.5 + c); ap.lineTo(75, 3 + c); ap.lineTo(30, 3 + c); ap.quadraticCurveTo(18, 3 + c, 11, -4); ap.closePath();
+  g.add(mesh(new THREE.ExtrudeGeometry(ap, {depth:13, bevelEnabled:true, bevelThickness:1, bevelSize:1, bevelSegments:3, curveSegments:24}).translate(0, 0, -6.5), m));
+  const plate = mesh(new RoundedBoxGeometry(22, 4, 40, 3, 1.6), m); plate.position.set(54, 1.2, 0); g.add(plate);
+  for (const z of [-16, 16]) { const hd = head('csk', 4.2, m, fin); hd.g.scale.setScalar(.95); hd.g.position.set(54, 1.1, z); g.add(hd.g); }
+  for (const x of [38, 54]) { const sc = head('pan', 4.6, m, fin); sc.g.position.set(x, 11.4 + c, 0); g.add(sc.g); }
+  const slot = mesh(new RoundedBoxGeometry(9, .6, 4, 2, .3), cavity(fin)); slot.position.set(65, 11.55 + c, 0); g.add(slot);
+  const clip = mesh(new RoundedBoxGeometry(8, 3, 13, 2, 1.2), m); clip.position.set(77, 7.5 + c, 0); clip.rotation.z = -.25; g.add(clip);
+  const top = new THREE.Object3D(); top.position.set(45, 12 + c, 0); g.add(top);
+  return {obj:g, anchor:top};
+}
+function glassHinge({fin = 'chrome', angle = 120} = {}) {
+  const m = metal(fin), g = new THREE.Group(), door = new THREE.Group();
+  const pane = mesh(new RoundedBoxGeometry(70, 96, 6, 2, .8), glassMat); pane.position.set(44, 0, 0); door.add(pane);
+  for (const z of [-4.9, 4.9]) { const c = mesh(new RoundedBoxGeometry(26, 38, 3.6, 3, 1.4), m); c.position.set(18, 0, z); door.add(c); }
+  for (const y of [-9, 9]) { const cap = mesh(new THREE.CylinderGeometry(2.8, 2.8, 1.2, 32).rotateX(Math.PI / 2), m); cap.position.set(20, y, 7.2); door.add(cap); }
+  const kn = mesh(new THREE.CylinderGeometry(4.6, 4.6, 38, 40), m); g.add(kn);
+  const wing = mesh(new RoundedBoxGeometry(24, 38, 3.4, 3, 1.3), m); wing.position.set(-14, 0, 0); g.add(wing);
+  for (const y of [-10, 10]) { const hd = head('csk', 3.5, m, fin); hd.g.rotation.x = Math.PI / 2; hd.g.position.set(-16, y, 1.5); g.add(hd.g); }
+  g.add(door);
+  const set = a => { door.rotation.y = Math.PI - a * Math.PI / 180; }; set(angle);
+  return {obj:g, setAngle:set};
+}
+function build(model, v) {
+  if (model.type === 'screw') return screw({...model, len:v?.len || 38, gauge:v?.gauge || 8});
+  if (model.type === 'butt') return butt({fin:model.fin, H:v?.h || 89, angle:model.angle || 150});
+  if (model.type === 'piano') return butt({fin:model.fin, H:240, piano:true, angle:model.angle || 150});
+  if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || 'Full overlay'});
+  return glassHinge({fin:model.fin, angle:model.angle || 120});
+}
+
+// ---------- studio ----------
+function renderer(canvas, preserve) {
+  const r = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!preserve, powerPreference:'high-performance'});
+  r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap; r.setClearColor(0, 0);
+  return r;
+}
+// product-photo studio: grey room, big overhead softbox, tall strip lights for crisp highlights on metal
+function studioEnv(r) {
+  const sc = new THREE.Scene();
+  sc.add(mesh(new THREE.BoxGeometry(24, 14, 24), new THREE.MeshBasicMaterial({color:0x666a70, side:THREE.BackSide})));
+  const fl = mesh(new THREE.PlaneGeometry(24, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color:0x9a9da2})); fl.position.y = -2.5; sc.add(fl);
+  const panel = (w, h, x, y, z, k, tint = 0xffffff) => { const c = new THREE.Color(tint).multiplyScalar(k); const p = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); p.position.set(x, y, z); p.lookAt(0, .5, 0); sc.add(p); };
+  panel(9, 9, 0, 6.8, 0, 3.2);              // overhead softbox
+  panel(2, 8, -7, 2.5, 4, 6);               // key strip, front left
+  panel(3.5, 6, 7, 2, 3, 2.2);              // fill, right
+  panel(1.2, 7, -3.5, 2.5, -8, 5, 0xe8f0ff); // rim strips behind
+  panel(1.2, 7, 4, 2.5, -8, 5, 0xe8f0ff);
+  panel(12, 6, 0, 2.5, 10, 1.9);            // large front softbox for flat faces
+  panel(6, 1.4, 0, -1.8, 8, 1.6);           // low front bounce card
+  const pm = new THREE.PMREMGenerator(r), tex = pm.fromScene(sc, .015).texture; pm.dispose(); return tex;
+}
+function studio(r) {
+  const scene = new THREE.Scene();
+  scene.environment = studioEnv(r);
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.4, 6, 3.2); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-2.4, right:2.4, top:2.4, bottom:-2.4, near:.5, far:20}); key.shadow.radius = 14; key.shadow.blurSamples = 24; key.shadow.bias = -.0005;
+  const rim = new THREE.DirectionalLight(0xe8eeff, .9); rim.position.set(-4, 2.5, -5);
+  const warm = new THREE.DirectionalLight(0xfff3e4, .35); warm.position.set(5, 1, -1);
+  const ground = mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({opacity:.3})); ground.receiveShadow = true;
+  scene.add(key, rim, warm, ground);
+  return {scene, ground};
+}
+function place(obj, rot, S, gap = .04) {
+  obj.rotation.set(...rot); obj.position.set(0, 0, 0);
+  const w = new THREE.Group(); w.add(obj); obj.updateMatrixWorld(true);
+  const sp = new THREE.Box3().setFromObject(obj).getBoundingSphere(new THREE.Sphere());
+  obj.position.copy(sp.center).negate(); w.scale.setScalar(1 / sp.radius); w.updateMatrixWorld(true);
+  S.ground.position.y = new THREE.Box3().setFromObject(w).min.y - gap;
+  w.traverse(o => { if (o.isMesh && o.material !== glassMat) { o.castShadow = true; o.receiveShadow = false; } });
+  return w;
+}
+const dispose = o => o.traverse(x => x.geometry?.dispose());
+function frame(cam, aspect, dir, k = 1) {
+  const f = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(f) * aspect);
+  cam.aspect = aspect; cam.updateProjectionMatrix();
+  cam.position.set(...dir).normalize().multiplyScalar(1.06 / Math.sin(Math.min(f, hf)) * k); cam.lookAt(0, 0, 0);
+}
+
+// ---------- still renders ----------
+let T;
+async function shot(make, {w = 960, h = 960, rot = [0, 0, 0], dir = [0, .5, 1], k = 1, labels = null} = {}) {
+  if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
+  T.r.setPixelRatio(1); T.r.setSize(w, h, false);
+  const o = place(make(), rot, T.S); T.S.scene.add(o);
+  frame(T.cam, w / h, dir, k); T.r.render(T.S.scene, T.cam);
+  let out = T.r.domElement;
+  if (labels) {
+    await document.fonts.ready;
+    out = document.createElement('canvas'); out.width = w; out.height = h; const x = out.getContext('2d'); x.drawImage(T.r.domElement, 0, 0);
+    x.font = '700 40px Manrope, sans-serif'; x.fillStyle = '#3f444b'; x.textAlign = 'center';
+    const v = new THREE.Vector3();
+    for (const [a, t] of labels) { a.getWorldPosition(v).project(T.cam); x.fillText(t, (v.x + 1) / 2 * w, (1 - v.y) / 2 * h); }
+  }
+  const url = await new Promise(res => out.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .92));
+  T.S.scene.remove(o); dispose(o);
+  await new Promise(r => setTimeout(r, 0));
+  return url;
+}
+const POSE = {
+  screw:[[[.2, .5, -1.0], [0, .55, 1]], [[-.15, 2.2, -1.25], [.3, .3, 1]]],
+  butt:[[[0, -.55, 0], [0, .35, 1]], [[.1, .9, 0], [.4, .5, 1]]],
+  piano:[[[-1.05, .15, -.6], [0, .6, 1]], [[-.9, -.4, -.9], [.2, .7, 1]]],
+  concealed:[[[.15, -.7, 0], [0, .75, 1]], [[.1, 2.3, 0], [.3, .45, 1]]],
+  glass:[[[0, -.7, 0], [0, .35, 1]], [[0, .9, 0], [.3, .4, 1]]]
+};
+// rotating steel hex nut for the logo: 36 frames rendered once into a sprite strip
+async function nutSprite() {
+  if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
+  const N = 36, px = 128, sh = new THREE.Shape();
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; i ? sh.lineTo(Math.cos(a), Math.sin(a)) : sh.moveTo(Math.cos(a), Math.sin(a)); } sh.closePath();
+  const hole = new THREE.Path(); hole.absarc(0, 0, .5, 0, Math.PI * 2, true); sh.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(sh, {depth:.5, bevelEnabled:true, bevelThickness:.09, bevelSize:.09, bevelSegments:3, curveSegments:48}).translate(0, 0, -.25);
+  const nut = new THREE.Group(), spinG = new THREE.Group(); nut.add(spinG); spinG.add(mesh(geo, metal('stainless')));
+  const th = mesh(new THREE.CylinderGeometry(.5, .5, .66, 48, 1, true).rotateX(Math.PI / 2), cavity('stainless')); spinG.add(th);
+  const w = place(nut, [-.42, .34, 0], T.S); T.S.scene.add(w); T.S.ground.visible = false;
+  T.r.setPixelRatio(1); T.r.setSize(px, px, false); frame(T.cam, 1, [0, 0, 1], .66);
+  const strip = document.createElement('canvas'); strip.width = px * N; strip.height = px; const x = strip.getContext('2d');
+  for (let i = 0; i < N; i++) { spinG.rotation.z = -i / N * Math.PI / 3; T.r.render(T.S.scene, T.cam); x.drawImage(T.r.domElement, i * px, 0); }
+  T.S.scene.remove(w); dispose(w); T.S.ground.visible = true;
+  const url = await new Promise(res => strip.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .9));
+  const el = document.getElementById('nut3d'); el.style.backgroundImage = `url(${url})`; el.classList.add('on');
+}
+async function stills() {
+  try { await nutSprite(); } catch (e) { console.warn(e); }
+  for (const p of SHOP.P) {
+    const v = p.v.find(x => x.len === p.pose?.len && x.gauge === p.pose?.gauge) || p.v[0];
+    const ps = POSE[p.model.type];
+    for (let i = 0; i < 2; i++) SHOP.setImg(p.id, i, await shot(() => build({...p.model, angle:i ? 95 : undefined}, v).obj, {rot:ps[i][0], dir:ps[i][1], k:p.model.type === 'screw' ? .82 : .95}));
+  }
+  SHOP.setImg('collScrews', 0, await shot(() => {
+    const g = new THREE.Group(), a = screw({len:50, gauge:10, head:'csk'}).obj, b = screw({len:38, gauge:10, head:'pan'}).obj, c = screw({len:25, gauge:8, head:'csk'}).obj;
+    a.rotation.set(0, 0, -.95); a.position.set(-6, 14, 0); b.rotation.set(.3, 1, 1.1); b.position.set(10, -2, 14); c.rotation.set(0, .6, -1.35); c.position.set(-4, -6, -16);
+    g.add(a, b, c); return g;
+  }, {w:1000, h:800, rot:[0, .3, 0], dir:[0, .6, 1], k:.78}));
+  SHOP.setImg('collHinges', 0, await shot(() => {
+    const g = new THREE.Group(), a = concealed({damper:true}).obj, b = butt({fin:'stainless', angle:120}).obj;
+    a.rotation.set(.1, -.5, 0); a.position.set(-12, -8, 18); b.rotation.set(0, -.5, 0); b.position.set(36, 30, -30);
+    g.add(a, b); return g;
+  }, {w:1000, h:800, dir:[0, .5, 1], k:.85}));
+  const anchors = [];
+  SHOP.setImg('lineup', 0, await shot(() => {
+    const g = new THREE.Group(); let x = 0;
+    for (const [l, ga] of [[13, 4], [25, 6], [38, 8], [50, 10], [75, 12], [125, 14]]) {
+      const s = screw({len:l, gauge:ga, head:'csk'}); s.obj.position.set(x, l, 0); s.obj.rotation.y = x; g.add(s.obj);
+      const a = new THREE.Object3D(); a.position.set(x, -11, 0); g.add(a); anchors.push([a, `${l} × ${ga}`]); x += 32;
+    }
+    return g;
+  }, {w:1600, h:1000, dir:[0, .1, 1], k:.66, labels:anchors}));
+}
+
+// ---------- hero ----------
+function hero() {
+  const box = document.getElementById('heroStage'), canvas = document.createElement('canvas'); box.appendChild(canvas);
+  const r = renderer(canvas), S = studio(r), cam = new THREE.PerspectiveCamera(26, 1, .1, 100);
+  S.ground.material.opacity = .24;
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const comp = new THREE.Group();
+  const sc = screw({len:50, gauge:10, head:'csk'}), spin = new THREE.Group(); spin.add(sc.obj);
+  const tilt = new THREE.Group(); tilt.add(spin); tilt.rotation.set(.15, 0, -.62); tilt.position.set(16, 34, 18);
+  const hi = butt({fin:'stainless', angle:118}); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);
+  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.rotation.set(1.45, .3, 1.75); pan.obj.position.set(-4, -38, 34);
+  comp.add(tilt, hi.obj, pan.obj);
+  const w = place(comp, [0, -.25, 0], S, .08);
+  const root = new THREE.Group(); root.add(w); S.scene.add(root);
+  const tags = [[sc.anchor, document.getElementById('tag0')], [hi.anchor, document.getElementById('tag1')]];
+  let vis = true, W = 1, H = 1, mx = 0, my = 0, tx = 0, ty = 0, wide = true;
+  const size = () => {
+    W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false);
+    wide = innerWidth > 860;
+    frame(cam, W / H, [0, .32, 1], 1.02);
+  };
+  new ResizeObserver(size).observe(box); size();
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(box);
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive:true});
+  const v = new THREE.Vector3(), clock = new THREE.Clock(); let running = false;
+  function loop() {
+    if (running) return; running = true;
+    const step = () => {
+      if (!vis) { running = false; return; }
+      const t = clock.getElapsedTime();
+      tx += (mx - tx) * .05; ty += (my - ty) * .05;
+      root.rotation.y = tx * .28; root.rotation.x = ty * .1;
+      if (!reduce) { spin.rotation.y = t * .5 + scrollY * .008; root.position.y = Math.sin(t * .8) * .025; }
+      r.render(S.scene, cam);
+      for (const [a, el] of tags) {
+        a.getWorldPosition(v); v.project(cam);
+        const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H;
+        el.style.transform = `translate(${x - 4 + box.offsetLeft}px,${y - 30 + box.offsetTop}px)`;
+        el.classList.toggle('on', wide && v.z < 1);
+      }
+      requestAnimationFrame(step);
+    };
+    step();
+  }
+  loop();
+}
+
+// ---------- product viewer ----------
+const V = {};
+function viewInit() {
+  V.canvas = document.createElement('canvas'); V.r = renderer(V.canvas); V.S = studio(V.r);
+  V.r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  V.cam = new THREE.PerspectiveCamera(28, 1, .05, 100);
+  V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9});
+  V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
+}
+const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0]};
+function setModel(p, v, refit) {
+  if (V.obj) { V.S.scene.remove(V.obj); dispose(V.obj); }
+  V.api = build(p.model, v); V.obj = place(V.api.obj, VPOSE[p.model.type], V.S); V.S.scene.add(V.obj);
+  if (V.api.setAngle && V.angle) V.api.setAngle(V.angle);
+  if (refit) { const b = V.canvas.parentElement; frame(V.cam, (b.clientWidth || 1) / (b.clientHeight || 1), [.15, .35, 1], 1.05); V.ctl.target.set(0, 0, 0); V.ctl.saveState(); }
+}
+window.SE3D = {
+  view(el, p, v) {
+    if (!V.r) viewInit();
+    el.innerHTML = ''; el.appendChild(V.canvas); V.ro.observe(el);
+    const w = el.clientWidth || 600, h = el.clientHeight || 500; V.r.setSize(w, h, false);
+    V.angle = p.model.type === 'glass' ? 120 : (p.model.type === 'butt' || p.model.type === 'piano') ? 150 : 0;
+    V.ctl.autoRotate = !reduce;
+    setModel(p, v, true);
+    V.on = true; const step = () => { if (!V.on) return; V.ctl.update(); V.r.render(V.S.scene, V.cam); requestAnimationFrame(step); }; step();
+  },
+  update(p, v) { if (V.on) setModel(p, v, false); },
+  angle(a) { V.angle = a; V.api?.setAngle?.(a); },
+  spin(on) { V.ctl.autoRotate = on; },
+  reset() { V.ctl.reset(); },
+  stop() { V.on = false; if (V.canvas?.parentElement) { V.ro.unobserve(V.canvas.parentElement); V.canvas.remove(); } }
+};
+try { hero(); } catch (e) { console.warn(e); }
+dispatchEvent(new Event('se3d'));
+stills().catch(e => { console.warn(e); });
+</script>
+</body>
+</html>
