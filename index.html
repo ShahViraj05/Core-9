@@ -103,7 +103,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 5px rgba(163,116,42,.2);flex:none}
 .tag.on{opacity:1}
 .tag{display:none!important}
-.hint{display:flex;align-items:center;gap:8px;margin-top:26px;font-size:15px;color:var(--mute)}
+.hint{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;font-size:17px;color:var(--mute);text-decoration:none;min-height:44px}.hint b{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .loading .stage::after{content:"…";position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:var(--mute)}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr;min-height:0}.stage{order:-1;min-height:0;height:46svh}.hero .copy{padding-block:8px 44px}.tag{display:none}}
 </style>
@@ -115,7 +115,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <h1 id="h1"><span>Perfection</span> at the core.</h1>
       <p data-t="hero_sub">Strength you never see. Quality you always feel.</p>
       <div class="cta"><a class="btn" href="#shop" data-cat="screws"><svg width="26" height="26"><use href="#i-screw"/></svg><span data-t="screws">Screws</span></a><a class="btn ghost" href="#shop" data-cat="hinges"><svg width="26" height="26"><use href="#i-hinge"/></svg><span data-t="hinges">Hinges</span></a></div>
-      <div class="hint"><svg width="22" height="22"><use href="#i-touch"/></svg><span data-t="hint">Every product can be turned in 3D</span></div>
+      <a class="hint" href="#finder"><span data-t="finder_title">Not sure what you need?</span> <b data-t="finder_link">Help me choose</b> →</a>
     </div>
     <div class="stage" id="heroStage"></div>
   </div>
@@ -164,6 +164,28 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
       <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Soft-close, butt, piano and glass</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
+  </div>
+</section>
+
+<style>
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.job{display:grid;justify-items:center;gap:10px;text-align:center;padding:20px 10px 16px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:700;line-height:1.25;min-height:124px}
+.job svg{width:44px;height:44px;color:var(--brass)}
+.job[aria-pressed=true]{background:var(--graph);border-color:var(--graph);color:#fff}.job[aria-pressed=true] svg{color:#e6c983}
+.sugg{margin-top:16px;display:none}.sugg.on{display:block}
+.sugg h3{font-size:20px;margin-bottom:10px}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.sg{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;text-align:start}
+.sg .th{width:110px}
+.sg b{display:block;font-size:19px;font-weight:800;line-height:1.2}.sg span{display:block;font-size:16px;color:var(--mute);margin:2px 0 8px}
+.sg .btn{min-height:48px;font-size:16px;padding:0 16px}
+@media(max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.job{font-size:16px;min-height:112px;padding:16px 8px 12px}}
+</style>
+<section class="sec" id="finder" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2 data-t="finder_title">Not sure what you need?</h2><p data-t="finder_sub">Choose your work. We show the right product.</p></div>
+    <div class="jobs" id="jobs"></div>
+    <div class="sugg" id="sugg" aria-live="polite"></div>
   </div>
 </section>
 
@@ -510,19 +532,19 @@ const T = {
   how_title:'ઓર્ડર કેવી રીતે કરવો',s1:'પ્રોડક્ટ અને સાઇઝ પસંદ કરો',s2:'કાર્ટમાં ઉમેરો',s3:'WhatsApp પર મોકલો. અમે કોલ કરીને ડિલિવર કરીશું.',
   about:'મુંબઈમાં હાર્ડવેરના જથ્થાબંધ વેપારી. Core-9 અમારી પોતાની બ્રાન્ડ છે. અમારી દુકાનમાં બીજી મોટી બ્રાન્ડ પણ છે.',contact:'સંપર્ક',addr_l:'દુકાનનું સરનામું',tba:'જલ્દી ઉમેરાશે',good:'જાણવા જેવું',freedel:'₹999 થી વધુ પર ડિલિવરી ફ્રી',pay:'ડિલિવરી વખતે રોકડ અથવા UPI',imgnote:'પ્રોડક્ટના ફોટા 3D મોડલ છે.',box:(b,n)=>`આખું બોક્સ: ${b} પીસ (${n} પેક)`}
 };
-Object.assign(T.en, {bulk_sub:'Need many boxes for a site or a shop? Send us your list. We will reply with the best price.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'Strength you never see. Quality you always feel.',
+Object.assign(T.en, {finder_title:'Not sure what you need?', finder_sub:'Choose your work. We show the right product.', finder_pick:'We suggest', finder_link:'Help me choose', j_kitchen:'Kitchen cabinet', j_wardrobe:'Wardrobe', j_door:'Main or room door', j_ply:'Plywood furniture', j_ceiling:'False ceiling', j_bed:'Bed storage box', j_glass:'Glass cabinet', j_metal:'Metal sheet or roof', bulk_sub:'Need many boxes for a site or a shop? Send us your list. We will reply with the best price.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'Strength you never see. Quality you always feel.',
   place_order:'Place order', your_details:'Your details', name:'Your name', mobile:'Mobile number', how_get:'How do you want it?', delivery_opt:'Home delivery', pickup_opt:'Pickup from shop', pickup_at:'Pickup from',
   address_opt:'Delivery address (optional)', shop_opt:'Shop or company name (optional)', when:'When?', asap:'Soon', tomorrow:'Tomorrow', pick_date:'Choose date', send_order:'Send order on WhatsApp', back:'Back to cart', back_shop:'Back',
   err_name:'Please write your name', err_mob:'Please write a 10-digit mobile number', no_pay:'No online payment. Pay by cash or UPI when you get your order.', saved_next:'We remember your details for next time.',
   s3:'Send on WhatsApp. We deliver, or you pick up.', pay:'Cash or UPI at delivery or pickup', phone_l:'Phone / WhatsApp',
   confirm:(n, id, tot, mode) => `Namaste ${n}, your Core-9 order ${id} is confirmed. Total ${tot}. ${mode === 'P' ? 'It will be ready for pickup at our Kandivali shop.' : 'We will deliver it soon.'} Thank you, Shah Enterprises`});
-Object.assign(T.hi, {bulk_sub:'साइट या दुकान के लिए ज़्यादा बॉक्स चाहिए? अपनी लिस्ट भेजें। हम सबसे अच्छा भाव बताएँगे।', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'मज़बूती जो दिखती नहीं। क्वालिटी जो हमेशा महसूस होती है।',
+Object.assign(T.hi, {finder_title:'समझ नहीं आ रहा क्या लेना है?', finder_sub:'अपना काम चुनें। हम सही प्रोडक्ट दिखाएँगे।', finder_pick:'हमारा सुझाव', finder_link:'चुनने में मदद', j_kitchen:'किचन कैबिनेट', j_wardrobe:'अलमारी', j_door:'मेन या कमरे का दरवाज़ा', j_ply:'प्लाईवुड फ़र्नीचर', j_ceiling:'फॉल्स सीलिंग', j_bed:'बेड बॉक्स', j_glass:'काँच की कैबिनेट', j_metal:'मेटल शीट या छत', bulk_sub:'साइट या दुकान के लिए ज़्यादा बॉक्स चाहिए? अपनी लिस्ट भेजें। हम सबसे अच्छा भाव बताएँगे।', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'मज़बूती जो दिखती नहीं। क्वालिटी जो हमेशा महसूस होती है।',
   place_order:'ऑर्डर करें', your_details:'आपकी जानकारी', name:'आपका नाम', mobile:'मोबाइल नंबर', how_get:'सामान कैसे चाहिए?', delivery_opt:'घर पर डिलीवरी', pickup_opt:'दुकान से लेंगे', pickup_at:'यहाँ से लें',
   address_opt:'डिलीवरी का पता (ज़रूरी नहीं)', shop_opt:'दुकान या कंपनी का नाम (ज़रूरी नहीं)', when:'कब?', asap:'जल्दी', tomorrow:'कल', pick_date:'तारीख चुनें', send_order:'WhatsApp पर ऑर्डर भेजें', back:'कार्ट पर वापस', back_shop:'वापस',
   err_name:'कृपया अपना नाम लिखें', err_mob:'कृपया 10 अंकों का मोबाइल नंबर लिखें', no_pay:'ऑनलाइन पेमेंट नहीं। सामान मिलने पर नकद या UPI से दें।', saved_next:'अगली बार के लिए आपकी जानकारी याद रहेगी।',
   s3:'WhatsApp पर भेजें। हम डिलीवर करेंगे या आप दुकान से लें।', pay:'डिलीवरी या पिकअप पर नकद या UPI', phone_l:'फ़ोन / WhatsApp',
   confirm:(n, id, tot, mode) => `नमस्ते ${n}, आपका Core-9 ऑर्डर ${id} पक्का हो गया है। कुल ${tot}। ${mode === 'P' ? 'यह हमारी कांदिवली दुकान पर लेने के लिए तैयार रहेगा।' : 'हम जल्दी डिलीवर करेंगे।'} धन्यवाद, शाह एंटरप्राइज़ेज़`});
-Object.assign(T.gu, {bulk_sub:'સાઇટ કે દુકાન માટે વધુ બોક્સ જોઈએ છે? તમારી યાદી મોકલો. અમે સૌથી સારો ભાવ જણાવીશું.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'મજબૂતી જે દેખાતી નથી. ક્વોલિટી જે હંમેશા અનુભવાય છે.',
+Object.assign(T.gu, {finder_title:'શું લેવું તે સમજાતું નથી?', finder_sub:'તમારું કામ પસંદ કરો. અમે સાચો પ્રોડક્ટ બતાવીશું.', finder_pick:'અમારું સૂચન', finder_link:'પસંદ કરવામાં મદદ', j_kitchen:'કિચન કેબિનેટ', j_wardrobe:'કબાટ', j_door:'મુખ્ય કે રૂમનો દરવાજો', j_ply:'પ્લાયવુડ ફર્નિચર', j_ceiling:'ફોલ્સ સીલિંગ', j_bed:'બેડ બોક્સ', j_glass:'કાચની કેબિનેટ', j_metal:'મેટલ શીટ કે છત', bulk_sub:'સાઇટ કે દુકાન માટે વધુ બોક્સ જોઈએ છે? તમારી યાદી મોકલો. અમે સૌથી સારો ભાવ જણાવીશું.', hero_title:'<span>Perfection</span> at the core.', slogan:'Perfection at the core.', hero_sub:'મજબૂતી જે દેખાતી નથી. ક્વોલિટી જે હંમેશા અનુભવાય છે.',
   place_order:'ઓર્ડર કરો', your_details:'તમારી માહિતી', name:'તમારું નામ', mobile:'મોબાઇલ નંબર', how_get:'માલ કેવી રીતે જોઈએ?', delivery_opt:'ઘરે ડિલિવરી', pickup_opt:'દુકાનેથી લઈશું', pickup_at:'અહીંથી લો',
   address_opt:'ડિલિવરીનું સરનામું (જરૂરી નથી)', shop_opt:'દુકાન અથવા કંપનીનું નામ (જરૂરી નથી)', when:'ક્યારે?', asap:'જલ્દી', tomorrow:'કાલે', pick_date:'તારીખ પસંદ કરો', send_order:'WhatsApp પર ઓર્ડર મોકલો', back:'કાર્ટ પર પાછા', back_shop:'પાછા',
   err_name:'કૃપા કરીને તમારું નામ લખો', err_mob:'કૃપા કરીને 10 આંકડાનો મોબાઇલ નંબર લખો', no_pay:'ઓનલાઇન પેમેન્ટ નથી. માલ મળે ત્યારે રોકડ અથવા UPIથી ચૂકવો.', saved_next:'આગલી વખત માટે તમારી માહિતી યાદ રહેશે.',
@@ -560,23 +582,23 @@ const P = [
  core9('core9-pan', 'pan', 4, {en:'Pan head Phillips screw', hi:'पैन हेड फिलिप्स स्क्रू', gu:'પેન હેડ ફિલિપ્સ સ્ક્રૂ'},
   {en:'Round head stays on top. For metal sheet, plastic and fittings. Does not rust.', hi:'गोल हेड ऊपर रहता है। शीट मेटल, प्लास्टिक और फिटिंग के लिए। जंग नहीं लगता।', gu:'ગોળ હેડ ઉપર રહે છે. શીટ મેટલ, પ્લાસ્ટિક અને ફિટિંગ માટે. કાટ લાગતો નથી.'}),
  {id:'drywall', c:'screws', n:{en:'Drywall screw', hi:'ड्राईवॉल स्क्रू', gu:'ડ્રાયવોલ સ્ક્રૂ'}, sub:{en:'Black, fine thread', hi:'काला, बारीक चूड़ी', gu:'કાળો, બારીક આંટા'}, fin:'Black', u:'Box of 200',
-  model:{type:'screw', head:'bugle', fin:'black', fine:true}, pose:{len:38, gauge:6}, d:{en:'For gypsum board on a metal frame.', hi:'मेटल फ्रेम पर जिप्सम बोर्ड के लिए।', gu:'મેટલ ફ્રેમ પર જિપ્સમ બોર્ડ માટે.'}, x:{Material:'Hardened steel', Head:'Bugle, Phillips', Thread:'Fine'}, v:[scr(25,6,160), scr(32,6,190), scr(50,6,280)]},
+  model:{type:'screw', head:'bugle', fin:'black', fine:true}, pose:{len:38, gauge:6}, d:{en:'For gypsum board on a metal frame.', hi:'मेटल फ्रेम पर जिप्सम बोर्ड के लिए।', gu:'મેટલ ફ્રેમ પર જિપ્સમ બોર્ડ માટે.'}, x:{Material:'Hardened steel', Head:'Bugle, Phillips', Thread:'Fine'}, v:[scr(25,6,75), scr(32,6,95), scr(50,6,135)]},
  {id:'chipboard', c:'screws', n:{en:'Chipboard screw', hi:'चिपबोर्ड स्क्रू', gu:'ચિપબોર્ડ સ્ક્રૂ'}, sub:{en:'Zinc, flat head', hi:'ज़िंक, सपाट हेड', gu:'ઝિંક, સપાટ હેડ'}, fin:'Zinc', u:'Box of 200',
-  model:{type:'screw', head:'csk', fin:'zinc'}, pose:{len:30, gauge:8}, d:{en:'For particle board, MDF and modular furniture.', hi:'पार्टिकल बोर्ड, MDF और मॉड्यूलर फ़र्नीचर के लिए।', gu:'પાર્ટિકલ બોર્ડ, MDF અને મોડ્યુલર ફર્નિચર માટે.'}, x:{Material:'Mild steel', Head:'Countersunk'}, v:[scr(16,6,120), scr(30,8,170), scr(40,8,210)]},
+  model:{type:'screw', head:'csk', fin:'zinc'}, pose:{len:30, gauge:8}, d:{en:'For particle board, MDF and modular furniture.', hi:'पार्टिकल बोर्ड, MDF और मॉड्यूलर फ़र्नीचर के लिए।', gu:'પાર્ટિકલ બોર્ડ, MDF અને મોડ્યુલર ફર્નિચર માટે.'}, x:{Material:'Mild steel', Head:'Countersunk'}, v:[scr(16,6,65), scr(30,8,110), scr(40,8,145)]},
  {id:'selfdrill', c:'screws', n:{en:'Self-drilling screw', hi:'सेल्फ-ड्रिलिंग स्क्रू', gu:'સેલ્ફ-ડ્રિલિંગ સ્ક્રૂ'}, sub:{en:'Hex head, for metal', hi:'हेक्स हेड, धातु के लिए', gu:'હેક્સ હેડ, ધાતુ માટે'}, fin:'Zinc', u:'Box of 100',
-  model:{type:'screw', head:'hex', fin:'zinc', tip:'drill'}, pose:{len:25, gauge:10}, d:{en:'Drills and fixes metal sheet in one step.', hi:'एक बार में धातु की शीट में छेद करके कसता है।', gu:'એક જ વારમાં ધાતુની શીટમાં કાણું પાડીને ફિટ કરે છે.'}, x:{Material:'Carbon steel', Head:'Hex with washer'}, v:[scr(19,8,220), scr(25,10,280)]},
+  model:{type:'screw', head:'hex', fin:'zinc', tip:'drill'}, pose:{len:25, gauge:10}, d:{en:'Drills and fixes metal sheet in one step.', hi:'एक बार में धातु की शीट में छेद करके कसता है।', gu:'એક જ વારમાં ધાતુની શીટમાં કાણું પાડીને ફિટ કરે છે.'}, x:{Material:'Carbon steel', Head:'Hex with washer'}, v:[scr(19,8,100), scr(25,10,135)]},
  {id:'softclose', c:'hinges', n:{en:'Soft-close hinge', hi:'सॉफ्ट-क्लोज़ कब्ज़ा', gu:'સોફ્ટ-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup, clip-on', hi:'35 mm कप, क्लिप-ऑन', gu:'35 mm કપ, ક્લિપ-ઓન'}, fin:'Nickel', u:'Pair',
-  model:{type:'concealed', fin:'nickel', damper:true}, d:{en:'Cabinet doors close slowly and without noise.', hi:'कैबिनेट का दरवाज़ा धीरे और बिना आवाज़ बंद होता है।', gu:'કેબિનેટનો દરવાજો ધીમેથી અને અવાજ વગર બંધ થાય છે.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'110°', Mounting:'Clip-on plate'}, v:[{s:'Full overlay', p:240}, {s:'Half overlay', p:240}, {s:'Inset', p:250}]},
+  model:{type:'concealed', fin:'nickel', damper:true}, d:{en:'Cabinet doors close slowly and without noise.', hi:'कैबिनेट का दरवाज़ा धीरे और बिना आवाज़ बंद होता है।', gu:'કેબિનેટનો દરવાજો ધીમેથી અને અવાજ વગર બંધ થાય છે.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'110°', Mounting:'Clip-on plate'}, v:[{s:'0 crank (full overlay)', p:145}, {s:'8 crank (half overlay)', p:145}, {s:'16 crank (inset)', p:150}]},
  {id:'autoclose', c:'hinges', n:{en:'Auto-close hinge', hi:'ऑटो-क्लोज़ कब्ज़ा', gu:'ઓટો-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup', hi:'35 mm कप', gu:'35 mm કપ'}, fin:'Nickel', u:'Pair',
-  model:{type:'concealed', fin:'nickel'}, d:{en:'Closes the door by itself. Good everyday price.', hi:'दरवाज़ा अपने आप बंद करता है। रोज़ के काम के लिए सही दाम।', gu:'દરવાજો જાતે બંધ કરે છે. રોજિંદા ઉપયોગ માટે સારો ભાવ.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'105°'}, v:[{s:'Full overlay', p:150}, {s:'Half overlay', p:150}, {s:'Inset', p:160}]},
+  model:{type:'concealed', fin:'nickel'}, d:{en:'Closes the door by itself. Good everyday price.', hi:'दरवाज़ा अपने आप बंद करता है। रोज़ के काम के लिए सही दाम।', gu:'દરવાજો જાતે બંધ કરે છે. રોજિંદા ઉપયોગ માટે સારો ભાવ.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'105°'}, v:[{s:'0 crank (full overlay)', p:50}, {s:'8 crank (half overlay)', p:55}, {s:'16 crank (inset)', p:65}]},
  {id:'ssbutt', c:'hinges', n:{en:'Steel butt hinge', hi:'स्टील बट कब्ज़ा', gu:'સ્ટીલ બટ મિજાગરું'}, sub:{en:'Stainless, with bearing', hi:'स्टेनलेस, बेयरिंग के साथ', gu:'સ્ટેનલેસ, બેરિંગ સાથે'}, fin:'Satin steel', u:'Pair',
-  model:{type:'butt', fin:'satin'}, d:{en:'Strong hinge for main doors and room doors.', hi:'मेन दरवाज़े और कमरे के दरवाज़े के लिए मज़बूत कब्ज़ा।', gu:'મુખ્ય દરવાજા અને રૂમના દરવાજા માટે મજબૂત મિજાગરું.'}, x:{Thickness:'2.5 mm', Material:'Stainless steel'}, v:[{s:'3 inch', p:180, h:76}, {s:'4 inch', p:260, h:102}, {s:'5 inch', p:360, h:127}]},
+  model:{type:'butt', fin:'satin'}, d:{en:'Strong hinge for main doors and room doors.', hi:'मेन दरवाज़े और कमरे के दरवाज़े के लिए मज़बूत कब्ज़ा।', gu:'મુખ્ય દરવાજા અને રૂમના દરવાજા માટે મજબૂત મિજાગરું.'}, x:{Thickness:'2.5 mm', Material:'Stainless steel'}, v:[{s:'3 inch', p:100, h:76}, {s:'4 inch', p:125, h:102}, {s:'5 inch', p:170, h:127}]},
  {id:'brassbutt', c:'hinges', n:{en:'Brass butt hinge', hi:'पीतल बट कब्ज़ा', gu:'પિત્તળ બટ મિજાગરું'}, sub:{en:'Solid brass, antique', hi:'ठोस पीतल, एंटीक', gu:'નક્કર પિત્તળ, એન્ટિક'}, fin:'Antique brass', u:'Pair',
-  model:{type:'butt', fin:'brass'}, d:{en:'Classic look for teak doors and old-style furniture.', hi:'सागौन के दरवाज़े और पुराने स्टाइल फ़र्नीचर के लिए।', gu:'સાગના દરવાજા અને જૂની સ્ટાઇલના ફર્નિચર માટે.'}, x:{Thickness:'2.5 mm', Material:'Solid brass'}, v:[{s:'3 inch', p:420, h:76}, {s:'4 inch', p:560, h:102}]},
+  model:{type:'butt', fin:'brass'}, d:{en:'Classic look for teak doors and old-style furniture.', hi:'सागौन के दरवाज़े और पुराने स्टाइल फ़र्नीचर के लिए।', gu:'સાગના દરવાજા અને જૂની સ્ટાઇલના ફર્નિચર માટે.'}, x:{Thickness:'2.5 mm', Material:'Solid brass'}, v:[{s:'3 inch', p:200, h:76}, {s:'4 inch', p:290, h:102}]},
  {id:'piano', c:'hinges', n:{en:'Piano hinge', hi:'पियानो कब्ज़ा', gu:'પિયાનો મિજાગરું'}, sub:{en:'Long, cut to size', hi:'लंबा, नाप से कटता है', gu:'લાંબું, માપ પ્રમાણે કપાય'}, fin:'Stainless steel', u:'Piece',
-  model:{type:'piano', fin:'stainless'}, d:{en:'For bed boxes, chests and folding panels.', hi:'बेड बॉक्स, संदूक और फोल्डिंग पैनल के लिए।', gu:'બેડ બોક્સ, પેટી અને ફોલ્ડિંગ પેનલ માટે.'}, x:{'Open width':'32 mm'}, v:[{s:'2 feet', p:190}, {s:'4 feet', p:340}, {s:'6 feet', p:480}]},
+  model:{type:'piano', fin:'stainless'}, d:{en:'For bed boxes, chests and folding panels.', hi:'बेड बॉक्स, संदूक और फोल्डिंग पैनल के लिए।', gu:'બેડ બોક્સ, પેટી અને ફોલ્ડિંગ પેનલ માટે.'}, x:{'Open width':'32 mm'}, v:[{s:'2 feet', p:80}, {s:'4 feet', p:155}, {s:'6 feet', p:225}]},
  {id:'glass', c:'hinges', n:{en:'Glass door hinge', hi:'काँच दरवाज़ा कब्ज़ा', gu:'કાચના દરવાજાનું મિજાગરું'}, sub:{en:'Clamp-on, no drilling', hi:'क्लैंप वाला, छेद नहीं', gu:'ક્લેમ્પ વાળું, કાણું નહીં'}, fin:'Chrome', u:'Pair',
-  model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:260}, {s:'8 mm glass', p:280}]}
+  model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:95}, {s:'8 mm glass', p:130}]}
 ];
 P.forEach(p => { p.brand = 'Core-9'; p.x = {Brand:'Core-9 (Shah Enterprises)', Finish:p.fin, ...p.x}; });
 const USES = {"core9-csk": "wood wooden door hinge handle channel furniture cabinet flush flat countersunk लकड़ी दरवाज़ा फर्नीचर લાકડું દરવાજો ફર્નિચર", "core9-pan": "sheet metal plastic fitting bracket clamp round शीट मेटल फिटिंग શીટ મેટલ ફિટિંગ", "drywall": "gypsum board false ceiling partition pop wall जिप्सम फॉल्स सीलिंग पार्टीशन જિપ્સમ ફોલ્સ સીલિંગ પાર્ટીશન", "chipboard": "plywood ply mdf particle board furniture wardrobe modular प्लाईवुड फर्नीचर अलमारी પ્લાયવુડ ફર્નિચર કબાટ", "selfdrill": "metal sheet roofing roof aluminium steel frame shed धातु छत एल्युमिनियम ધાતુ છત એલ્યુમિનિયમ", "softclose": "kitchen cabinet wardrobe cupboard shutter silent slow modular hydraulic किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "autoclose": "kitchen cabinet wardrobe cupboard shutter modular किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "ssbutt": "main door room door wooden door bathroom window gate दरवाज़ा मेन डोर खिड़की દરવાજો મેન ડોર બારી", "brassbutt": "teak door temple mandir traditional antique wooden door सागौन मंदिर दरवाज़ा સાગ મંદિર દરવાજો", "piano": "bed box storage folding table chest lid long बेड बॉक्स फोल्डिंग टेबल બેડ બોક્સ ફોલ્ડિંગ ટેબલ", "glass": "glass door showcase display cabinet shop counter काँच शोकेस કાચ શોકેસ"};   // what each product is used for, so people can search by job
@@ -733,7 +755,7 @@ function applyLang() {
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('#bars').innerHTML = `<h3>${esc(t('bars'))}</h3>` + Object.entries(GD).map(([g, d]) => `<div class="bar"><span>No. ${g}</span><span><i style="width:${(d / 6.3 * 100).toFixed(0)}%"></i></span><b>${d.toFixed(1)} mm</b></div>`).join('');
-  render(); renderCart();
+  render(); renderFinder(); renderCart();
   if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
 }
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
@@ -763,6 +785,18 @@ function card(p) {
       ${many ? `<button class="btn" data-open="${p.id}">${esc(t('select'))}</button>` : `<button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>`}
     </div></article>`;
 }
+// ---------- product finder: pick the job, see the right product ----------
+const JOBS = [["kitchen", ["softclose", "autoclose"]], ["wardrobe", ["softclose", "autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
+const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
+let jobSel = '';
+function renderFinder() {
+  $('#jobs').innerHTML = JOBS.map(([k]) => `<button class="job" data-job="${k}" aria-pressed="${jobSel === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${JICON[k]}"/></svg>${esc(t('j_' + k))}</button>`).join('');
+  const job = JOBS.find(j => j[0] === jobSel), box = $('#sugg');
+  box.classList.toggle('on', !!job);
+  box.innerHTML = job ? `<h3>${esc(t('finder_pick'))}: ${esc(t('j_' + jobSel))}</h3><div class="srow">${job[1].map(id => { const p = byId[id]; return `<div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))}</b><span>${esc(tr(p.d))}</span><button class="btn" data-open="${p.id}">${esc(t('select'))} · ${esc(t('from'))} ${inr(minP(p))}</button></div></div>`; }).join('')}</div>` : '';
+  box.querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
+}
+$('#jobs').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; jobSel = jobSel === b.dataset.job ? '' : b.dataset.job; renderFinder(); if (jobSel) $('#sugg').scrollIntoView({block:'nearest'}); });
 function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.cat));
   const sizes = st.cat ? [...new Set(P.filter(p => p.c === st.cat).flatMap(p => p.v.map(v => v.s)))] : [];
@@ -773,6 +807,7 @@ function render() {
   $('#chips').innerHTML = `<button class="chip" data-fin="" aria-pressed="${!st.fin}">${esc(t('all_fin'))}</button>` + fins.map(f => `<button class="chip" data-fin="${esc(f)}" aria-pressed="${st.fin === f}"><i style="background:${FINS[f][3]}"></i>${esc(fin(f))}</button>`).join('') + `<span class="count">${r.length} ${esc(t('products'))}</span>`;
   $('#grid').innerHTML = r.length ? r.map(card).join('') : `<div class="empty"><h3 style="font-size:26px;margin-bottom:14px">${esc(t('nothing'))}</h3><button class="btn ghost" data-reset>${esc(t('clear'))}</button></div>`;
 }
+let lastAdd = ['', 0];
 const goShop = () => document.getElementById('shop').scrollIntoView();
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; render(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
@@ -781,7 +816,7 @@ $('#size').addEventListener('change', e => { st.size = e.target.value; render();
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); st.cat = c.dataset.cat; st.size = ''; st.fin = ''; render(); goShop(); return; }
   const o = e.target.closest('[data-open]'); if (o) { location.hash = 'p-' + o.dataset.open; return; }
-  const a = e.target.closest('[data-add]'); if (a) { const p = byId[a.dataset.add]; addToCart(p.id, p.v[0].s, 1); return; }
+  const a = e.target.closest('[data-add]'); if (a) { const now = Date.now(); if (a.dataset.add === lastAdd[0] && now - lastAdd[1] < 700) return; lastAdd = [a.dataset.add, now]; const p = byId[a.dataset.add]; addToCart(p.id, p.v[0].s, 1); return; }
   if (e.target.closest('[data-reset]')) { Object.assign(st, {q:'', size:'', fin:'', cat:''}); $('#q').value = ''; render(); }
 });
 
@@ -1169,7 +1204,7 @@ applyLang(); route();
 }
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -1303,7 +1338,7 @@ function butt({H = 89, fin = 'satin', angle = 150, piano = false} = {}) {
   return {obj:g, setAngle:set, anchor:top};
 }
 function concealed({fin = 'nickel', overlay = 'Full overlay', damper = false} = {}) {
-  const m = metal(fin), g = new THREE.Group(), crank = overlay.startsWith('Half') ? 3.5 : overlay.startsWith('Inset') ? 7 : 0;
+  const m = metal(fin), g = new THREE.Group(), crank = overlay.startsWith('8 ') ? 3.5 : overlay.startsWith('16 ') ? 7 : 0;
   const s = new THREE.Shape(); for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), x = -2.5 + 20.5 * Math.sign(c) * Math.abs(c) ** .7, y = 28.5 * Math.sign(sn) * Math.abs(sn) ** .6; i ? s.lineTo(x, y) : s.moveTo(x, y); }
   for (const [hx, hy, r] of [[0, 0, 17.6], [-9.5, -22.5, 2.3], [-9.5, 22.5, 2.3]]) { const h = new THREE.Path(); h.absarc(hx, hy, r, 0, Math.PI * 2, true); s.holes.push(h); }
   const fl = mesh(new THREE.ExtrudeGeometry(s, {depth:1.3, bevelEnabled:true, bevelThickness:.35, bevelSize:.35, bevelSegments:2, curveSegments:48}).rotateX(-Math.PI / 2), m); g.add(fl);
@@ -1340,7 +1375,7 @@ function build(model, v) {
   if (model.type === 'screw') return screw({...model, len:v?.len || 38, gauge:v?.gauge || 8});
   if (model.type === 'butt') return butt({fin:model.fin, H:v?.h || 89, angle:model.angle || 150});
   if (model.type === 'piano') return butt({fin:model.fin, H:240, piano:true, angle:model.angle || 150});
-  if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || 'Full overlay'});
+  if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || '0 crank'});
   return glassHinge({fin:model.fin, angle:model.angle || 120});
 }
 
@@ -1370,7 +1405,7 @@ function studio(r) {
   const scene = new THREE.Scene();
   scene.environment = studioEnv(r);
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.4, 6, 3.2); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-2.4, right:2.4, top:2.4, bottom:-2.4, near:.5, far:20}); key.shadow.radius = 14; key.shadow.blurSamples = 24; key.shadow.bias = -.0005;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-2.4, right:2.4, top:2.4, bottom:-2.4, near:.5, far:20}); key.shadow.radius = 14; key.shadow.blurSamples = 12; key.shadow.bias = -.0005;
   const rim = new THREE.DirectionalLight(0xe8eeff, .9); rim.position.set(-4, 2.5, -5);
   const warm = new THREE.DirectionalLight(0xfff3e4, .35); warm.position.set(5, 1, -1);
   const ground = mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({opacity:.3})); ground.receiveShadow = true;
@@ -1395,7 +1430,8 @@ function frame(cam, aspect, dir, k = 1) {
 
 // ---------- still renders ----------
 let T;
-async function shot(make, {w = 960, h = 960, rot = [0, 0, 0], dir = [0, .5, 1], k = 1, labels = null} = {}) {
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches, STILL = FINE ? 960 : 640;   // phones never show the hover angle and need smaller pictures
+async function shot(make, {w = STILL, h = STILL, rot = [0, 0, 0], dir = [0, .5, 1], k = 1, labels = null} = {}) {
   if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
   T.r.setPixelRatio(1); T.r.setSize(w, h, false);
   const o = place(make(), rot, T.S); T.S.scene.add(o);
@@ -1441,7 +1477,7 @@ async function stills() {
   for (const p of SHOP.P) {
     const v = p.v.find(x => x.len === p.pose?.len && x.gauge === p.pose?.gauge) || p.v[0];
     const ps = POSE[p.model.type];
-    for (let i = 0; i < 2; i++) SHOP.setImg(p.id, i, await shot(() => build({...p.model, angle:i ? 95 : undefined}, v).obj, {rot:ps[i][0], dir:ps[i][1], k:p.model.type === 'screw' ? .82 : .95}));
+    for (let i = 0; i < (FINE ? 2 : 1); i++) SHOP.setImg(p.id, i, await shot(() => build({...p.model, angle:i ? 95 : undefined}, v).obj, {rot:ps[i][0], dir:ps[i][1], k:p.model.type === 'screw' ? .82 : .95}));
   }
   SHOP.setImg('collScrews', 0, await shot(() => {
     const g = new THREE.Group(), a = screw({len:50, gauge:10, head:'csk'}).obj, b = screw({len:38, gauge:10, head:'pan'}).obj, c = screw({len:25, gauge:8, head:'csk'}).obj;
@@ -1523,7 +1559,7 @@ function hero() {
 const V = {};
 function viewInit() {
   V.canvas = document.createElement('canvas'); V.r = renderer(V.canvas); V.S = studio(V.r);
-  V.r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  V.r.setPixelRatio(Math.min(devicePixelRatio, FINE ? 2 : 1.5));
   V.cam = new THREE.PerspectiveCamera(28, 1, .05, 100);
   V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9});
   V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
