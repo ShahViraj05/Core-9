@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Core-9 by Shah Enterprises</title>
 <meta name="claude:search" content="An online store for a house brand of stainless steel screws and cabinet hinges, shown as realistic 3D metal models. Shoppers pick a size, turn the product in 3D and send the order on WhatsApp, in English, Hindi or Gujarati; the shop opens a printable bill from the message and tracks orders in an order book. Light brushed-metal look with graphite type and brass-gold accents, large text and big buttons, like a premium hardware brand site.">
+<meta name="description" content="Core-9 by Shah Enterprises, Mumbai. Stainless steel screws and hinges for homes, furniture and interiors. See every product in 3D and order on WhatsApp.">
+<meta property="og:title" content="Core-9 by Shah Enterprises">
+<meta property="og:description" content="Perfection at the core. Stainless steel screws and hinges. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2315181c' fill-rule='evenodd' d='M20 2l15.6 9v18L20 38 4.4 29V11zM20 12a8 8 0 1 0 0 16 8 8 0 0 0 0-16z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Michroma&family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&display=swap" rel="stylesheet">
@@ -573,6 +579,7 @@ const P = [
   model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:260}, {s:'8 mm glass', p:280}]}
 ];
 P.forEach(p => { p.brand = 'Core-9'; p.x = {Brand:'Core-9 (Shah Enterprises)', Finish:p.fin, ...p.x}; });
+const USES = {"core9-csk": "wood wooden door hinge handle channel furniture cabinet flush flat countersunk लकड़ी दरवाज़ा फर्नीचर લાકડું દરવાજો ફર્નિચર", "core9-pan": "sheet metal plastic fitting bracket clamp round शीट मेटल फिटिंग શીટ મેટલ ફિટિંગ", "drywall": "gypsum board false ceiling partition pop wall जिप्सम फॉल्स सीलिंग पार्टीशन જિપ્સમ ફોલ્સ સીલિંગ પાર્ટીશન", "chipboard": "plywood ply mdf particle board furniture wardrobe modular प्लाईवुड फर्नीचर अलमारी પ્લાયવુડ ફર્નિચર કબાટ", "selfdrill": "metal sheet roofing roof aluminium steel frame shed धातु छत एल्युमिनियम ધાતુ છત એલ્યુમિનિયમ", "softclose": "kitchen cabinet wardrobe cupboard shutter silent slow modular hydraulic किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "autoclose": "kitchen cabinet wardrobe cupboard shutter modular किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "ssbutt": "main door room door wooden door bathroom window gate दरवाज़ा मेन डोर खिड़की દરવાજો મેન ડોર બારી", "brassbutt": "teak door temple mandir traditional antique wooden door सागौन मंदिर दरवाज़ा સાગ મંદિર દરવાજો", "piano": "bed box storage folding table chest lid long बेड बॉक्स फोल्डिंग टेबल બેડ બોક્સ ફોલ્ડિંગ ટેબલ", "glass": "glass door showcase display cabinet shop counter काँच शोकेस કાચ શોકેસ"};   // what each product is used for, so people can search by job
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const minP = p => Math.min(...p.v.map(v => v.p));
 const $ = s => document.querySelector(s);
@@ -733,14 +740,15 @@ document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e =>
 
 // ---------- shop ----------
 function list() {
-  const words = norm(st.q).split(/\s+/).filter(Boolean);
+  const STOP = new Set(['for', 'of', 'the', 'a', 'an', 'to', 'in', 'on', 'and', 'with', 'my', 'ke', 'ka', 'ki', 'liye', 'के', 'का', 'की', 'लिए', 'में', 'માટે', 'ના', 'ની', 'નું', 'માં']);
+  const words = norm(st.q).split(/\s+/).filter(w => w && !STOP.has(w));
   return P.filter(p => {
     if (st.cat && p.c !== st.cat) return false;
     if (st.fin && p.fin !== st.fin) return false;
     if (st.size && !p.v.some(v => v.s === st.size)) return false;
     if (words.length) {
-      const hay = norm([...Object.values(p.n), ...Object.values(p.sub), p.brand, ...FINS[p.fin], T.en[p.c], T.hi[p.c], T.gu[p.c], ...p.v.map(v => v.s + ' ' + (v.alias || ''))].join(' '));
-      if (!words.every(w => hay.includes(w))) return false;
+      const hay = norm([...Object.values(p.n), ...Object.values(p.sub), p.brand, ...FINS[p.fin], T.en[p.c], T.hi[p.c], T.gu[p.c], ...p.v.map(v => v.s + ' ' + (v.alias || '')), USES[p.id] || '', tr(p.d)].join(' '));
+      if (!words.every(w => hay.includes(w) || (w.length > 3 && w.endsWith('s') && hay.includes(w.slice(0, -1))))) return false;
     }
     return true;
   });
@@ -1009,7 +1017,7 @@ function showBill(code) {
       ${/^\d{10}$/.test(o.m || '') ? `<a class="btn wa" id="bCust" href="${esc('https://wa.me/91' + o.m + '?text=' + encodeURIComponent(msg))}" target="_blank" rel="noopener"><svg width="22" height="22"><use href="#i-wa"/></svg>Confirm to customer</a>` : ''}
       <a class="btn ghost" href="#orders"><svg width="22" height="22"><use href="#i-book"/></svg>Order book</a>
       <a class="btn ghost" href="#top">Shop</a></div>
-      <div class="wrap st" id="bSt"><span class="tagno">Checking the order book…</span></div></div>
+      <div class="wrap st" id="bSt"></div></div>
     <div class="paper"><div class="sc" id="sc">${billHTML(o, b)}</div></div>`;
   fitBill(); saveOrder(o, b, code);
 }
@@ -1028,7 +1036,7 @@ function freshGet(ref) {
 async function saveOrder(o, b, code) {
   const db = await cap('db'), box = () => $('#bSt');
   if (!box()) return;
-  if (!db) { box().innerHTML = '<span class="tagno">The order book is kept for the shop owner signed in to Claude.</span>'; return; }
+  if (!db) { box().innerHTML = ''; return; }
   const ref = db.doc('orders/' + o.i);
   try {
     const snap = await freshGet(ref);
@@ -1091,7 +1099,7 @@ async function showBook() {
   $('#pasteBox').addEventListener('input', () => openPasted(false));
   const db = await cap('db');
   if (location.hash !== '#orders') return;
-  if (!db) { $('#bk').innerHTML = '<div class="msgbox">The order book opens only for the shop owner, signed in to Claude. Customers never see it.</div>'; return; }
+  if (!db) { $('#bk').innerHTML = '<div class="msgbox">Paste an order message in the box to open and print its bill.</div>'; $('#csv').style.display = 'none'; return; }
   if (ORD) drawBook();
   if (!unsubBook) {
     const timer = setTimeout(() => { if (!ORD && $('#bk')) $('#bk').innerHTML = '<div class="msgbox">The order book can’t be reached yet. Please check the internet connection.</div>'; }, 10000);
