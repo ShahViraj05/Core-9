@@ -612,6 +612,78 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<style id="sys">
+/* ---- Core-9 design system, pass 2: tighter scale, one dark tone, hairlines instead of heavy boxes ---- */
+:root{--bg:#f2f4f4;--pearl:#f7f8f8;--ink:#0c1719;--mute:#56636a;--line:#dce1e2;--graph:#0a2228;--brass:#a67c2e}
+body{font-size:16.5px;line-height:1.55}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
+.wrap{max-width:1180px}
+.sec{padding-block:clamp(40px,5.5vw,76px)}
+.sh{margin-bottom:22px}.sh h2{font-size:clamp(24px,2.6vw,36px)}.sh p{font-size:16px}
+.eyebrow{font-size:12px;letter-spacing:.16em}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;font-size:16px;border-width:1.5px}
+.topbar{font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:6px 14px;background:#061a1f;color:#d9c48a}
+header{background:rgba(255,255,255,.9);border-bottom:1px solid var(--line)}
+nav.main a{font-size:15px;font-weight:600;padding:8px 12px}
+.logo b{font-size:22px}.logo small{font-size:12.5px;margin-top:3px}
+.lang button{height:40px;font-size:14.5px;min-width:42px}
+.cartbtn{height:44px;font-size:15px;padding:0 14px;border-radius:11px}
+/* hero */
+.hero .in{min-height:min(70svh,620px)}
+.hero h1{font-size:clamp(34px,4.3vw,58px);letter-spacing:-.035em}
+.hero p{font-size:clamp(17px,1.5vw,19px);margin:14px 0 26px}
+.hero .pill{font-size:13.5px;margin-bottom:18px;padding:5px 12px 5px 6px}.hero .pill b{font-size:12.5px}
+.cta .btn{min-height:54px;padding:0 24px;font-size:17px}
+.hint{font-size:15.5px;margin-top:18px}
+/* proof strip: one panel with dividers */
+.facts{gap:0;padding-block:0;margin-top:clamp(20px,3vw,32px);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.facts div{background:none;border:0;border-radius:0;border-inline-start:1px solid var(--line);padding:18px 22px}.facts div:first-child{border-inline-start:0}
+.facts b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.facts span{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* quick order */
+.qo{background:linear-gradient(180deg,#061a1f,#0b2a31);border-block:0;margin-top:clamp(20px,3vw,32px)}
+.qo .sh p{color:#a9c0bd}
+.qform{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-radius:16px;padding:14px}
+.qform label,.qform .qfq{font-size:11.5px;letter-spacing:.12em;color:#a9c0bd}
+.qform select{height:48px;font-size:16px;border-radius:10px}.qform .qty{height:48px;border-radius:10px}.qform .qty button{height:46px}.qform .btn{min-height:48px}
+.qsel{border-radius:16px}.qline{font-size:15.5px}
+.qbar{border-radius:16px;background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.12)}.qbar .qs{font-size:15px}.qbar .qs b{font-size:21px}.qbar .btn{min-height:48px}
+.again{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);border-radius:16px}.again h3{font-size:15px;letter-spacing:.02em}.again p{font-size:15px}
+/* category cards */
+.coll{border-radius:18px}.coll .im{aspect-ratio:16/10}
+.coll .tx{padding:16px 20px;gap:14px}.coll h3{font-size:clamp(21px,2.1vw,27px)}.coll .tx div span{font-size:15px}
+.coll .tx .go{width:44px;height:44px}.coll .tap{font-size:11.5px;letter-spacing:.14em;margin-top:6px}
+/* catalogue */
+.tools{grid-template-columns:minmax(0,1fr) 220px}
+.field{height:50px;border-radius:12px;font-size:16px;padding:0 14px}
+.chip{min-height:40px;font-size:14.5px;padding:0 14px}.chips{margin-bottom:20px}
+.card{border-radius:16px}.badge{font-size:12.5px;padding:3px 10px}
+.cb{padding:14px 16px 16px}.cb h3{font-size:17px;font-weight:700}.cb .m{font-size:14.5px}
+.price{font-size:22px;font-weight:700}.unit{font-size:14px}
+.csel{height:44px;font-size:15px;border-radius:10px}.cadd .qty{border-radius:10px}.cadd .qty button{height:42px}.cadd .qty input{height:42px;font-size:17px}
+.cb .btn{min-height:46px;font-size:15.5px}
+/* calculator, finder, reasons, bulk */
+.calc{border-radius:18px;padding:20px}.calc h3{font-size:20px}.calc label{font-size:14.5px}.calc input{height:48px;font-size:18px;border-radius:10px}.calc .seg2 button{min-height:48px}
+.calc .out b{font-size:28px;font-weight:700}.calc .out span{font-size:11.5px;letter-spacing:.12em}
+.cres{border-radius:14px}.cres b{font-size:17px}.cres span{font-size:15px}.cres .tot{font-size:22px;font-weight:700}
+.job{border-radius:14px;font-size:15px;font-weight:600;min-height:104px;padding:16px 10px 14px}.job svg{width:36px;height:36px}
+.sugg h3{font-size:17px}.sg{border-radius:14px}.sg b{font-size:17px}.sg span{font-size:14.5px}
+.why li{border-radius:14px;padding:16px;background:var(--pearl)}.why li>b{width:32px;height:32px;font-size:14px}.why h3{font-size:16.5px}.why p{font-size:14.5px}
+#bulk{background:linear-gradient(180deg,#0b2a31,#061a1f)}#bulk h2{font-size:clamp(24px,2.6vw,36px)}
+.bulkp{font-size:17px;margin:12px 0 20px}.step{font-size:16px;border-radius:14px;padding:12px 16px;grid-template-columns:44px minmax(0,1fr)}.step span{width:44px;height:44px}.step span svg{width:22px;height:22px}
+footer{font-size:15px}.fc{font-size:15px}footer h3{font-size:17px}
+/* gentle reveal as sections come into view */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(max-width:860px){
+  .topbar{display:none}
+  .langbar{padding:6px 16px;background:#fff}.langbar .lang button{height:38px;font-size:14.5px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:14px 16px}.facts div:nth-child(odd){border-inline-start:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.facts b{font-size:22px}.facts span{font-size:11.5px}
+  .hero .copy{padding-block:4px 36px}
+  .tools{grid-template-columns:1fr}
+}
+@media(max-width:560px){.cb{padding:12px}.cb h3{font-size:15.5px}.cb .m{font-size:13.5px}.price{font-size:20px}.cb .btn{font-size:15px;min-height:44px}}
+</style>
 <section id="admin" aria-live="polite"></section>
 
 <script>
@@ -1452,6 +1524,7 @@ async function exportCsv() {
 }
 
 applyLang(); route();
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}); document.querySelectorAll('.facts, #quick .wrap, #collections .cols, #finder .wrap, #story .wrap, #bulk .wrap, #guide .wrap, #shop .wrap').forEach(el => { el.classList.add('rv'); io.observe(el); }); }
 }
 </script>
 
