@@ -1781,32 +1781,39 @@ function concealed({fin = 'nickel', overlay = 'Full overlay', damper = false} = 
   return {obj:g, anchor:top};
 }
 const slotMat = new THREE.MeshStandardMaterial({color:0xb9b8b2, roughness:.8}), magMat = new THREE.MeshStandardMaterial({color:0x3b4044, roughness:.5, metalness:.6});
-const PLASTIC = {}, plasticOf = c => PLASTIC[c] || (PLASTIC[c] = new THREE.MeshPhysicalMaterial({color:c === 'ivory' ? 0xe8dcbc : 0xf4f3ef, roughness:.42, metalness:0, clearcoat:.35, clearcoatRoughness:.3}));
+const PLASTIC = {}, plasticOf = c => PLASTIC[c] || (PLASTIC[c] = new THREE.MeshPhysicalMaterial({color:c === 'ivory' ? 0xe9dec0 : 0xf5f4f0, roughness:.3, metalness:0, clearcoat:.6, clearcoatRoughness:.18, side:THREE.DoubleSide}));
 // magnetic door catcher: a plastic body with the magnet in its front face, and a loose metal plate that jumps to it
 function magnet({L = 46, col = 'white'} = {}) {
-  const plastic = plasticOf(col), k = L / 46, W = 44 * k, H = 14 * k, D = 22 * k, plate = metal('nickel'), pole = metal('stainless'), g = new THREE.Group(), body = new THREE.Group(), cat = new THREE.Group();
-  const box = (w, h, d, mat, x, y, z, r = 1.2) => { const b = mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r * k, w / 2.2, h / 2.2, d / 2.2)), mat); b.position.set(x, y, z); return b; };
-  body.add(box(W, H, D, plastic, 0, 0, 0, 2.2));
-  body.add(box(W * .78, H * .12, D * .62, plastic, 0, H / 2 + H * .03, -D * .08, 1));                       // raised top panel
-  for (const sx of [-1, 1]) {                                                                               // fixing lugs with slotted holes
-    body.add(box(9 * k, 3.4 * k, D * .62, plastic, sx * (W / 2 + 3.6 * k), -H / 2 + 1.7 * k, -D * .14, 1.4));
-    const slot = box(2.6 * k, .5, 4.8 * k, slotMat, sx * (W / 2 + 4.4 * k), -H / 2 + 3.42 * k, -D * .14, 1.5); body.add(slot);
-    body.add(box(9 * k, H * .86, 2.8 * k, plastic, sx * (W / 2 + 3.6 * k), -H * .07, -D / 2 + 1.4 * k, 1.4));
-    const eh = mesh(new THREE.CylinderGeometry(1.9 * k, 1.9 * k, 3 * k, 28), slotMat); eh.rotation.x = Math.PI / 2; eh.position.set(sx * (W / 2 + 4.6 * k), H * .08, -D / 2 + 1.4 * k); body.add(eh);
+  // magnetic door catcher, modelled on the common M2 pattern: about 46 x 18 x 14 mm body, short L-shaped fixing ears, 54 mm strike plate
+  const plastic = plasticOf(col), k = L / 46, W = 46 * k, H = 14 * k, D = 18 * k, t = 2 * k, g = new THREE.Group(), body = new THREE.Group(), cat = new THREE.Group();
+  const plateM = metal('nickel'), pole = metal('stainless');
+  const ex = (shape, depth, mat, bevel = .25) => mesh(new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:bevel > 0, bevelThickness:bevel * k, bevelSize:bevel * k, bevelSegments:3, curveSegments:40}), mat);
+  const tab = (w, h, r) => { const p = new THREE.Shape(); p.moveTo(-w / 2, -h / 2); p.lineTo(w / 2 - r, -h / 2); p.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false); p.lineTo(w / 2, h / 2 - r); p.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false); p.lineTo(-w / 2, h / 2); p.closePath(); return p; };
+  const slot = (cx, cy, len, rad) => { const p = new THREE.Path(); p.absarc(cx + len / 2 - rad, cy, rad, -Math.PI / 2, Math.PI / 2, false); p.absarc(cx - len / 2 + rad, cy, rad, Math.PI / 2, Math.PI * 1.5, false); p.closePath(); return p; };
+  body.add(mesh(new RoundedBoxGeometry(W, H, D, 4, 1.7 * k), plastic));
+  const oval = new THREE.Shape(); oval.absellipse(0, 0, W * .3, D * .23, 0, Math.PI * 2, false);                      // plain raised panel on top, no lettering
+  const boss = ex(oval, .45 * k, plastic, .12); boss.rotation.x = -Math.PI / 2; boss.position.set(0, H / 2 - .05 * k, -D * .04); body.add(boss);
+  for (const sx of [1, -1]) {
+    const side = new THREE.Group(); side.rotation.y = sx > 0 ? 0 : Math.PI;
+    const ls = tab(6.4 * k, 9 * k, 2.6 * k); ls.holes.push(slot(.5 * k, 0, 4 * k, 1.15 * k));                          // flat ear: slotted, screw goes down
+    const lug = ex(ls, t, plastic, .18); lug.rotation.x = -Math.PI / 2; lug.position.set(W / 2 + 2.9 * k, -H / 2, (sx > 0 ? -1 : 1) * (D / 2 - 4.5 * k)); side.add(lug);
+    const es = tab(6.4 * k, 9.4 * k, 2.6 * k); const hole = new THREE.Path(); hole.absarc(.5 * k, .3 * k, 1.6 * k, 0, Math.PI * 2, true); es.holes.push(hole);   // upright ear: round hole, screw goes in from the front
+    const ear = ex(es, t, plastic, .18); ear.position.set(W / 2 + 2.9 * k, -H / 2 + 4.7 * k, sx > 0 ? -D / 2 : D / 2 - t); side.add(ear);
+    body.add(side);
   }
-  body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, H * .26, D / 2 + .5 * k, .5)); body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, -H * .26, D / 2 + .5 * k, .5));
-  body.add(box(W * .86, H * .3, 1 * k, magMat, 0, 0, D / 2 + .3 * k, .4));                                    // magnet between its two steel poles
-  // strike plate: rounded-end strip with two countersunk holes
-  const PW = W * 1.16, PH = H * .86, rr = PH / 2, sh = new THREE.Shape();
-  sh.absarc(PW / 2 - rr, 0, rr, -Math.PI / 2, Math.PI / 2, false); sh.absarc(-PW / 2 + rr, 0, rr, Math.PI / 2, Math.PI * 1.5, false);
-  for (const sx of [-1, 1]) { const h = new THREE.Path(); h.absarc(sx * (PW / 2 - rr * 1.1), 0, 1.9 * k, 0, Math.PI * 2, true); sh.holes.push(h); }
-  const pg = new THREE.ExtrudeGeometry(sh, {depth:1.5 * k, bevelEnabled:true, bevelThickness:.35 * k, bevelSize:.35 * k, bevelSegments:3, curveSegments:32});
-  cat.add(mesh(pg, plate));
-  for (const sx of [-1, 1]) { const c = mesh(new THREE.TorusGeometry(2.5 * k, .55 * k, 12, 32), cavity('nickel')); c.position.set(sx * (PW / 2 - rr * 1.1), 0, 1.7 * k); cat.add(c); }
+  // magnet held between two steel pole plates that stand just proud of the front face
+  for (const sy of [1, -1]) { const p = mesh(new RoundedBoxGeometry(W * .93, H * .17, 2.4 * k, 2, .35 * k), pole); p.position.set(0, sy * H * .25, D / 2 + .5 * k); body.add(p); }
+  const mag = mesh(new THREE.BoxGeometry(W * .9, H * .33, 1.6 * k), magMat); mag.position.set(0, 0, D / 2 + .1 * k); body.add(mag);
+  // strike plate: rounded-end strip, two countersunk holes
+  const PW = 54 * k, PH = 12 * k, rr = PH / 2, sh = new THREE.Shape();
+  sh.absarc(PW / 2 - rr, 0, rr, -Math.PI / 2, Math.PI / 2, false); sh.absarc(-PW / 2 + rr, 0, rr, Math.PI / 2, Math.PI * 1.5, false); sh.closePath();
+  for (const sx of [-1, 1]) { const h = new THREE.Path(); h.absarc(sx * (PW / 2 - rr * 1.15), 0, 1.9 * k, 0, Math.PI * 2, true); sh.holes.push(h); }
+  cat.add(ex(sh, 1.3 * k, plateM, .32));
+  for (const sx of [-1, 1]) { const c = mesh(new THREE.TorusGeometry(2.6 * k, .6 * k, 14, 40), cavity('nickel')); c.position.set(sx * (PW / 2 - rr * 1.15), 0, 1.55 * k); cat.add(c); }
   g.add(body, cat);
-  const z0 = D / 2 + 1.5 * k, far = 20 * k, setGap = d => { cat.position.z = z0 + d; cat.rotation.y = Math.min(.5, d / far * .5); };
+  const z0 = D / 2 + 1.75 * k, far = 20 * k, setGap = d => { cat.position.z = z0 + d; cat.rotation.y = Math.min(.5, d / far * .5); };
   setGap(far);
-  const tick = t => { const p = (t % 3.6) / 3.6; setGap(p < .4 ? far - (far - 7 * k) * sm(0, .4, p) : p < .47 ? 7 * k * (1 - Math.pow((p - .4) / .07, 2)) : p < .8 ? 0 : far * sm(.8, 1, p)); };
+  const tick = tm => { const p = (tm % 3.6) / 3.6; setGap(p < .4 ? far - (far - 7 * k) * sm(0, .4, p) : p < .47 ? 7 * k * (1 - Math.pow((p - .4) / .07, 2)) : p < .8 ? 0 : far * sm(.8, 1, p)); };
   return {obj:g, tick, setGap};
 }
 function glassHinge({fin = 'chrome', angle = 120} = {}) {
