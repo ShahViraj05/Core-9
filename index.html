@@ -402,6 +402,7 @@ select.field{font-weight:600}
 </section>
 
 <style>
+.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.why li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}.why li>b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--graph);color:#e6c983;font-size:18px;font-weight:800}.why h3{font-size:19px;line-height:1.25;margin-bottom:4px}.why p{margin:0;font-size:16px;line-height:1.45;color:#3a4047}@media(max-width:980px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.why{grid-template-columns:1fr}.why li{padding:14px}}
 #story{background:#fff;border-block:1px solid var(--line)}
 .stg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .stg h2{font-size:clamp(32px,4vw,48px)}
@@ -416,9 +417,9 @@ select.field{font-weight:600}
 .mat{margin:10px 0 0;font-size:17px}.mat b{font-weight:800}
 </style>
 <section class="sec" id="story">
-  <div class="wrap stg">
-    <div><h2 data-t="story_title">Why Core-9?</h2><p class="lead" data-t="story_sub">A family name behind every box.</p><p class="body" data-t="story_p"></p></div>
-    <div class="prom"><h3 data-t="prom_title">The Core-9 Standard</h3><ol><li><b>✓</b><span data-t="p1"></span></li><li><b>✓</b><span data-t="p2"></span></li><li><b>✓</b><span data-t="p3"></span></li><li><b>✓</b><span data-t="p5"></span></li><li><b>✓</b><span data-t="p6"></span></li><li><b>✓</b><span data-t="p8"></span></li></ol></div>
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow" data-t="why_e">Why professionals choose Core-9</span><h2 data-t="why_t">9 core reasons</h2></div></div>
+    <ol class="why"><li><b>1</b><div><h3 data-t="r1t"></h3><p data-t="r1d"></p></div></li><li><b>2</b><div><h3 data-t="r2t"></h3><p data-t="r2d"></p></div></li><li><b>3</b><div><h3 data-t="r3t"></h3><p data-t="r3d"></p></div></li><li><b>4</b><div><h3 data-t="r4t"></h3><p data-t="r4d"></p></div></li><li><b>5</b><div><h3 data-t="r5t"></h3><p data-t="r5d"></p></div></li><li><b>6</b><div><h3 data-t="r6t"></h3><p data-t="r6d"></p></div></li><li><b>7</b><div><h3 data-t="r7t"></h3><p data-t="r7d"></p></div></li><li><b>8</b><div><h3 data-t="r8t"></h3><p data-t="r8d"></p></div></li><li><b>9</b><div><h3 data-t="r9t"></h3><p data-t="r9d"></p></div></li></ol>
   </div>
 </section>
 
@@ -963,6 +964,9 @@ Object.assign(T.gu, {qo_prod:'પ્રોડક્ટ', qo_put:'યાદીમ
 Object.assign(T.en, {start:'Start shopping', tap:'Tap to see all', coll_title:'What do you need?', calc_t:'How many hinges do I need?', each:'each', total:'Total'});
 Object.assign(T.hi, {start:'खरीदारी शुरू करें', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', calc_t:'मुझे कितने कब्ज़े चाहिए?', each:'प्रति', total:'कुल'});
 Object.assign(T.gu, {start:'ખરીદી શરૂ કરો', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', calc_t:'મારે કેટલાં મિજાગરાં જોઈએ?', each:'દીઠ', total:'કુલ'});
+Object.assign(T.en, {"why_t": "9 core reasons", "why_e": "Why professionals choose Core-9", "r1t": "Exact size, every time", "r1d": "What the box says is what you get.", "r2t": "Full count in every box", "r2d": "100 means 100.", "r3t": "Clean thread, strong head", "r3d": "Drives in straight. The head does not strip.", "r4t": "Made to resist rust", "r4d": "The right material for each job, stated on every product.", "r5t": "Smooth, quiet hinges", "r5d": "Movement checked before packing.", "r6t": "Even finish", "r6d": "Every piece looks the same as the last.", "r7t": "Strong packing", "r7d": "Reaches you clean and undamaged.", "r8t": "One fair price", "r8d": "The same for every customer.", "r9t": "A family name behind it", "r9d": "Supplying Mumbai’s hardware shops for over 35 years."});
+Object.assign(T.hi, {"why_t": "9 मुख्य कारण", "why_e": "कारीगर Core-9 क्यों चुनते हैं", "r1t": "हर बार सही नाप", "r1d": "डिब्बे पर जो लिखा है, वही मिलता है।", "r2t": "हर डिब्बे में पूरी गिनती", "r2d": "100 मतलब 100।", "r3t": "साफ़ चूड़ी, मज़बूत हेड", "r3d": "सीधा कसता है। हेड घिसता नहीं।", "r4t": "जंग से बचाव", "r4d": "हर काम के लिए सही मटीरियल, हर प्रोडक्ट पर लिखा हुआ।", "r5t": "आराम से चलने वाले कब्ज़े", "r5d": "पैकिंग से पहले चाल जाँची जाती है।", "r6t": "एक जैसी फिनिश", "r6d": "हर पीस पिछले जैसा ही दिखता है।", "r7t": "मज़बूत पैकिंग", "r7d": "आप तक साफ़ और सही हालत में पहुँचता है।", "r8t": "एक सही दाम", "r8d": "हर ग्राहक के लिए एक ही।", "r9t": "पीछे एक परिवार का नाम", "r9d": "35 साल से ज़्यादा समय से मुंबई की हार्डवेयर दुकानों को सप्लाई।"});
+Object.assign(T.gu, {"why_t": "9 મુખ્ય કારણો", "why_e": "કારીગરો Core-9 કેમ પસંદ કરે છે", "r1t": "દર વખતે સાચું માપ", "r1d": "બોક્સ પર જે લખ્યું છે, તે જ મળે છે.", "r2t": "દરેક બોક્સમાં પૂરી ગણતરી", "r2d": "100 એટલે 100.", "r3t": "સાફ આંટા, મજબૂત હેડ", "r3d": "સીધું બેસે છે. હેડ ઘસાતું નથી.", "r4t": "કાટ સામે રક્ષણ", "r4d": "દરેક કામ માટે યોગ્ય મટીરિયલ, દરેક પ્રોડક્ટ પર લખેલું.", "r5t": "સરળ ચાલતાં મિજાગરાં", "r5d": "પેકિંગ પહેલાં ચાલ તપાસાય છે.", "r6t": "એકસરખી ફિનિશ", "r6d": "દરેક પીસ આગળના જેવો જ દેખાય છે.", "r7t": "મજબૂત પેકિંગ", "r7d": "તમારા સુધી સાફ અને સલામત પહોંચે છે.", "r8t": "એક વાજબી ભાવ", "r8d": "દરેક ગ્રાહક માટે એક જ.", "r9t": "પાછળ એક પરિવારનું નામ", "r9d": "35 વર્ષથી વધુ સમયથી મુંબઈની હાર્ડવેર દુકાનોને સપ્લાય."});
 const JOBS = [["kitchen", ["softclose", "autoclose"]], ["wardrobe", ["softclose", "autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
