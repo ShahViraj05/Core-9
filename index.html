@@ -121,7 +121,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <h1 id="h1"><span>Perfection</span> at the core.</h1>
       <p data-t="hero_sub">Behind every great finish.</p>
       <form class="hsearch" id="hs" role="search"><svg width="22" height="22"><use href="#i-search"/></svg><input id="hq" type="search" aria-label="Search products" placeholder="Search: 25×8, kitchen, kabja…"><button class="btn" data-t="srch_btn">Search</button></form>
-      <div class="cta"><a class="btn" href="#shop" data-cat="screws"><svg width="26" height="26"><use href="#i-screw"/></svg><span data-t="screws">Screws</span></a><a class="btn ghost" href="#shop" data-cat="hinges"><svg width="26" height="26"><use href="#i-hinge"/></svg><span data-t="hinges">Hinges</span></a></div>
+      <div class="cta"><a class="btn gold" href="#collections" id="startBtn"><span data-t="start">Start shopping</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
       <a class="hint" href="#finder"><span data-t="finder_title">Not sure what you need?</span> <b data-t="finder_link">Help me choose</b> →</a>
     </div>
     <div class="stage" id="heroStage"></div>
@@ -139,6 +139,27 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 </style>
 <style>
 .hsearch,.tools .srch,#tries,#did,.empty .tries,#chips .count{display:none!important}
+.hero{background:radial-gradient(ellipse 34% 46% at 74% 44%,rgba(226,250,246,.62),rgba(86,176,174,.3) 45%,rgba(20,84,92,0) 78%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.03) 1px 3px),linear-gradient(155deg,#0a2c33,#12505a 55%,#0b343c);border-bottom:0}
+.hero h1{color:#fff}.hero h1 span{background:linear-gradient(100deg,#d9b66a,#f4e2ad 50%,#d2ab5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#cfe5e2}
+.hero .pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.hero .hint{color:#b7d6d2}.hero .hint b{color:#fff}
+.cta .btn.gold{background:linear-gradient(100deg,#d9b66a,#f1dc9f 50%,#d2ab5c);color:#14262a;border:0;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+@media(max-width:860px){.hero{background:radial-gradient(ellipse 62% 30% at 50% 20%,rgba(226,250,246,.6),rgba(86,176,174,.3) 45%,rgba(20,84,92,0) 80%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.03) 1px 3px),linear-gradient(170deg,#0a2c33,#12505a 50%,#0b343c)}}
+/* choose screws or hinges: everything else stays folded away until one is picked */
+#collections{padding-top:clamp(36px,5vw,64px)!important}
+.coll{transition:box-shadow .25s,border-color .25s,transform .25s}
+.coll .tx .go{transition:transform .3s,background .25s}
+.coll .tap{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.coll[aria-pressed=true]{border-color:#b8893b;box-shadow:0 0 0 3px #b8893b,0 18px 40px rgba(20,23,26,.14)}
+.coll[aria-pressed=true] .go{transform:rotate(90deg);background:#b8893b}
+.coll[aria-pressed=true] .tap{color:#1d2125}
+body:not(.cat-screws):not(.cat-hinges) #shop,body:not(.cat-hinges) #guide{display:none}
+#shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}#guide{padding-block:clamp(20px,3vw,36px) 0}
+.cres{grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid #b8893b;background:#fbf6ea;border-radius:16px;padding:10px 14px 10px 10px}
+.cres .th{width:96px;aspect-ratio:1;position:relative;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#fff,#e3e6ea 80%);overflow:hidden}.cres .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cres b{display:block;font-size:19px;font-weight:800;line-height:1.2}.cres span{display:block;font-size:16px;color:#3a4047}.cres .tot{font-size:26px;font-weight:800;text-align:end}.cres .tot small{display:block;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:560px){.cres{grid-template-columns:72px minmax(0,1fr)}.cres .th{width:72px}.cres .tot{grid-column:1/-1;text-align:start;display:flex;gap:10px;align-items:baseline}}
 .topbar{background:var(--graph);color:#e6c983;font-size:14.5px;font-weight:600;text-align:center;padding:7px 14px;letter-spacing:.01em}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 16px;z-index:200;font-weight:800}.skip:focus{left:8px;top:8px}
 .hsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;max-width:520px;margin:0 0 18px;box-shadow:0 6px 24px rgba(20,23,26,.06)}
@@ -229,8 +250,8 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
   <div class="wrap">
     <div class="sh"><h2 data-t="coll_title">Shop by category</h2></div>
     <div class="cols">
-      <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Soft-close, butt, piano and glass</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Soft-close, butt, piano and glass</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
   </div>
 </section>
@@ -344,6 +365,7 @@ select.field{font-weight:600}
       <div><span class="lbl" data-t="calc_per" style="display:block;font-weight:700;font-size:16px;margin-bottom:6px">Hinges on each door</span><div class="seg2 three" id="cPer"><button type="button" data-per="2" aria-pressed="true">2</button><button type="button" data-per="3" aria-pressed="false">3</button><button type="button" data-per="4" aria-pressed="false">4</button></div></div>
       <div class="out"><div><span data-t="calc_h">hinges</span><b id="cH">24</b></div><div><span data-t="calc_p">pairs</span><b id="cP">12</b></div></div>
       <label style="grid-column:1/-1"><span data-t="calc_pick">Which hinge?</span><select id="cSel" class="csel" style="height:52px;font-size:17px"></select></label>
+      <div class="cres" id="cRes"></div>
       <button class="btn" id="cAdd" style="grid-column:1/-1;min-height:56px"></button>
       <p data-t="calc_note">Tall or heavy doors need more hinges.</p></div>
   </div>
@@ -938,6 +960,9 @@ Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "�
 Object.assign(T.en, {qo_prod:'Product', qo_put:'Add to list', qo_list:'Your list', qo_sub:'Choose product, size and quantity. Build your list, then add it all to the cart.'});
 Object.assign(T.hi, {qo_prod:'प्रोडक्ट', qo_put:'सूची में जोड़ें', qo_list:'आपकी सूची', qo_sub:'प्रोडक्ट, साइज़ और मात्रा चुनें। सूची बनाएँ, फिर सब एक साथ कार्ट में डालें।'});
 Object.assign(T.gu, {qo_prod:'પ્રોડક્ટ', qo_put:'યાદીમાં ઉમેરો', qo_list:'તમારી યાદી', qo_sub:'પ્રોડક્ટ, સાઇઝ અને જથ્થો પસંદ કરો. યાદી બનાવો, પછી બધું એકસાથે કાર્ટમાં ઉમેરો.'});
+Object.assign(T.en, {start:'Start shopping', tap:'Tap to see all', coll_title:'What do you need?', calc_t:'How many hinges do I need?', each:'each', total:'Total'});
+Object.assign(T.hi, {start:'खरीदारी शुरू करें', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', calc_t:'मुझे कितने कब्ज़े चाहिए?', each:'प्रति', total:'कुल'});
+Object.assign(T.gu, {start:'ખરીદી શરૂ કરો', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', calc_t:'મારે કેટલાં મિજાગરાં જોઈએ?', each:'દીઠ', total:'કુલ'});
 const JOBS = [["kitchen", ["softclose", "autoclose"]], ["wardrobe", ["softclose", "autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
@@ -995,12 +1020,18 @@ function calc() {
   $('#cH').textContent = d * per; $('#cP').textContent = pairs;
   const sel = $('#cSel'), keep = sel.value;
   sel.innerHTML = P.filter(p => p.c === 'hinges' && p.u === 'Pair').flatMap(p => p.v.map(v => `<option value="${esc(p.id + '|' + v.s)}">${esc(tr(p.n))} · ${esc(v.s)} · ${inr(v.p)}</option>`)).join(''); if (keep) sel.value = keep;
+  const [hid, hs] = sel.value.split('|'), hp = byId[hid], hv = hp?.v.find(x => x.s === hs);
+  $('#cRes').innerHTML = hv ? `<div class="th">${imgTag(hp.id, 0, '', tr(hp.n))}</div><div><b>${esc(tr(hp.n))}</b><span>${esc(hv.s)}</span><span>${pairs} ${esc(t('calc_p'))} × ${inr(hv.p)}</span></div><div class="tot"><small>${esc(t('total'))}</small>${inr(pairs * hv.p)}</div>` : '';
+  $('#cRes').querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK('hinges'); im.classList.add('ok'); } });
   $('#cAdd').innerHTML = `<svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('calc_add')(pairs))}`; $('#cAdd').dataset.n = pairs;
 }
 $('#calc').addEventListener('click', e => { if (!e.target.closest('#cAdd')) return; const [id, sz] = $('#cSel').value.split('|'); if (byId[id]?.v.some(x => x.s === sz)) addToCart(id, sz, +$('#cAdd').dataset.n || 1); });
-$('#calc').addEventListener('input', calc);
+$('#calc').addEventListener('input', calc); $('#calc').addEventListener('change', calc);
 $('#cPer').addEventListener('click', e => { const b = e.target.closest('[data-per]'); if (!b) return; $('#cPer').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function render() {
+  document.body.classList.toggle('cat-screws', st.cat === 'screws'); document.body.classList.toggle('cat-hinges', st.cat === 'hinges');
+  document.querySelectorAll('.coll[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === st.cat));
+  if (st.cat) document.querySelector('#shop .sh h2').textContent = t(st.cat);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.cat));
   const sizes = st.cat ? [...new Set(P.filter(p => p.c === st.cat).flatMap(p => p.v.map(v => v.s)))] : [];
   $('#size').innerHTML = `<option value="">${esc(st.cat ? t('all_sizes') : t('size'))}</option>` + sizes.map(s => `<option ${st.size === s ? 'selected' : ''}>${esc(s)}</option>`).join('');
@@ -1017,13 +1048,14 @@ function render() {
 let lastAdd = ['', 0];
 document.addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (!b) return; st.q = b.dataset.try; st.cat = ''; st.size = ''; st.fin = ''; $('#q').value = $('#hq').value = st.q; render(); });
 $('#hs').addEventListener('submit', e => { e.preventDefault(); st.q = $('#hq').value.trim(); st.cat = ''; st.size = ''; st.fin = ''; $('#q').value = st.q; render(); goShop(); $('#hq').blur(); });
-const goShop = () => document.getElementById('shop').scrollIntoView();
+const goShop = () => document.getElementById(st.cat === 'hinges' ? 'guide' : 'shop').scrollIntoView();
+$('#top').after($('#collections'), $('#guide'), $('#shop'));
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; st.q = ''; $('#q').value = ''; render(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
 $('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
 $('#size').addEventListener('change', e => { st.size = e.target.value; render(); });
 document.addEventListener('click', e => {
-  const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); st.cat = c.dataset.cat; st.size = ''; st.fin = ''; render(); goShop(); return; }
+  const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); const same = c.classList.contains('coll') && st.cat === c.dataset.cat; st.cat = same ? '' : c.dataset.cat; st.size = ''; st.fin = ''; st.q = ''; render(); if (!same) goShop(); return; }
   const o = e.target.closest('[data-open]'); if (o) { location.hash = 'p-' + o.dataset.open; return; }
   const a = e.target.closest('[data-add]'); if (a) { const now = Date.now(); if (a.dataset.add === lastAdd[0] && now - lastAdd[1] < 700) return; lastAdd = [a.dataset.add, now]; const p = byId[a.dataset.add], qi = a.closest('.cadd')?.querySelector('.cq'), n = Math.max(1, Math.floor(+qi?.value) || 1); const sz = a.closest('.cadd')?.querySelector('.csel')?.value, v = p.v.find(x => x.s === sz) || p.v[0]; addToCart(p.id, v.s, n); if (qi) qi.value = 1; return; }
   const cq = e.target.closest('[data-cardq]'); if (cq) { const qi = cq.parentElement.querySelector('.cq'); qi.value = Math.max(1, (Math.floor(+qi.value) || 1) + +cq.dataset.cardq); return; }
