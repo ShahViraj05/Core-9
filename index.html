@@ -830,7 +830,7 @@ const CORE9 = [
 ];
 const scr = (len, gauge, p, box) => ({s:`${len} × ${gauge}`, g:`No. ${gauge}`, len, gauge, p, box, alias:`${len}x${gauge} ${len}*${gauge} ${gauge}x${len} ${len}mm`});
 const SS = {en:'Stainless steel', hi:'स्टेनलेस स्टील', gu:'સ્ટેનલેસ સ્ટીલ'};
-const core9 = (id, head, col, n, d) => ({id, c:'screws', real:true, grouped:true, n, sub:SS, fin:'Stainless steel', u:'Pack of 100', photo:'core9-box.jpg',
+const core9 = (id, head, col, n, d) => ({id, c:'screws', real:true, grouped:true, n, sub:SS, fin:'Stainless steel', u:'Pack of 100',
   model:{type:'screw', head, fin:'stainless'}, pose:head === 'csk' ? {len:38, gauge:8} : {len:25, gauge:8}, d,
   x:{'Manufactured by':'Ashutosh Industries, Gujarat', Material:'Stainless steel', Head:(head === 'csk' ? 'Countersunk (flat)' : 'Pan (round)') + ', Phillips', Thread:'Self-tapping', 'Size format':'Length mm × gauge'},
   v:CORE9.map(r => scr(r[0], r[1], r[col], r[2]))});
