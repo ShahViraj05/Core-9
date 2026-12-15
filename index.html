@@ -86,7 +86,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;" aria-hidden="true"><defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#hn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
-    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#quick" data-t="qo_title">Quick Order</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
+    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#shop" data-cat="stoppers" data-t="stoppers">Door stoppers</a><a href="#quick" data-t="qo_title">Quick Order</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
     <div class="lang lang1" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button><button data-l="gu" aria-pressed="false" lang="gu">ગુ</button></div>
     <a class="chat" id="chatLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22"><use href="#i-wa"/></svg><span data-t="chat">Chat</span></a>
     <button class="cartbtn" id="cartOpen" aria-label="Open cart"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-t="cart">Cart</span><i id="cartCount">0</i></button>
@@ -158,7 +158,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .coll[aria-pressed=true]{border-color:#b8893b;box-shadow:0 0 0 3px #b8893b,0 18px 40px rgba(20,23,26,.14)}
 .coll[aria-pressed=true] .go{transform:rotate(90deg);background:#b8893b}
 .coll[aria-pressed=true] .tap{color:#1d2125}
-body:not(.cat-screws):not(.cat-hinges) #shop,body:not(.cat-hinges) #guide{display:none}
+body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hinges) #guide{display:none}
 #shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}#guide{padding-block:clamp(20px,3vw,36px) 0}
 .pfit{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--pearl)}.pfit small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}.pfit b{display:block;font-size:16px}.pfit span{font-size:14.5px;color:var(--mute)}.pfit .btn{min-height:44px;padding:0 14px;font-size:15px;flex:none}
 .cres{grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid #b8893b;background:#fbf6ea;border-radius:16px;padding:10px 14px 10px 10px}
@@ -235,7 +235,8 @@ body:not(.cat-screws):not(.cat-hinges) #shop,body:not(.cat-hinges) #guide{displa
 .sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px;margin-bottom:28px}
 .sh h2{font-size:clamp(32px,4vw,48px)}
 .sh p{margin:0;font-size:18px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1020px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .coll{position:relative;display:grid;grid-template-rows:auto auto;text-align:start;padding:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .coll .im{position:relative;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#e3e6ea 75%)}
 .coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -257,6 +258,7 @@ body:not(.cat-screws):not(.cat-hinges) #shop,body:not(.cat-hinges) #guide{displa
     <div class="cols">
       <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
       <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Soft-close, butt, piano and glass</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""></div><div class="tx"><div><h3 data-t="stoppers">Door stoppers</h3><span data-t="coll_d">Door magnets M2 and M4</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
   </div>
 </section>
@@ -856,14 +858,16 @@ const P = [
  {id:'piano', c:'hinges', n:{en:'Piano hinge', hi:'पियानो कब्ज़ा', gu:'પિયાનો મિજાગરું'}, sub:{en:'Long, cut to size', hi:'लंबा, नाप से कटता है', gu:'લાંબું, માપ પ્રમાણે કપાય'}, fin:'Stainless steel', u:'Piece',
   model:{type:'piano', fin:'stainless'}, d:{en:'For bed boxes, chests and folding panels.', hi:'बेड बॉक्स, संदूक और फोल्डिंग पैनल के लिए।', gu:'બેડ બોક્સ, પેટી અને ફોલ્ડિંગ પેનલ માટે.'}, x:{'Open width':'32 mm'}, v:[{s:'2 feet', p:80}, {s:'4 feet', p:155}, {s:'6 feet', p:225}]},
  {id:'glass', c:'hinges', n:{en:'Glass door hinge', hi:'काँच दरवाज़ा कब्ज़ा', gu:'કાચના દરવાજાનું મિજાગરું'}, sub:{en:'Clamp-on, no drilling', hi:'क्लैंप वाला, छेद नहीं', gu:'ક્લેમ્પ વાળું, કાણું નહીં'}, fin:'Chrome', u:'Pair',
-  model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:95}, {s:'8 mm glass', p:130}]}
+  model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:95}, {s:'8 mm glass', p:130}]},
+ {id:'magnet', c:'stoppers', real:true, n:{en:'Door magnet', hi:'डोर मैग्नेट', gu:'ડોર મેગ્નેટ'}, sub:{en:'Magnetic door catcher', hi:'मैग्नेटिक डोर कैचर', gu:'મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
+  model:{type:'magnet'}, d:{en:'The body goes on the frame and the metal plate on the door. The magnet catches the plate and holds the door.', hi:'बॉडी चौखट पर और मेटल प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा रोके रखता है।', gu:'બોડી ચોકઠા પર અને મેટલ પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો રોકી રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M2', p:8.5, L:46}, {s:'M4', p:11, L:60}]}
 ];
 P.forEach(p => { p.brand = 'Core-9'; p.x = {Brand:'Core-9 (Shah Enterprises)', Finish:p.fin, ...p.x}; });
 const USES = {"core9-csk": "wood wooden door hinge handle channel furniture cabinet flush flat countersunk लकड़ी दरवाज़ा फर्नीचर લાકડું દરવાજો ફર્નિચર", "core9-pan": "sheet metal plastic fitting bracket clamp round शीट मेटल फिटिंग શીટ મેટલ ફિટિંગ", "drywall": "gypsum board false ceiling partition pop wall जिप्सम फॉल्स सीलिंग पार्टीशन જિપ્સમ ફોલ્સ સીલિંગ પાર્ટીશન", "chipboard": "plywood ply mdf particle board furniture wardrobe modular प्लाईवुड फर्नीचर अलमारी પ્લાયવુડ ફર્નિચર કબાટ", "selfdrill": "metal sheet roofing roof aluminium steel frame shed धातु छत एल्युमिनियम ધાતુ છત એલ્યુમિનિયમ", "softclose": "kitchen cabinet wardrobe cupboard shutter silent slow modular hydraulic किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "autoclose": "kitchen cabinet wardrobe cupboard shutter modular किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "ssbutt": "main door room door wooden door bathroom window gate दरवाज़ा मेन डोर खिड़की દરવાજો મેન ડોર બારી", "brassbutt": "teak door temple mandir traditional antique wooden door सागौन मंदिर दरवाज़ा સાગ મંદિર દરવાજો", "piano": "bed box storage folding table chest lid long बेड बॉक्स फोल्डिंग टेबल બેડ બોક્સ ફોલ્ડિંગ ટેબલ", "glass": "glass door showcase display cabinet shop counter काँच शोकेस કાચ શોકેસ"};   // what each product is used for, so people can search by job
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const minP = p => Math.min(...p.v.map(v => v.p));
 const $ = s => document.querySelector(s);
-const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const inr = n => '₹' + (Math.abs(n % 1) > 1e-9 ? (Math.round(n * 100) / 100).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) : Math.round(n).toLocaleString('en-IN'));
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const unit = p => UNITS[p.u][LI()];
 const fin = f => FINS[f][LI()];
@@ -1100,6 +1104,11 @@ Object.assign(T.gu, {"why_t": "9 મુખ્ય કારણો", "why_e": "ક
 Object.assign(T.en, {fit_t:'Screws to fit it', fit_d:'The usual size for fixing this hinge.'});
 Object.assign(T.hi, {fit_t:'इसे लगाने के स्क्रू', fit_d:'इस कब्ज़े को लगाने का आम साइज़।'});
 Object.assign(T.gu, {fit_t:'તેને લગાવવાના સ્ક્રૂ', fit_d:'આ મિજાગરું લગાવવા માટેની સામાન્ય સાઇઝ.'});
+Object.assign(T.en, {stoppers:'Door stoppers', coll_d:'Door magnets M2 and M4'});
+Object.assign(T.hi, {stoppers:'डोर स्टॉपर', coll_d:'डोर मैग्नेट M2 और M4'});
+Object.assign(T.gu, {stoppers:'ડોર સ્ટોપર', coll_d:'ડોર મેગ્નેટ M2 અને M4'});
+MAT.magnet = {en:'Plastic body, metal plate, strong magnet', hi:'प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
+USES.magnet = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
 const JOBS = [["kitchen", ["softclose", "autoclose"]], ["wardrobe", ["softclose", "autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
@@ -1176,7 +1185,7 @@ $('#calc').addEventListener('click', e => { if (!e.target.closest('#cAdd')) retu
 $('#calc').addEventListener('input', calc); $('#calc').addEventListener('change', calc);
 $('#cPer').addEventListener('click', e => { const b = e.target.closest('[data-per]'); if (!b) return; $('#cPer').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function render() {
-  document.body.classList.toggle('cat-screws', st.cat === 'screws'); document.body.classList.toggle('cat-hinges', st.cat === 'hinges');
+  document.body.classList.toggle('cat-screws', st.cat === 'screws'); document.body.classList.toggle('cat-hinges', st.cat === 'hinges'); document.body.classList.toggle('cat-stoppers', st.cat === 'stoppers');
   document.querySelectorAll('.coll[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === st.cat));
   if (st.cat) document.querySelector('#shop .sh h2').textContent = t(st.cat);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.cat));
@@ -1369,13 +1378,13 @@ function useFallback() {
   if (window.SE3D) return;
   $('#top').classList.remove('loading');
   P.forEach(p => setImg(p.id, 0, p.photo || FALLBACK(p.c)));
-  setImg('collScrews', 0, FALLBACK('screws')); setImg('collHinges', 0, FALLBACK('hinges'));
+  setImg('collScrews', 0, FALLBACK('screws')); setImg('collHinges', 0, FALLBACK('hinges')); setImg('collStoppers', 0, FALLBACK('hinges'));
 }
 addEventListener('se3d-fail', useFallback);
 addEventListener('se3d', () => { $('#top').classList.remove('loading'); if (cur && byId[cur.id]) mount3d(); });
 setTimeout(() => { if (!window.SE3D) useFallback(); }, 12000);
 window.SHOP = {P, setImg, GD, tag:k => t(k)};
-for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['lineupImg', 'lineup']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
+for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['collStoppers', 'collStoppers'], ['lineupImg', 'lineup']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
 // ---------- shop owner: printable bill and order book ----------
 // Fill these in: they print on every bill.
 const SHOP = {addr:'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W), Mumbai 400067', phone:'', gstin:''};
@@ -1425,7 +1434,7 @@ function billHTML(o, b, pdf) {
     <table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Disc.</th><th class="n">Amount</th></tr></thead><tbody>
     ${b.items.map((x, k) => `<tr><td>${k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Price today: ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n">${x.d ? x.d * 100 + '%' : '—'}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}
     </tbody></table>
-    <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(b.total)} only</div>
+    <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(Math.floor(b.total + 1e-9))}${Math.round(b.total * 100) % 100 ? ' and ' + words(Math.round(b.total * 100) % 100) + ' Paise' : ''} only</div>
       <table class="tbl"><tr><td>Subtotal</td><td>${inr(b.sub)}</td></tr>${b.disc ? `<tr><td>Bulk discount</td><td>− ${inr(b.disc)}</td></tr>` : ''}<tr><td>Delivery</td><td>${b.ship ? inr(b.ship) : 'Free'}</td></tr><tr class="gt"><td>Total</td><td>${inr(b.total)}</td></tr></table></div>
     <div class="sign"><div>Customer signature</div><div>For Shah Enterprises<br>Authorised signatory</div></div>
     <div class="bfoot">Prices include GST · <b>Thank you for choosing Core-9</b></div>
@@ -1755,6 +1764,33 @@ function concealed({fin = 'nickel', overlay = 'Full overlay', damper = false} = 
   const top = new THREE.Object3D(); top.position.set(45, 12 + c, 0); g.add(top);
   return {obj:g, anchor:top};
 }
+const plastic = new THREE.MeshPhysicalMaterial({color:0xf3f2ee, roughness:.42, metalness:0, clearcoat:.35, clearcoatRoughness:.3});
+// magnetic door catcher: a plastic body with the magnet in its front face, and a loose metal plate that jumps to it
+function magnet({L = 46} = {}) {
+  const k = L / 46, W = 44 * k, H = 14 * k, D = 22 * k, plate = metal('nickel'), pole = metal('stainless'), g = new THREE.Group(), body = new THREE.Group(), cat = new THREE.Group();
+  const box = (w, h, d, mat, x, y, z, r = 1.2) => { const b = mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r * k, w / 2.2, h / 2.2, d / 2.2)), mat); b.position.set(x, y, z); return b; };
+  body.add(box(W, H, D, plastic, 0, 0, 0, 2.2));
+  body.add(box(W * .78, H * .12, D * .62, plastic, 0, H / 2 + H * .03, -D * .08, 1));                       // raised top panel
+  const dot = mesh(new THREE.CylinderGeometry(.7 * k, .7 * k, .4, 20), dark); dot.position.set(0, H / 2 + H * .1, -D * .3); body.add(dot);
+  for (const sx of [-1, 1]) {                                                                               // fixing lugs with slotted holes
+    body.add(box(9 * k, 3.4 * k, D * .62, plastic, sx * (W / 2 + 3.6 * k), -H / 2 + 1.7 * k, -D * .14, 1.4));
+    const slot = box(3.2 * k, .5, 5.6 * k, dark, sx * (W / 2 + 4.4 * k), -H / 2 + 3.42 * k, -D * .14, 1.5); body.add(slot);
+  }
+  body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, H * .26, D / 2 + .5 * k, .5)); body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, -H * .26, D / 2 + .5 * k, .5));
+  body.add(box(W * .86, H * .3, 1 * k, dark, 0, 0, D / 2 + .3 * k, .4));                                    // magnet between its two steel poles
+  // strike plate: rounded-end strip with two countersunk holes
+  const PW = W * 1.16, PH = H * .86, rr = PH / 2, sh = new THREE.Shape();
+  sh.absarc(PW / 2 - rr, 0, rr, -Math.PI / 2, Math.PI / 2, false); sh.absarc(-PW / 2 + rr, 0, rr, Math.PI / 2, Math.PI * 1.5, false);
+  for (const sx of [-1, 1]) { const h = new THREE.Path(); h.absarc(sx * (PW / 2 - rr * 1.1), 0, 1.9 * k, 0, Math.PI * 2, true); sh.holes.push(h); }
+  const pg = new THREE.ExtrudeGeometry(sh, {depth:1.5 * k, bevelEnabled:true, bevelThickness:.35 * k, bevelSize:.35 * k, bevelSegments:3, curveSegments:32});
+  cat.add(mesh(pg, plate));
+  for (const sx of [-1, 1]) { const c = mesh(new THREE.TorusGeometry(2.5 * k, .55 * k, 12, 32), cavity('nickel')); c.position.set(sx * (PW / 2 - rr * 1.1), 0, 1.7 * k); cat.add(c); }
+  g.add(body, cat);
+  const z0 = D / 2 + 1.5 * k, far = 20 * k, setGap = d => { cat.position.z = z0 + d; cat.rotation.y = Math.min(.5, d / far * .5); };
+  setGap(far);
+  const tick = t => { const p = (t % 3.6) / 3.6; setGap(p < .4 ? far - (far - 7 * k) * sm(0, .4, p) : p < .47 ? 7 * k * (1 - Math.pow((p - .4) / .07, 2)) : p < .8 ? 0 : far * sm(.8, 1, p)); };
+  return {obj:g, tick, setGap};
+}
 function glassHinge({fin = 'chrome', angle = 120} = {}) {
   const m = metal(fin), g = new THREE.Group(), door = new THREE.Group();
   const pane = mesh(new RoundedBoxGeometry(70, 96, 6, 2, .8), glassMat); pane.position.set(44, 0, 0); door.add(pane);
@@ -1772,6 +1808,7 @@ function build(model, v) {
   if (model.type === 'butt') return butt({fin:model.fin, H:v?.h || 89, angle:model.angle || 150});
   if (model.type === 'piano') return butt({fin:model.fin, H:240, piano:true, angle:model.angle || 150});
   if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || '0 crank'});
+  if (model.type === 'magnet') return magnet({L:v?.L || 46});
   return glassHinge({fin:model.fin, angle:model.angle || 120});
 }
 
@@ -1850,9 +1887,9 @@ async function shot(make, {w = STILL, h = STILL, rot = [0, 0, 0], dir = [0, .5, 
 const LIVE = [];
 async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', tilt = 0, swing = 0, spin = .5} = {}) {
   if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
-  const row = new THREE.Group(), spins = [];
+  const row = new THREE.Group(), spins = [], ticks = [];
   makers.forEach((mk, i) => {
-    const o = mk(), inner = new THREE.Group(), sp = new THREE.Group(); inner.add(o); inner.updateMatrixWorld(true);
+    const made = mk(), o = made.obj || made, inner = new THREE.Group(), sp = new THREE.Group(); if (made.tick) ticks.push(made.tick); inner.add(o); inner.updateMatrixWorld(true);
     const bb = new THREE.Box3(); inner.traverseVisible(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } });
     const c = bb.getCenter(new THREE.Vector3()), h = bb.max.y - bb.min.y, sz = bb.getSize(new THREE.Vector3());
     o.position.x -= c.x; o.position.z -= c.z; o.position.y -= bb.min.y;      // stand every piece on the same line, centred on its own axis
@@ -1861,7 +1898,7 @@ async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', 
   });
   const w = place(row, [0, 0, 0], T.S), gy = T.S.ground.position.y, im = document.querySelector(`img[data-k="${key}"]`), box = im.parentElement;
   const cv = document.createElement('canvas'); cv.className = 'spr'; im.after(cv);
-  const c = {key, w, row, spins, gy, dir, k, swing, spin, cv, x:cv.getContext('2d'), box, seen:false, first:true};
+  const c = {key, w, row, spins, ticks, gy, dir, k, swing, spin, cv, x:cv.getContext('2d'), box, seen:false, first:true};
   new IntersectionObserver(e => { c.seen = e[0].isIntersecting; if (c.seen) liveLoop(); }, {rootMargin:'80px'}).observe(box);
   paint(c, 0);
   SHOP.setImg(key, 0, await new Promise(res => cv.toBlob(b => res(URL.createObjectURL(b)), 'image/webp', .92)));
@@ -1870,7 +1907,7 @@ async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', 
 function paint(c, t) {
   const d = Math.min(devicePixelRatio, 2), W = Math.round(c.box.clientWidth * d) || 640, H = Math.round(c.box.clientHeight * d) || 440;
   if (c.cv.width !== W || c.cv.height !== H) { c.cv.width = W; c.cv.height = H; }
-  c.spins.forEach(s => s.rotation.y = .5 + t * c.spin); c.row.rotation.y = Math.sin(t * .7) * c.swing;
+  c.ticks.forEach(f => f(t)); c.spins.forEach(s => s.rotation.y = .5 + t * c.spin); c.row.rotation.y = Math.sin(t * .7) * c.swing;
   const op = T.S.ground.material.opacity; T.S.ground.material.opacity = .2; T.S.ground.position.y = c.gy;
   T.S.scene.add(c.w); T.r.setPixelRatio(1); T.r.setSize(W, H, false); frame(T.cam, W / H, c.dir, c.k); T.r.render(T.S.scene, T.cam); T.S.scene.remove(c.w);
   T.S.ground.material.opacity = op;
@@ -1895,7 +1932,8 @@ const POSE = {
   butt:[[[0, -.55, 0], [0, .35, 1]], [[.1, .9, 0], [.4, .5, 1]]],
   piano:[[[-1.05, .15, -.6], [0, .6, 1]], [[-.9, -.4, -.9], [.2, .7, 1]]],
   concealed:[[[.15, -.7, 0], [0, .75, 1]], [[.1, 2.3, 0], [.3, .45, 1]]],
-  glass:[[[0, -.7, 0], [0, .35, 1]], [[0, .9, 0], [.3, .4, 1]]]
+  glass:[[[0, -.7, 0], [0, .35, 1]], [[0, .9, 0], [.3, .4, 1]]],
+  magnet:[[[.5, -.6, 0], [0, .35, 1]], [[.55, .75, 0], [.2, .45, 1]]]
 };
 // rotating steel hex nut for the logo: 36 frames rendered once into a sprite strip
 async function nutSprite() {
@@ -1939,6 +1977,7 @@ async function stills() {
     () => butt({fin:'stainless', angle:120}).obj,
     () => butt({fin:'brass', angle:120}).obj
   ], {gap:1.05, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
+  await turn('collStoppers', [46, 60].map(L => () => { const mg = magnet({L}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }), {gap:1.08, k:.74, dir:[0, .3, 1], fit:'r', spin:.45});
   LIVE.ready = true; liveLoop();
 }
 
@@ -2006,7 +2045,7 @@ function viewInit() {
   V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9}); V.ctl.addEventListener('start', () => V.ctl.autoRotate = false);   // stops turning by itself once the customer touches it
   V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
 }
-const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0]};
+const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0], magnet:[.5, -.55, 0]};
 function setModel(p, v, refit) {
   if (V.obj) { V.S.scene.remove(V.obj); dispose(V.obj); }
   V.api = build(p.model, v); V.obj = place(V.api.obj, VPOSE[p.model.type], V.S); V.S.scene.add(V.obj);
@@ -2021,7 +2060,7 @@ window.SE3D = {
     V.angle = p.model.type === 'glass' ? 120 : (p.model.type === 'butt' || p.model.type === 'piano') ? 150 : 0;
     V.ctl.autoRotate = !reduce;
     setModel(p, v, true);
-    V.on = true; const step = () => { if (!V.on) return; V.ctl.update(); V.r.render(V.S.scene, V.cam); requestAnimationFrame(step); }; step();
+    V.on = true; const step = () => { if (!V.on) return; V.ctl.update(); if (!reduce) V.api?.tick?.(performance.now() / 1000); V.r.render(V.S.scene, V.cam); requestAnimationFrame(step); }; step();
   },
   update(p, v) { if (V.on) setModel(p, v, false); },
   angle(a) { V.angle = a; V.api?.setAngle?.(a); },
