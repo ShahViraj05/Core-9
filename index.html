@@ -1164,12 +1164,13 @@ function collTag(cat) {
 Object.assign(T.en, {dl_e:'For retailers and distributors', dl_t:'Become a Core-9 dealer', dl_p:'We are taking Core-9 to hardware shops across India. Send us your city and shop name and we will reply with dealer prices.', dl_b:'Ask for dealership'});
 Object.assign(T.hi, {dl_e:'रिटेलर और डिस्ट्रीब्यूटर के लिए', dl_t:'Core-9 के डीलर बनें', dl_p:'हम Core-9 को पूरे भारत की हार्डवेयर दुकानों तक ले जा रहे हैं। अपना शहर और दुकान का नाम भेजें, हम डीलर भाव के साथ जवाब देंगे।', dl_b:'डीलरशिप के लिए पूछें'});
 Object.assign(T.gu, {dl_e:'રિટેલર અને ડિસ્ટ્રિબ્યુટર માટે', dl_t:'Core-9 ના ડીલર બનો', dl_p:'અમે Core-9 ને આખા ભારતની હાર્ડવેર દુકાનો સુધી લઈ જઈ રહ્યા છીએ. તમારું શહેર અને દુકાનનું નામ મોકલો, અમે ડીલર ભાવ સાથે જવાબ આપીશું.', dl_b:'ડીલરશિપ માટે પૂછો'});
-const JOBS = [["kitchen", ["lhinge"]], ["wardrobe", ["lhinge"]], ["ply", ["core9-csk"]], ["metal", ["core9-pan"]], ["stop", ["magnet-white", "magnet-ivory", "m5-ivory", "m5-brown"]]];
+// each job lists everything that work needs, door magnets and catchers included
+const JOBS = [["kitchen", ["lhinge", "magnet-white"]], ["wardrobe", ["lhinge", "magnet-white", "magnet-ivory"]], ["door", ["m5-ivory", "m5-brown"]], ["ply", ["core9-csk", "magnet-white"]], ["metal", ["core9-pan"]]];
 Object.assign(T.en, {j_stop:'Door stopper'}); Object.assign(T.hi, {j_stop:'डोर स्टॉपर'}); Object.assign(T.gu, {j_stop:'ડોર સ્ટોપર'});
 const JICON = {"stop": "M6 3h12v18H6zM14.5 12h1M3 21h18", "kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
 // screws that go with the hinge for each job (sizes to be confirmed by the shop)
-const FIT = {kitchen:['core9-csk', '16 × 6'], wardrobe:['core9-csk', '16 × 6'], door:['core9-csk', '32 × 10'], bed:['core9-csk', '16 × 4'], glass:['core9-csk', '16 × 6']};
+const FIT = {};   // no fixing-screw suggestion until the right screw for the L hinge and the catchers is confirmed
 function fitHTML(job) {
   const f = FIT[job], p = f && byId[f[0]], v = p?.v.find(x => x.s === f[1]); if (!v) return '';
   return `<h3 style="margin-top:16px">${esc(t('fit_t'))}</h3><div class="srow"><div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))} · ${esc(v.s)}</b><span>${esc(t('fit_d'))}</span><a class="btn" href="#p-${p.id}~${encodeURIComponent(v.s)}">${esc(v.s)} · ${inr(v.p)} / ${esc(unit(p))}</a></div></div></div>`;
