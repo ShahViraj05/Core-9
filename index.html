@@ -1221,8 +1221,8 @@ function render() {
 let lastAdd = ['', 0];
 document.addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (!b) return; st.q = b.dataset.try; st.cat = ''; st.size = ''; st.fin = ''; $('#q').value = $('#hq').value = st.q; render(); });
 $('#hs').addEventListener('submit', e => { e.preventDefault(); st.q = $('#hq').value.trim(); st.cat = ''; st.size = ''; st.fin = ''; $('#q').value = st.q; render(); goShop(); $('#hq').blur(); });
-const goShop = () => document.getElementById(st.cat === 'hinges' ? 'guide' : 'shop').scrollIntoView();
-$('#top').after($('.facts').parentElement, $('#quick'), $('#collections'), $('#guide'), $('#shop'));
+const goShop = () => document.getElementById('shop').scrollIntoView();
+$('#top').after($('.facts').parentElement, $('#quick'), $('#collections'), $('#shop'), $('#guide'));
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; st.q = ''; $('#q').value = ''; render(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
 $('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
