@@ -257,9 +257,9 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
   <div class="wrap">
     <div class="sh"><h2 data-t="coll_title">Shop by category</h2></div>
     <div class="cols">
-      <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">L hinges and butt hinges</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-      <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""></div><div class="tx"><div><h3 data-t="stoppers">Door stoppers</h3><span data-t="coll_d">Door magnets M2, M4 and M5 catcher</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""><span class="badge gold" data-cb="screws"></span></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""><span class="badge gold" data-cb="hinges"></span></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">L hinges and butt hinges</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""><span class="badge gold" data-cb="stoppers"></span></div><div class="tx"><div><h3 data-t="stoppers">Door stoppers</h3><span data-t="coll_d">Door magnets M2, M4 and M5 catcher</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
   </div>
 </section>
@@ -317,7 +317,7 @@ select.field{font-weight:600}
 .ph img:not(.ok){opacity:0}.ph img.b{opacity:0}
 @media(hover:hover) and (pointer:fine){.card:hover .ph img.b.ok{opacity:1}.card:hover .ph img.a.ok.has2{opacity:0}.card:hover .ph img{transform:scale(1.04)}}
 .badge{position:absolute;left:12px;top:12px;font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--mute)}
-.badge.gold{background:var(--gold);border:0;color:#1d2125}
+.badge.gold{background:var(--gold);border:0;color:#1d2125}.coll .im .badge{z-index:2;left:14px;top:14px}
 .v3d{position:absolute;right:12px;top:12px;height:34px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.9);border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
 .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
 .cb h3{font-size:21px;font-weight:800;line-height:1.2}
@@ -1052,6 +1052,7 @@ function showSent(id, href) {
 function applyLang() {
   document.documentElement.lang = L;
   document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-cb]').forEach(el => { el.textContent = collTag(el.dataset.cb); });
   $('#h1').innerHTML = t('hero_title');
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
@@ -1101,7 +1102,7 @@ const priceHTML = p => p.v.length > 1 ? (L === 'en' ? `<span class="unit">${esc(
 function card(p) {
   const hv = (HIT && p.v.find(HIT)) || p.v.find(v => v.s === st.size), pick = hv || (p.pose && p.v.find(x => x.len === p.pose.len && x.gauge === p.pose.gauge)) || p.v[0];
   return `<article class="card">
-    <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}<span class="badge gold">${p.v.length + ' ' + esc(t('sizes'))}</span><span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
+    <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}${p.v.length > 1 ? `<span class="badge gold">${p.v.length + ' ' + esc(t('sizes'))}</span>` : ''}<span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
     <div class="cb"><h3><button data-open="${p.id}">${esc(tr(p.n))}</button></h3><span class="m">${esc(tr(p.sub))}</span>
       <div class="pr"><span class="price">${inr(pick.p)}</span><span class="unit">/ ${esc(unit(p))}</span></div>
       <div class="cadd"><select class="csel" data-for="${p.id}" aria-label="${esc(t('pick_size'))}">${p.v.map(v => `<option value="${esc(v.s)}" ${v === pick ? 'selected' : ''}>${esc(v.s)} · ${inr(v.p)}</option>`).join('')}</select><div class="qty"><button data-cardq="-1" aria-label="Less">−</button><input class="cq" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button data-cardq="1" aria-label="More">+</button></div><button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>
@@ -1143,6 +1144,13 @@ MAT.lhinge = {en:'Stainless steel', hi:'स्टेनलेस स्टील
 USES.lhinge = 'l hinge l type lock cabinet shutter wardrobe crank एल कब्ज़ा अलमारी એલ મિજાગરું કબાટ';
 Object.assign(T.en, {crank:'Crank'}); Object.assign(T.hi, {crank:'क्रैंक'}); Object.assign(T.gu, {crank:'ક્રેંક'});
 MAT['m5-ivory'] = MAT['m5-brown'] = MAT['magnet-white']; USES['m5-ivory'] = USES['m5-brown'] = USES['magnet-white'] + ' m5 heavy round ball catcher';
+Object.assign(T.en, {n_types:'types', n_colours:'colours', n_fin:'finishes'}); Object.assign(T.hi, {n_types:'प्रकार', n_colours:'रंग', n_fin:'फिनिश'}); Object.assign(T.gu, {n_types:'પ્રકાર', n_colours:'રંગ', n_fin:'ફિનિશ'});
+// "3 types · 3 colours" on a category card, counted from the products themselves
+function collTag(cat) {
+  const ps = P.filter(p => p.c === cat), uniq = a => new Set(a).size;
+  if (cat === 'stoppers') return `${uniq(ps.flatMap(p => p.v.map(v => v.s)))} ${t('n_types')} · ${uniq(ps.map(p => p.model.col))} ${t('n_colours')}`;
+  return `${ps.length} ${t('n_types')} · ${uniq(ps.map(p => cat === 'hinges' ? (/brass/i.test(p.fin) ? 'brass' : 'steel') : p.fin))} ${t('n_fin')}`;
+}
 const JOBS = [["kitchen", ["lhinge"]], ["wardrobe", ["lhinge"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
@@ -2038,7 +2046,7 @@ const POSE = {
   concealed:[[[.15, -.7, 0], [0, .75, 1]], [[.1, 2.3, 0], [.3, .45, 1]]],
   glass:[[[0, -.7, 0], [0, .35, 1]], [[0, .9, 0], [.3, .4, 1]]],
   lhinge:[[[.6, -.7, 0], [0, .4, 1]], [[.65, 2.4, 0], [.2, .45, 1]]],
-  catcher:[[[.12, .5, 0], [0, .5, 1]], [[.15, -.6, 0], [.2, .75, 1]]],
+  catcher:[[[.36, .785, 0], [0, .5, 1]], [[.4, -.35, 0], [.2, .6, 1]]],
   magnet:[[[.5, -.6, 0], [0, .35, 1]], [[.55, .75, 0], [.2, .45, 1]]]
 };
 // rotating steel hex nut for the logo: 36 frames rendered once into a sprite strip
@@ -2082,7 +2090,7 @@ async function stills() {
   await turn('collHinges', [
     ['stainless', 1, 0], ['brass', -1, Math.PI]
   ].map(([fin, sg, flip]) => () => { const h = butt({fin, angle:105}), w = new THREE.Group(); w.rotation.y = flip; w.add(h.obj); return {obj:w, pivot:true, tick:t => h.setAngle(105 + sg * 45 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
-  await turn('collStoppers', [() => { const mg = magnet({L:46, col:'white'}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }, () => { const c = catcher({col:'brown'}); return {obj:c.obj, tick:t => c.tick(t + 1.8)}; }], {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
+  await turn('collStoppers', [() => { const mg = magnet({L:46, col:'white'}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }, () => { const c = catcher({col:'brown'}), w = new THREE.Group(); c.obj.rotation.x = .32; w.add(c.obj); return {obj:w, tick:t => c.tick(t + 1.8)}; }], {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
   LIVE.ready = true; liveLoop();
 }
 
@@ -2151,7 +2159,7 @@ function viewInit() {
   V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9}); V.ctl.addEventListener('start', () => V.ctl.autoRotate = false);   // stops turning by itself once the customer touches it
   V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
 }
-const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0], lhinge:[.6, -.7, 0], catcher:[.12, .5, 0], magnet:[.5, -.55, 0]};
+const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0], lhinge:[.6, -.7, 0], catcher:[.36, .785, 0], magnet:[.5, -.55, 0]};
 function setModel(p, v, refit) {
   if (V.obj) { V.S.scene.remove(V.obj); dispose(V.obj); }
   V.api = build(p.model, v); V.obj = place(V.api.obj, VPOSE[p.model.type], V.S); V.S.scene.add(V.obj);
