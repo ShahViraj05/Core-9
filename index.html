@@ -2090,7 +2090,7 @@ async function stills() {
   await turn('collHinges', [
     ['stainless', 1, 0], ['brass', -1, Math.PI]
   ].map(([fin, sg, flip]) => () => { const h = butt({fin, angle:105}), w = new THREE.Group(); w.rotation.y = flip; w.add(h.obj); return {obj:w, pivot:true, tick:t => h.setAngle(105 + sg * 45 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
-  await turn('collStoppers', [() => { const mg = magnet({L:46, col:'white'}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }, () => { const c = catcher({col:'brown'}), w = new THREE.Group(); c.obj.rotation.x = .32; w.add(c.obj); return {obj:w, tick:t => c.tick(t + 1.8)}; }], {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
+  await turn('collStoppers', [() => { const mg = magnet({L:46, col:'white'}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }, () => { const c = catcher({col:'ivory'}), w = new THREE.Group(); c.obj.rotation.x = .32; w.add(c.obj); return {obj:w, tick:t => c.tick(t + 1.8)}; }], {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
   LIVE.ready = true; liveLoop();
 }
 
