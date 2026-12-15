@@ -158,6 +158,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .coll[aria-pressed=true]{border-color:#b8893b;box-shadow:0 0 0 3px #b8893b,0 18px 40px rgba(20,23,26,.14)}
 .coll[aria-pressed=true] .go{transform:rotate(90deg);background:#b8893b}
 .coll[aria-pressed=true] .tap{color:#1d2125}
+body.cat-stoppers #shop .tools,body.cat-stoppers #chips{display:none}
 body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hinges) #guide{display:none}
 #shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}#guide{padding-block:clamp(20px,3vw,36px) 0}
 .pfit{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--pearl)}.pfit small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}.pfit b{display:block;font-size:16px}.pfit span{font-size:14.5px;color:var(--mute)}.pfit .btn{min-height:44px;padding:0 14px;font-size:15px;flex:none}
@@ -872,8 +873,10 @@ const P = [
   model:{type:'piano', fin:'stainless'}, d:{en:'For bed boxes, chests and folding panels.', hi:'बेड बॉक्स, संदूक और फोल्डिंग पैनल के लिए।', gu:'બેડ બોક્સ, પેટી અને ફોલ્ડિંગ પેનલ માટે.'}, x:{'Open width':'32 mm'}, v:[{s:'2 feet', p:80}, {s:'4 feet', p:155}, {s:'6 feet', p:225}]},
  {id:'glass', c:'hinges', n:{en:'Glass door hinge', hi:'काँच दरवाज़ा कब्ज़ा', gu:'કાચના દરવાજાનું મિજાગરું'}, sub:{en:'Clamp-on, no drilling', hi:'क्लैंप वाला, छेद नहीं', gu:'ક્લેમ્પ વાળું, કાણું નહીં'}, fin:'Chrome', u:'Pair',
   model:{type:'glass', fin:'chrome'}, d:{en:'Holds glass cabinet doors without drilling the glass.', hi:'काँच में छेद किए बिना काँच का दरवाज़ा पकड़ता है।', gu:'કાચમાં કાણું પાડ્યા વગર કાચનો દરવાજો પકડે છે.'}, x:{Mounting:'Clamp on glass'}, v:[{s:'5 mm glass', p:95}, {s:'8 mm glass', p:130}]},
- {id:'magnet', c:'stoppers', real:true, n:{en:'Door magnet', hi:'डोर मैग्नेट', gu:'ડોર મેગ્નેટ'}, sub:{en:'Magnetic door catcher', hi:'मैग्नेटिक डोर कैचर', gu:'મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
-  model:{type:'magnet'}, d:{en:'The body goes on the frame and the metal plate on the door. The magnet catches the plate and holds the door.', hi:'बॉडी चौखट पर और मेटल प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा रोके रखता है।', gu:'બોડી ચોકઠા પર અને મેટલ પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો રોકી રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M2 · White', p:8.5, L:46, col:'white'}, {s:'M2 · Ivory', p:8.5, L:46, col:'ivory'}, {s:'M4 · White', p:11, L:60, col:'white'}, {s:'M4 · Ivory', p:11, L:60, col:'ivory'}]}
+ {id:'magnet-white', c:'stoppers', real:true, n:{en:'Door magnet · White', hi:'डोर मैग्नेट · सफ़ेद', gu:'ડોર મેગ્નેટ · સફેદ'}, sub:{en:'Magnetic door catcher', hi:'मैग्नेटिक डोर कैचर', gu:'મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
+  model:{type:'magnet', col:'white'}, d:{en:'The body goes on the frame and the metal plate on the door. The magnet catches the plate and holds the door.', hi:'बॉडी चौखट पर और मेटल प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा रोके रखता है।', gu:'બોડી ચોકઠા પર અને મેટલ પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો રોકી રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M2', p:8.5, L:46}, {s:'M4', p:11, L:60}]},
+ {id:'magnet-ivory', c:'stoppers', real:true, n:{en:'Door magnet · Ivory', hi:'डोर मैग्नेट · आइवरी', gu:'ડોર મેગ્નેટ · આઇવરી'}, sub:{en:'Magnetic door catcher', hi:'मैग्नेटिक डोर कैचर', gu:'મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
+  model:{type:'magnet', col:'ivory'}, d:{en:'The body goes on the frame and the metal plate on the door. The magnet catches the plate and holds the door.', hi:'बॉडी चौखट पर और मेटल प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा रोके रखता है।', gu:'બોડી ચોકઠા પર અને મેટલ પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો રોકી રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M2', p:8.5, L:46}, {s:'M4', p:11, L:60}]}
 ];
 P.forEach(p => { p.brand = 'Core-9'; p.x = {Brand:'Core-9 (Shah Enterprises)', Finish:p.fin, ...p.x}; });
 const USES = {"core9-csk": "wood wooden door hinge handle channel furniture cabinet flush flat countersunk लकड़ी दरवाज़ा फर्नीचर લાકડું દરવાજો ફર્નિચર", "core9-pan": "sheet metal plastic fitting bracket clamp round शीट मेटल फिटिंग શીટ મેટલ ફિટિંગ", "drywall": "gypsum board false ceiling partition pop wall जिप्सम फॉल्स सीलिंग पार्टीशन જિપ્સમ ફોલ્સ સીલિંગ પાર્ટીશન", "chipboard": "plywood ply mdf particle board furniture wardrobe modular प्लाईवुड फर्नीचर अलमारी પ્લાયવુડ ફર્નિચર કબાટ", "selfdrill": "metal sheet roofing roof aluminium steel frame shed धातु छत एल्युमिनियम ધાતુ છત એલ્યુમિનિયમ", "softclose": "kitchen cabinet wardrobe cupboard shutter silent slow modular hydraulic किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "autoclose": "kitchen cabinet wardrobe cupboard shutter modular किचन रसोई अलमारी कैबिनेट રસોડું કિચન કબાટ કેબિનેટ", "ssbutt": "main door room door wooden door bathroom window gate दरवाज़ा मेन डोर खिड़की દરવાજો મેન ડોર બારી", "brassbutt": "teak door temple mandir traditional antique wooden door सागौन मंदिर दरवाज़ा સાગ મંદિર દરવાજો", "piano": "bed box storage folding table chest lid long बेड बॉक्स फोल्डिंग टेबल બેડ બોક્સ ફોલ્ડિંગ ટેબલ", "glass": "glass door showcase display cabinet shop counter काँच शोकेस કાચ શોકેસ"};   // what each product is used for, so people can search by job
@@ -1120,8 +1123,8 @@ Object.assign(T.gu, {fit_t:'તેને લગાવવાના સ્ક્�
 Object.assign(T.en, {stoppers:'Door stoppers', coll_d:'Door magnets M2 and M4'});
 Object.assign(T.hi, {stoppers:'डोर स्टॉपर', coll_d:'डोर मैग्नेट M2 और M4'});
 Object.assign(T.gu, {stoppers:'ડોર સ્ટોપર', coll_d:'ડોર મેગ્નેટ M2 અને M4'});
-MAT.magnet = {en:'Plastic body in white or ivory, metal plate, strong magnet', hi:'सफ़ेद या आइवरी प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'સફેદ કે આઇવરી પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
-USES.magnet = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
+MAT['magnet-white'] = MAT['magnet-ivory'] = {en:'Plastic body, metal plate, strong magnet', hi:'प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
+USES['magnet-white'] = USES['magnet-ivory'] = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
 const JOBS = [["kitchen", ["softclose", "autoclose"]], ["wardrobe", ["softclose", "autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
@@ -1777,6 +1780,7 @@ function concealed({fin = 'nickel', overlay = 'Full overlay', damper = false} = 
   const top = new THREE.Object3D(); top.position.set(45, 12 + c, 0); g.add(top);
   return {obj:g, anchor:top};
 }
+const slotMat = new THREE.MeshStandardMaterial({color:0xb9b8b2, roughness:.8}), magMat = new THREE.MeshStandardMaterial({color:0x3b4044, roughness:.5, metalness:.6});
 const PLASTIC = {}, plasticOf = c => PLASTIC[c] || (PLASTIC[c] = new THREE.MeshPhysicalMaterial({color:c === 'ivory' ? 0xe8dcbc : 0xf4f3ef, roughness:.42, metalness:0, clearcoat:.35, clearcoatRoughness:.3}));
 // magnetic door catcher: a plastic body with the magnet in its front face, and a loose metal plate that jumps to it
 function magnet({L = 46, col = 'white'} = {}) {
@@ -1786,10 +1790,12 @@ function magnet({L = 46, col = 'white'} = {}) {
   body.add(box(W * .78, H * .12, D * .62, plastic, 0, H / 2 + H * .03, -D * .08, 1));                       // raised top panel
   for (const sx of [-1, 1]) {                                                                               // fixing lugs with slotted holes
     body.add(box(9 * k, 3.4 * k, D * .62, plastic, sx * (W / 2 + 3.6 * k), -H / 2 + 1.7 * k, -D * .14, 1.4));
-    const slot = box(3.2 * k, .5, 5.6 * k, dark, sx * (W / 2 + 4.4 * k), -H / 2 + 3.42 * k, -D * .14, 1.5); body.add(slot);
+    const slot = box(2.6 * k, .5, 4.8 * k, slotMat, sx * (W / 2 + 4.4 * k), -H / 2 + 3.42 * k, -D * .14, 1.5); body.add(slot);
+    body.add(box(9 * k, H * .86, 2.8 * k, plastic, sx * (W / 2 + 3.6 * k), -H * .07, -D / 2 + 1.4 * k, 1.4));
+    const eh = mesh(new THREE.CylinderGeometry(1.9 * k, 1.9 * k, 3 * k, 28), slotMat); eh.rotation.x = Math.PI / 2; eh.position.set(sx * (W / 2 + 4.6 * k), H * .08, -D / 2 + 1.4 * k); body.add(eh);
   }
   body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, H * .26, D / 2 + .5 * k, .5)); body.add(box(W * .9, H * .2, 1.4 * k, pole, 0, -H * .26, D / 2 + .5 * k, .5));
-  body.add(box(W * .86, H * .3, 1 * k, dark, 0, 0, D / 2 + .3 * k, .4));                                    // magnet between its two steel poles
+  body.add(box(W * .86, H * .3, 1 * k, magMat, 0, 0, D / 2 + .3 * k, .4));                                    // magnet between its two steel poles
   // strike plate: rounded-end strip with two countersunk holes
   const PW = W * 1.16, PH = H * .86, rr = PH / 2, sh = new THREE.Shape();
   sh.absarc(PW / 2 - rr, 0, rr, -Math.PI / 2, Math.PI / 2, false); sh.absarc(-PW / 2 + rr, 0, rr, Math.PI / 2, Math.PI * 1.5, false);
@@ -1820,7 +1826,7 @@ function build(model, v) {
   if (model.type === 'butt') return butt({fin:model.fin, H:v?.h || 89, angle:model.angle || 150});
   if (model.type === 'piano') return butt({fin:model.fin, H:240, piano:true, angle:model.angle || 150});
   if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || '0 crank'});
-  if (model.type === 'magnet') return magnet({L:v?.L || 46, col:v?.col});
+  if (model.type === 'magnet') return magnet({L:v?.L || 46, col:model.col || v?.col});
   return glassHinge({fin:model.fin, angle:model.angle || 120});
 }
 
