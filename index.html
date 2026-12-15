@@ -1101,7 +1101,7 @@ const priceHTML = p => p.v.length > 1 ? (L === 'en' ? `<span class="unit">${esc(
 function card(p) {
   const hv = (HIT && p.v.find(HIT)) || p.v.find(v => v.s === st.size), pick = hv || (p.pose && p.v.find(x => x.len === p.pose.len && x.gauge === p.pose.gauge)) || p.v[0];
   return `<article class="card">
-    <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}<span class="badge ${p.real ? 'gold' : ''}">${p.real ? p.v.length + ' ' + esc(t('sizes')) : esc(t('sample'))}</span><span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
+    <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}<span class="badge gold">${p.v.length + ' ' + esc(t('sizes'))}</span><span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
     <div class="cb"><h3><button data-open="${p.id}">${esc(tr(p.n))}</button></h3><span class="m">${esc(tr(p.sub))}</span>
       <div class="pr"><span class="price">${inr(pick.p)}</span><span class="unit">/ ${esc(unit(p))}</span></div>
       <div class="cadd"><select class="csel" data-for="${p.id}" aria-label="${esc(t('pick_size'))}">${p.v.map(v => `<option value="${esc(v.s)}" ${v === pick ? 'selected' : ''}>${esc(v.s)} · ${inr(v.p)}</option>`).join('')}</select><div class="qty"><button data-cardq="-1" aria-label="Less">−</button><input class="cq" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button data-cardq="1" aria-label="More">+</button></div><button class="btn" data-add="${p.id}"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>
@@ -1266,7 +1266,7 @@ function infoHTML() {
   const specs = {...p.x}; if (v.box) specs['Box quantity'] = `${v.box.toLocaleString('en-IN')} pcs`; if (v.gauge) specs['Size'] = `${v.len} mm long, ${GD[v.gauge].toFixed(1)} mm thick`;
   return `<span class="sub">Core-9 · ${esc(tr(p.sub))}</span>
     <h2 id="mt">${esc(tr(p.n))}</h2>
-    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p))}${p.real ? '' : ' · ' + esc(t('sample'))}</span>${v.box > 100 ? `<div class="unit">${esc(t('box')(v.box.toLocaleString('en-IN'), v.box / 100))}</div>` : ''}</div>
+    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p))}</span>${v.box > 100 ? `<div class="unit">${esc(t('box')(v.box.toLocaleString('en-IN'), v.box / 100))}</div>` : ''}</div>
     ${sizePicker(p)}
     <div class="acts">
       <div class="qty"><button data-q="-1" aria-label="Less">−</button><input id="pQty" type="number" min="1" value="${cur.qty}" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>
