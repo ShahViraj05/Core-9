@@ -2009,7 +2009,7 @@ async function shot(make, {w = STILL, h = STILL, rot = [0, 0, 0], dir = [0, .5, 
 // category cards: a tidy row of pieces in live 3D, drawn only while the card is on screen.
 // One shared renderer paints both cards; a phone that cannot keep up keeps the still picture.
 const LIVE = [];
-async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', tilt = 0, swing = 0, spin = .5} = {}) {
+async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', tilt = 0, swing = 0, spin = .5, unit = 0} = {}) {
   if (!T) { T = {r:renderer(document.createElement('canvas'), true), cam:new THREE.PerspectiveCamera(24, 1, .1, 100)}; T.S = studio(T.r); }
   const row = new THREE.Group(), spins = [], ticks = [];
   makers.forEach((mk, i) => {
@@ -2017,7 +2017,7 @@ async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', 
     const bb = new THREE.Box3(); inner.traverseVisible(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } });
     const c = bb.getCenter(new THREE.Vector3()), h = bb.max.y - bb.min.y, sz = bb.getSize(new THREE.Vector3());
     if (!made.pivot) { o.position.x -= c.x; o.position.z -= c.z; } o.position.y -= bb.min.y; const px = made.pivot ? 0 : c.x, pz = made.pivot ? 0 : c.z, far = Math.max(...[bb.min.x, bb.max.x].flatMap(x => [bb.min.z, bb.max.z].map(z => Math.hypot(x - px, z - pz))));      // stand every piece on the same line, centred on its own axis
-    inner.scale.setScalar(1 / (fit === 'h' ? h : Math.max(sz.x, sz.y, sz.z)));
+    inner.scale.setScalar(1 / (unit || (fit === 'h' ? h : Math.max(sz.x, sz.y, sz.z))));   // unit: one shared scale, so pieces keep their true sizes next to each other
     sp.add(inner); const tl = new THREE.Group(); tl.add(sp); tl.rotation.z = tilt; tl.userData.r = far * inner.scale.x; row.add(tl); spins.push(sp);
   });
   let x = 0; row.children.forEach((tl, i) => { if (i) x += Math.max(gap, row.children[i - 1].userData.r + tl.userData.r + .08); tl.position.x = x; });   // far enough apart that pieces never cross while turning
@@ -2097,10 +2097,8 @@ async function stills() {
   }, {w:1600, h:1000, dir:[0, .1, 1], k:.66, labels:anchors}));
   await turn('collScrews', [
     () => screw({len:50, gauge:10, head:'csk'}).obj,
-    () => screw({len:50, gauge:10, head:'pan'}).obj,
-    () => screw({len:32, gauge:8, head:'csk'}).obj,
-    () => screw({len:25, gauge:8, head:'pan'}).obj
-  ], {gap:.36, k:.8, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
+    () => screw({len:50, gauge:10, head:'pan'}).obj
+  ], {gap:.6, k:.92, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
   await turn('collHinges', [
     [75, 12, 12, 1, 0], [100, 19, 19, -1, Math.PI]
   ].map(([H, w, ck, sg, flip]) => () => { const h = lhinge({H, w, ck, angle:180}), tip = new THREE.Group(), o = new THREE.Group(); tip.rotation.x = .5; tip.add(h.obj); o.rotation.y = flip; o.add(tip); return {obj:o, tick:t => h.setAngle(100 + sg * 70 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.45});
