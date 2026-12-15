@@ -692,6 +692,30 @@ nav.main a{font-size:15px;font-weight:600;padding:8px 12px}
 .cadd{grid-template-columns:auto minmax(0,1fr);align-items:stretch}.cadd .csel{grid-column:1/-1}.cadd .qty{width:auto}.cadd .qty button{width:32px}.cadd .qty input{flex:none;width:34px}.cadd .btn{width:auto;min-height:0;padding:0 8px;white-space:nowrap;font-size:14.5px;gap:6px}.cadd .btn svg{width:19px;height:19px}
 @media(max-width:560px){.cadd{gap:6px}.cadd .qty button{width:30px}.cadd .qty input{width:30px;font-size:16px}.cadd .btn{padding:0 6px;font-size:14px;gap:5px}.cadd .btn svg{width:18px;height:18px}.cadd .btn .lb{display:none}}
 #dealer{background:linear-gradient(180deg,#0d1d21,#070f11);color:#fff;padding-block:clamp(34px,5vw,56px)}#dealer .dl{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}#dealer h2{font-size:clamp(24px,2.6vw,36px);margin:6px 0 8px;color:#fff}#dealer p{margin:0;max-width:34em;font-size:16.5px;line-height:1.55;color:#cdd3d6}#dealer .eyebrow{color:#e6c983}
+/* ---- refinement pass: a slim header, quieter buttons, a dark footer ---- */
+header{background:rgba(255,255,255,.94)}
+.hd{height:62px;gap:14px}
+.lang{border:0;background:none;border-radius:0;overflow:visible;gap:2px}
+.lang button{min-width:0;height:34px;padding:0 8px;font-size:13.5px;font-weight:600;color:var(--mute);border-radius:0;border-bottom:2px solid transparent}
+.lang button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:#b98b3e}
+.chat{height:38px;padding:0 14px;border-radius:999px;background:none;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;gap:7px}
+.chat svg{width:18px;height:18px;color:#1f8f55}
+.cartbtn{height:38px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;gap:8px}
+.cartbtn svg{width:18px;height:18px}
+.cartbtn i{min-width:20px;height:20px;font-size:11.5px;padding:0 5px}
+@media(max-width:640px){
+  .hd{height:54px;gap:6px}
+  .logo b{font-size:17px}.logo small{font-size:10.5px;margin-top:2px}
+  .lang1{display:flex;margin-inline-start:auto}
+  .lang button{padding:0 5px;font-size:12.5px;height:32px}
+  .chat{width:36px;height:36px;padding:0;margin-inline-start:4px}
+  .cartbtn{height:36px;padding:0 10px;gap:6px}
+  .langbar{display:none}
+}
+#bulk .btn.wa,#dealer .btn.wa{background:none;border:1px solid rgba(230,201,131,.55);color:#ecd9a6}
+#bulk .btn.wa:hover,#dealer .btn.wa:hover{background:rgba(230,201,131,.1)}
+footer{background:#070d0f;color:#cfd5d8;border-top:1px solid rgba(255,255,255,.06)}
+footer h3{color:#fff}footer p,footer li,footer .muted{color:#93a0a4}footer b,footer strong{color:#e6c983}footer a{color:#cfd5d8}footer p[data-t=slogan]{color:#e6c983!important}
 /* size and type tags: quiet gold lettering on the picture, no pill */
 .badge.gold{padding:0;border:0;background:none;color:rgba(230,201,131,.82);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;left:12px;top:11px}
 /* every product sits in the same dark spotlight as the top picture */
