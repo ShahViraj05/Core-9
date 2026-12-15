@@ -1771,7 +1771,6 @@ function magnet({L = 46, col = 'white'} = {}) {
   const box = (w, h, d, mat, x, y, z, r = 1.2) => { const b = mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r * k, w / 2.2, h / 2.2, d / 2.2)), mat); b.position.set(x, y, z); return b; };
   body.add(box(W, H, D, plastic, 0, 0, 0, 2.2));
   body.add(box(W * .78, H * .12, D * .62, plastic, 0, H / 2 + H * .03, -D * .08, 1));                       // raised top panel
-  const dot = mesh(new THREE.CylinderGeometry(.7 * k, .7 * k, .4, 20), dark); dot.position.set(0, H / 2 + H * .1, -D * .3); body.add(dot);
   for (const sx of [-1, 1]) {                                                                               // fixing lugs with slotted holes
     body.add(box(9 * k, 3.4 * k, D * .62, plastic, sx * (W / 2 + 3.6 * k), -H / 2 + 1.7 * k, -D * .14, 1.4));
     const slot = box(3.2 * k, .5, 5.6 * k, dark, sx * (W / 2 + 4.4 * k), -H / 2 + 3.42 * k, -D * .14, 1.5); body.add(slot);
@@ -1991,8 +1990,8 @@ function hero() {
   const sc = screw({len:50, gauge:10, head:'csk'}), spin = new THREE.Group(); spin.add(sc.obj);
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const hi = butt({fin:'stainless', angle:118}); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);
-  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.rotation.set(1.45, .3, 1.75); pan.obj.position.set(-4, -38, 34);
-  const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.75; mg.obj.position.set(44, -37.5, 30);
+  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.rotation.set(1.45, .3, 2.5); pan.obj.position.set(-50, -38, 44);
+  const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.5; mg.obj.position.set(46, -37.5, 40);
   comp.add(tilt, hi.obj, pan.obj, mg.obj);
   const w = place(comp, [0, -.25, 0], S, .08);
   const root = new THREE.Group(); root.add(w); S.scene.add(root);
