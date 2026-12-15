@@ -156,6 +156,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .coll[aria-pressed=true] .tap{color:#1d2125}
 body:not(.cat-screws):not(.cat-hinges) #shop,body:not(.cat-hinges) #guide{display:none}
 #shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}#guide{padding-block:clamp(20px,3vw,36px) 0}
+.pfit{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--pearl)}.pfit small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}.pfit b{display:block;font-size:16px}.pfit span{font-size:14.5px;color:var(--mute)}.pfit .btn{min-height:44px;padding:0 14px;font-size:15px;flex:none}
 .cres{grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid #b8893b;background:#fbf6ea;border-radius:16px;padding:10px 14px 10px 10px}
 .cres .th{width:96px;aspect-ratio:1;position:relative;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#fff,#e3e6ea 80%);overflow:hidden}.cres .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cres b{display:block;font-size:19px;font-weight:800;line-height:1.2}.cres span{display:block;font-size:16px;color:#3a4047}.cres .tot{font-size:26px;font-weight:800;text-align:end}.cres .tot small{display:block;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
@@ -1051,6 +1052,8 @@ function fitHTML(job) {
   const f = FIT[job], p = f && byId[f[0]], v = p?.v.find(x => x.s === f[1]); if (!v) return '';
   return `<h3 style="margin-top:16px">${esc(t('fit_t'))}</h3><div class="srow"><div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))} · ${esc(v.s)}</b><span>${esc(t('fit_d'))}</span><a class="btn" href="#p-${p.id}~${encodeURIComponent(v.s)}">${esc(v.s)} · ${inr(v.p)} / ${esc(unit(p))}</a></div></div></div>`;
 }
+const PFIT = {softclose:'16 × 6', autoclose:'16 × 6', ssbutt:'32 × 8', brassbutt:'32 × 8', piano:'16 × 6', glass:'16 × 6'};
+document.addEventListener('click', e => { const b = e.target.closest('[data-fit]'); if (b) addToCart('core9-csk', b.dataset.fit, 1); });
 function renderFinder() {
   $('#jobs').innerHTML = JOBS.map(([k]) => `<button class="job" data-job="${k}" aria-pressed="${jobSel === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${JICON[k]}"/></svg>${esc(t('j_' + k))}</button>`).join('');
   const job = JOBS.find(j => j[0] === jobSel), box = $('#sugg');
@@ -1170,6 +1173,7 @@ function infoHTML() {
     </div>
     <p class="desc">${esc(tr(p.d))}</p>
     ${MAT[p.id] ? `<p class="mat">${esc(t('material'))}: <b>${esc(tr(MAT[p.id]))}</b></p>` : ''}
+    ${(() => { const fz = PFIT[p.id], sp = byId['core9-csk'], sv = fz && sp.v.find(x => x.s === fz); return sv ? `<div class="pfit"><div><small>${esc(t('fit_t'))}</small><b>${esc(tr(sp.n))} · ${esc(sv.s)}</b><span>${inr(sv.p)} / ${esc(unit(sp))}</span></div><button class="btn ghost" data-fit="${esc(sv.s)}"><svg width="20" height="20"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>` : ''; })()}
     <button class="shr" id="pShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>${esc(t('share'))}</button>
     <details class="more"><summary>${esc(t('details'))}</summary><table class="specs">${Object.entries(specs).map(([k, val]) => `<tr><th>${esc(k)}</th><td>${esc(val)}</td></tr>`).join('')}</table></details>`;
 }
