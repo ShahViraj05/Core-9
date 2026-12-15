@@ -82,7 +82,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;" aria-hidden="true"><defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#hn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
-    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#guide" data-t="guide">Size guide</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
+    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#quick" data-t="qo_title">Quick Order</a><a href="#bulk" data-t="bulk">Bulk order</a></nav>
     <div class="lang lang1" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button><button data-l="gu" aria-pressed="false" lang="gu">ગુ</button></div>
     <a class="chat" id="chatLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22"><use href="#i-wa"/></svg><span data-t="chat">Chat</span></a>
     <button class="cartbtn" id="cartOpen" aria-label="Open cart"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-t="cart">Cart</span><i id="cartCount">0</i></button>
@@ -158,6 +158,9 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .qrow b{font-weight:800}.qrow .pp{color:#3a4047;font-weight:600}.qrow .pp small{display:block;font-size:13px;color:var(--mute);font-weight:500}
 .qrow .qty button{width:44px;height:44px}.qrow .qty input{width:50px;font-size:18px}
 .qrow.on{background:#fbf6ea}
+.qchips button em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;margin-inline-start:8px;border-radius:11px;background:#e6c983;color:#1d2125;font-size:13px;font-weight:800;padding:0 5px}.qchips button[aria-pressed=true] em{background:#1d2125;color:#e6c983}
+.qlist{margin:4px 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qlist h3{width:100%;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#e6c983}
+.qlist button{min-height:42px;padding:0 6px 0 14px;border-radius:99px;border:1.5px solid #3a4047;background:#2b3136;color:#fff;font-size:15.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px}.qlist button i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#3a4047;margin-inline-start:6px;font-size:17px}
 .qbar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:18px;background:#111417;border:1px solid #3a4047;z-index:3}
 .qbar .qs{font-size:17px;font-weight:600;color:#dfe2e6}.qbar .qs b{font-size:24px;color:#fff;margin-inline-start:8px}
 .qbar .btn{background:#e6c983;color:#1d2125;min-height:52px}.qbar .btn[disabled]{opacity:.45}
@@ -168,7 +171,8 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .did{margin:0 0 12px;font-size:16.5px;color:var(--mute)}.did b{color:var(--ink)}
 .tries{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tries button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:700}
 .empty .tries{justify-content:center;margin-top:14px}
-.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+#guide>.wrap>.sh,#guide .eg,#guide .guide{display:none}
+.calc{margin-top:0!important;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
 .calc h3{font-size:24px;grid-column:1/-1}.calc label{display:grid;gap:6px;font-weight:700;font-size:16px}.calc input{height:52px;border:1.5px solid var(--line);border-radius:12px;font:800 20px/1 inherit;font-family:inherit;padding:0 14px;width:100%}
 .calc .seg2 button{min-height:52px}.calc .out{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.calc .out div{flex:1;min-width:140px;background:var(--pearl);border-top:3px solid var(--brass);border-radius:12px;padding:12px 16px}
 .calc .out b{display:block;font-size:34px;font-weight:800;line-height:1.1}.calc .out span{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -181,6 +185,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
     <div id="again"></div>
     <div class="sh"><div><span class="eyebrow">Core-9</span><h2 data-t="qo_title">Quick Order</h2></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
     <div class="qchips" id="qoP"></div><div class="qchips g" id="qoG"></div>
+    <div class="qlist" id="qoL" hidden></div>
     <div class="qtab" id="qoT"></div>
     <div class="qbar" id="qoB"></div>
   </div>
@@ -325,6 +330,8 @@ select.field{font-weight:600}
       <label><span data-t="calc_doors">Number of doors</span><input id="cDoors" type="number" min="1" value="12" inputmode="numeric"></label>
       <div><span class="lbl" data-t="calc_per" style="display:block;font-weight:700;font-size:16px;margin-bottom:6px">Hinges on each door</span><div class="seg2 three" id="cPer"><button type="button" data-per="2" aria-pressed="true">2</button><button type="button" data-per="3" aria-pressed="false">3</button><button type="button" data-per="4" aria-pressed="false">4</button></div></div>
       <div class="out"><div><span data-t="calc_h">hinges</span><b id="cH">24</b></div><div><span data-t="calc_p">pairs</span><b id="cP">12</b></div></div>
+      <label style="grid-column:1/-1"><span data-t="calc_pick">Which hinge?</span><select id="cSel" class="csel" style="height:52px;font-size:17px"></select></label>
+      <button class="btn" id="cAdd" style="grid-column:1/-1;min-height:56px"></button>
       <p data-t="calc_note">Tall or heavy doors need more hinges.</p></div>
   </div>
 </section>
@@ -849,7 +856,7 @@ function applyLang() {
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('#bars').innerHTML = `<h3>${esc(t('bars'))}</h3>` + Object.entries(GD).map(([g, d]) => `<div class="bar"><span>No. ${g}</span><span><i style="width:${(d / 6.3 * 100).toFixed(0)}%"></i></span><b>${d.toFixed(1)} mm</b></div>`).join('');
-  render(); renderFinder(); renderQO(); renderAgain(); renderCart();
+  render(); renderFinder(); renderQO(); renderAgain(); calc(); renderCart();
   if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
 }
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
@@ -906,6 +913,9 @@ Object.assign(T.en, {"hero_sub": "Behind every great finish.", "f1": "Years of E
 Object.assign(T.hi, {"hero_sub": "हर उत्कृष्ट कारीगरी के पीछे।", "f1": "साल का अनुभव", "f2": "रिटेल पार्टनर", "f3": "क्वालिटी चेक", "f4": "हमारा विशिष्ट मानक", "story_title": "Core-9 क्यों?", "story_sub": "हर डिब्बे के पीछे एक परिवार का नाम।", "story_p": "हम मुंबई का एक पारिवारिक हार्डवेयर व्यापार हैं। 35 साल से ज़्यादा समय से दुकानदार और कारीगर हमसे भरोसे पर माल लेते हैं। Core-9 हमारा अपना ब्रांड है। Core यानी अंदर का वह हिस्सा जो सही होना ही चाहिए। 9 हमारे परिवार का प्रिय अंक है, इसलिए हम इसे उसी चीज़ पर लगाते हैं जिस पर हमें गर्व है।", "prom_title": "Core-9 स्टैंडर्ड", "p1": "सही नाप", "p2": "डिब्बे में पूरी गिनती", "p3": "साफ़, तेज़ चूड़ी", "p4": "हेड फिसलता नहीं", "p5": "जंग से बचाव", "p6": "कब्ज़ा आराम से चलता है", "p7": "एक जैसी फिनिश", "p8": "मज़बूत पैकिंग", "p9": "सही दाम, सबके लिए एक", "material": "किससे बना"});
 Object.assign(T.gu, {"hero_sub": "દરેક ઉત્તમ કારીગરીની પાછળ.", "f1": "વર્ષનો અનુભવ", "f2": "રિટેલ પાર્ટનર", "f3": "ક્વોલિટી ચેક", "f4": "અમારું વિશિષ્ટ ધોરણ", "story_title": "Core-9 કેમ?", "story_sub": "દરેક બોક્સ પાછળ એક પરિવારનું નામ.", "story_p": "અમે મુંબઈનો એક પારિવારિક હાર્ડવેર વેપાર છીએ. 35 વર્ષથી વધુ સમયથી દુકાનદારો અને કારીગરો અમારી પાસેથી ભરોસે માલ લે છે. Core-9 અમારી પોતાની બ્રાન્ડ છે. Core એટલે અંદરનો એ ભાગ જે સાચો હોવો જ જોઈએ. 9 અમારા પરિવારનો પ્રિય અંક છે, એટલે અમે તેને એ જ વસ્તુ પર મૂકીએ છીએ જેના પર અમને ગર્વ છે.", "prom_title": "Core-9 સ્ટાન્ડર્ડ", "p1": "સાચું માપ", "p2": "બોક્સમાં પૂરી ગણતરી", "p3": "સાફ, ધારદાર આંટા", "p4": "હેડ લપસતું નથી", "p5": "કાટ સામે રક્ષણ", "p6": "મિજાગરું સરળ ચાલે", "p7": "એકસરખી ફિનિશ", "p8": "મજબૂત પેકિંગ", "p9": "વાજબી ભાવ, બધા માટે એક", "material": "શેમાંથી બનેલું"});
 const MAT = {"core9-csk": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "core9-pan": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "drywall": {"en": "Hardened steel, black coated", "hi": "कड़ा स्टील, काली कोटिंग", "gu": "કઠણ સ્ટીલ, કાળું કોટિંગ"}, "chipboard": {"en": "Steel, zinc coated", "hi": "स्टील, ज़िंक कोटिंग", "gu": "સ્ટીલ, ઝિંક કોટિંગ"}, "selfdrill": {"en": "Steel, zinc coated", "hi": "स्टील, ज़िंक कोटिंग", "gu": "સ્ટીલ, ઝિંક કોટિંગ"}, "softclose": {"en": "Steel, nickel coated", "hi": "स्टील, निकल कोटिंग", "gu": "સ્ટીલ, નિકલ કોટિંગ"}, "autoclose": {"en": "Steel, nickel coated", "hi": "स्टील, निकल कोटिंग", "gu": "સ્ટીલ, નિકલ કોટિંગ"}, "ssbutt": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "brassbutt": {"en": "Solid brass", "hi": "ठोस पीतल", "gu": "નક્કર પિત્તળ"}, "piano": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "glass": {"en": "Zinc alloy, chrome coated", "hi": "ज़िंक अलॉय, क्रोम कोटिंग", "gu": "ઝિંક એલોય, ક્રોમ કોટિંગ"}};
+Object.assign(T.en, {calc_pick:'Which hinge?', calc_add:n => `Add ${n} pairs to cart`, qo_list:'Selected so far', qo_added:n => `${n} added to cart. Keep adding or view cart.`});
+Object.assign(T.hi, {calc_pick:'कौन सा कब्ज़ा?', calc_add:n => `${n} जोड़ी कार्ट में डालें`, qo_list:'अब तक चुना', qo_added:n => `${n} कार्ट में जोड़े। और चुनें या कार्ट देखें।`});
+Object.assign(T.gu, {calc_pick:'કયું મિજાગરું?', calc_add:n => `${n} જોડી કાર્ટમાં ઉમેરો`, qo_list:'અત્યાર સુધી પસંદ કર્યું', qo_added:n => `${n} કાર્ટમાં ઉમેર્યા. વધુ ઉમેરો અથવા કાર્ટ જુઓ.`});
 Object.assign(T.en, {sent_yes:'Yes, I sent it', sent_no:'Not sent yet. Keep my cart.', err_addr:'Please write your address or shop name', sent_p:'Press Send in WhatsApp. We will call you to confirm.'});
 Object.assign(T.hi, {sent_yes:'हाँ, भेज दिया', sent_no:'अभी नहीं भेजा। कार्ट रहने दें।', err_addr:'कृपया अपना पता या दुकान का नाम लिखें'});
 Object.assign(T.gu, {sent_yes:'હા, મોકલી દીધું', sent_no:'હજી મોકલ્યું નથી. કાર્ટ રહેવા દો.', err_addr:'કૃપા કરીને તમારું સરનામું અથવા દુકાનનું નામ લખો'});
@@ -927,6 +937,10 @@ const QO = {pid:'core9-csk', g:'', q:{}};
 const qoKey = (id, s) => id + '|' + s;
 function qoSum() {
   let n = 0, tot = 0; for (const [k, q] of Object.entries(QO.q)) { if (!q) continue; const [id, sz] = k.split('|'), v = byId[id]?.v.find(x => x.s === sz); if (v) { n += q; tot += q * v.p; } }
+  const picked = Object.entries(QO.q).filter(([k, q]) => q > 0).map(([k, q]) => { const [id, sz] = k.split('|'); return [k, byId[id], sz, q]; }).filter(x => x[1]);
+  $('#qoL').innerHTML = picked.length ? `<h3>${esc(t('qo_list'))}</h3>` + picked.map(([k, p, sz, q]) => `<button data-qx="${esc(k)}" aria-label="Remove">${esc(tr(p.n))} · <b>${esc(sz)}</b> × ${q}<i>×</i></button>`).join('') : ''; $('#qoL').hidden = !picked.length;
+  document.querySelectorAll('#qoP [data-qp]').forEach(b => { const c = picked.filter(x => x[1].id === b.dataset.qp).length; b.querySelector('em')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<em>${c}</em>`); });
+  document.querySelectorAll('#qoG [data-qg]').forEach(b => { const c = picked.filter(x => x[1].id === QO.pid && x[1].v.find(v => v.s === x[2])?.g === b.dataset.qg).length; b.querySelector('em')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<em>${c}</em>`); });
   $('#qoB').innerHTML = `<span class="qs">${n} ${esc(t('qo_sel'))}<b>${inr(tot)}</b></span><span style="display:flex;gap:8px;align-items:center">${n ? `<button class="lnk" id="qoClear">${esc(t('qo_clear'))}</button>` : ''}<button class="btn" id="qoAdd" ${n ? '' : 'disabled'}><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('qo_add'))}</button></span>`;
 }
 function renderQO() {
@@ -944,7 +958,8 @@ $('#quick').addEventListener('click', e => {
   const g = e.target.closest('[data-qg]'); if (g) { QO.g = g.dataset.qg; renderQO(); return; }
   const q = e.target.closest('[data-qq]'); if (q) { const inp = q.parentElement.querySelector('.qi'); qoSet(inp, (+inp.value || 0) + +q.dataset.qq); return; }
   if (e.target.closest('#qoClear')) { QO.q = {}; renderQO(); return; }
-  if (e.target.closest('#qoAdd')) { let n = 0; for (const [k, qn] of Object.entries(QO.q)) { if (!qn) continue; const [id, sz] = k.split('|'); if (!byId[id]?.v.some(x => x.s === sz)) continue; const l = cart.find(x => x.id === id && x.s === sz); l ? l.qty += qn : cart.push({id, s:sz, qty:qn}); n += qn; } if (!n) return; QO.q = {}; saveCart(); renderQO(); openCart(); return; }
+  if (e.target.closest('#qoAdd')) { let n = 0; for (const [k, qn] of Object.entries(QO.q)) { if (!qn) continue; const [id, sz] = k.split('|'); if (!byId[id]?.v.some(x => x.s === sz)) continue; const l = cart.find(x => x.id === id && x.s === sz); l ? l.qty += qn : cart.push({id, s:sz, qty:qn}); n += qn; } if (!n) return; QO.q = {}; saveCart(); renderCart(); renderQO(); toast('✓ ' + t('qo_added')(n), t('view_cart'), openCart); return; }
+  const x = e.target.closest('[data-qx]'); if (x) { delete QO.q[x.dataset.qx]; renderQO(); return; }
   if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; for (const [id, sz, qn] of last.it) { if (!byId[id]?.v.some(x => x.s === sz)) continue; const l = cart.find(x => x.id === id && x.s === sz); l ? l.qty += qn : cart.push({id, s:sz, qty:qn}); } saveCart(); openCart(); }
 });
 $('#quick').addEventListener('change', e => { if (e.target.classList.contains('qi')) qoSet(e.target, e.target.value); });
@@ -954,7 +969,14 @@ function renderAgain() {
   const o = lastOrder(), items = o ? o.it.map(([id, sz, qn]) => ({p:byId[id], v:byId[id]?.v.find(x => x.s === sz), qn})).filter(x => x.v) : [];
   $('#again').innerHTML = items.length ? `<div class="again"><div><h3>${esc(t('again_t'))}</h3><p>${items.slice(0, 3).map(x => `${esc(tr(x.p.n))} ${esc(x.v.s)} × ${x.qn}`).join(' · ')}${items.length > 3 ? ` · +${items.length - 3}` : ''}</p><small>${inr(items.reduce((a, x) => a + x.v.p * x.qn, 0))} · ${esc(t('again_note'))}</small></div><button class="btn" id="againBtn">${esc(t('again_btn'))}</button></div>` : '';
 }
-function calc() { const d = Math.max(1, Math.min(9999, Math.floor(+$('#cDoors').value) || 1)), per = +$('#cPer [aria-pressed=true]').dataset.per; $('#cH').textContent = d * per; $('#cP').textContent = Math.ceil(d * per / 2); }
+function calc() {
+  const d = Math.max(1, Math.min(9999, Math.floor(+$('#cDoors').value) || 1)), per = +$('#cPer [aria-pressed=true]').dataset.per, pairs = Math.ceil(d * per / 2);
+  $('#cH').textContent = d * per; $('#cP').textContent = pairs;
+  const sel = $('#cSel'), keep = sel.value;
+  sel.innerHTML = P.filter(p => p.c === 'hinges' && p.u === 'Pair').flatMap(p => p.v.map(v => `<option value="${esc(p.id + '|' + v.s)}">${esc(tr(p.n))} · ${esc(v.s)} · ${inr(v.p)}</option>`)).join(''); if (keep) sel.value = keep;
+  $('#cAdd').innerHTML = `<svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('calc_add')(pairs))}`; $('#cAdd').dataset.n = pairs;
+}
+$('#calc').addEventListener('click', e => { if (!e.target.closest('#cAdd')) return; const [id, sz] = $('#cSel').value.split('|'); if (byId[id]?.v.some(x => x.s === sz)) addToCart(id, sz, +$('#cAdd').dataset.n || 1); });
 $('#calc').addEventListener('input', calc);
 $('#cPer').addEventListener('click', e => { const b = e.target.closest('[data-per]'); if (!b) return; $('#cPer').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function render() {
