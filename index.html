@@ -688,6 +688,59 @@ footer{font-size:15px}.fc{font-size:15px}footer h3{font-size:17px}
   .tools{grid-template-columns:1fr}
 }
 @media(max-width:560px){.cb{padding:12px}.cb h3{font-size:15.5px}.cb .m{font-size:13.5px}.price{font-size:20px}.cb .btn{font-size:15px;min-height:44px}}
+
+/* ---- pass 3: the same scale on every screen that opens after a tap ---- */
+.shade{background:rgba(6,14,16,.55)}
+.mbox{border-radius:20px}
+.x{width:44px;height:44px;border-radius:12px;font-size:22px}
+.vtop{left:12px;top:12px;right:12px}
+.vnote{font-size:12.5px;font-weight:700;letter-spacing:.02em;padding:5px 12px}
+.vtop .angs button,.vtop button:not(.x){min-height:40px;font-size:13.5px}
+.vb{min-height:40px;font-size:14px;padding:0 12px;border-radius:10px}
+.angle{min-height:40px;font-size:14px;border-radius:10px}
+.info{padding:24px 26px 24px;gap:14px}
+.info .sub{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.info h2{font-size:clamp(22px,2.4vw,30px);padding-right:48px}
+.info .price{font-size:28px;font-weight:700}
+.info .unit{font-size:14.5px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pills{gap:6px;margin-top:6px}
+.pl{min-height:44px;min-width:52px;padding:0 12px;border-radius:10px;font-size:15.5px;font-weight:600}
+.desc{font-size:15.5px;line-height:1.5}
+.mat{font-size:15px}
+.shr{min-height:42px;font-size:14.5px;border-radius:10px;padding:0 14px}
+details.more summary{font-size:15.5px;font-weight:700;padding:12px 0}details.more summary::after{font-size:20px}
+.specs{font-size:14.5px}.specs th,.specs td{padding:8px 0}
+.qty{border-radius:12px}.qty button{width:46px;height:48px;font-size:20px}.qty input{width:48px;font-size:17px;font-weight:700}
+.acts .btn{min-height:50px;font-size:16px}
+.acts .wa{min-height:52px;font-size:16.5px}
+.note{font-size:14.5px;border-radius:10px}
+/* cart and order form */
+.drawer{width:min(440px,100%)}
+.dh{padding:14px 18px}.dh h2{font-size:21px}
+.lines{padding:4px 18px}
+.line{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 0}
+.th{border-radius:12px}
+.line b{font-size:15.5px;font-weight:700}.line .m{font-size:14px}
+.lrow{margin-top:8px}.lt{font-size:17px;font-weight:700}.rm{font-size:14px}
+.sum{padding:14px 18px 18px;font-size:15.5px}.sum .tot{font-size:21px;font-weight:700}
+#cartWa .btn,#placeOrder{min-height:52px;font-size:16.5px}
+.opt summary{font-size:14.5px}.opt input,.opt textarea{font-size:16px;border-radius:10px;padding:10px 12px}
+.det{gap:12px;padding:12px 0 18px}
+.det label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);gap:5px}
+.det input,.det textarea{border-radius:12px;padding:10px 12px;font-size:16.5px;min-height:48px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.det .mini{border-radius:12px;font-size:14.5px;padding:10px 12px}
+.seg2 button{min-height:48px;border-radius:12px;font-size:15px}
+.err{font-size:15px}
+#sendWa{min-height:54px;font-size:16.5px}
+.back{font-size:15px;min-height:44px}
+.done{padding:28px 24px;gap:12px}.done .ok{width:64px;height:64px}.done .ok svg{width:30px;height:30px}
+.done h2{font-size:24px}.done p{font-size:16px}.done .no{font-size:15px;border-radius:10px}.done .btn{min-height:52px}
+.toast{font-size:15px;border-radius:14px;padding:12px 16px}
+/* bill and order book screens */
+.atop h1{font-size:18px}.atop .btn{min-height:44px;font-size:14.5px;padding:0 14px;border-radius:10px}
+.st{font-size:14.5px}.st select,.st label{height:44px;min-height:44px;border-radius:10px;font-size:14.5px}
+@media(max-width:860px){.info{padding:18px 18px 20px}.acts{margin:0 -18px;padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.acts .wa{min-height:50px}.vbox{height:40svh}.vfoot:has(>#resetV:only-child){position:absolute;left:12px;bottom:12px;top:auto;right:auto;background:none;border:0;padding:0}}
 </style>
 <section id="admin" aria-live="polite"></section>
 
