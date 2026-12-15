@@ -1785,7 +1785,7 @@ const PLASTIC = {}, plasticOf = c => PLASTIC[c] || (PLASTIC[c] = new THREE.MeshP
 // magnetic door catcher: a plastic body with the magnet in its front face, and a loose metal plate that jumps to it
 function magnet({L = 46, col = 'white'} = {}) {
   // magnetic door catcher, modelled on the common M2 pattern: about 46 x 18 x 14 mm body, short L-shaped fixing ears, 54 mm strike plate
-  const plastic = plasticOf(col), k = L / 46, W = 46 * k, H = 14 * k, D = 18 * k, t = 2 * k, g = new THREE.Group(), body = new THREE.Group(), cat = new THREE.Group();
+  const plastic = plasticOf(col), k = L / 46, W = 46 * k, H = 14 * k, D = 23 * k, t = 2 * k, g = new THREE.Group(), body = new THREE.Group(), cat = new THREE.Group();
   const plateM = metal('nickel'), pole = metal('stainless');
   const ex = (shape, depth, mat, bevel = .25) => mesh(new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:bevel > 0, bevelThickness:bevel * k, bevelSize:bevel * k, bevelSegments:3, curveSegments:40}), mat);
   const tab = (w, h, r) => { const p = new THREE.Shape(); p.moveTo(-w / 2, -h / 2); p.lineTo(w / 2 - r, -h / 2); p.absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false); p.lineTo(w / 2, h / 2 - r); p.absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false); p.lineTo(-w / 2, h / 2); p.closePath(); return p; };
@@ -2016,7 +2016,7 @@ function hero() {
   const sc = screw({len:50, gauge:10, head:'csk'}), spin = new THREE.Group(); spin.add(sc.obj);
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const hi = butt({fin:'stainless', angle:118}); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);
-  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.rotation.set(1.45, .3, 2.5); pan.obj.position.set(-50, -38, 44);
+  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.861, -.07, -.505).normalize()); pan.obj.position.set(-91, -40.2, 23.4);   // on the floor, in line with the left leaf, head outward
   const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.5; mg.obj.position.set(46, -37.5, 40);
   comp.add(tilt, hi.obj, pan.obj, mg.obj);
   const w = place(comp, [0, -.25, 0], S, .08);
