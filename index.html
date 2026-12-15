@@ -258,7 +258,7 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
     <div class="sh"><h2 data-t="coll_title">Shop by category</h2></div>
     <div class="cols">
       <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK, pan head, drywall and more</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Auto-close, butt, piano and glass</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">Butt, piano and glass</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
       <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""></div><div class="tx"><div><h3 data-t="stoppers">Door stoppers</h3><span data-t="coll_d">Door magnets M2 and M4</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
   </div>
@@ -770,7 +770,7 @@ const GD = {4:2.84,5:3.18,6:3.51,7:3.84,8:4.17,10:4.83,12:5.49,14:6.30};
 // ---------- words (English, Hindi, Gujarati) ----------
 const T = {
  en:{screws:'Screws',hinges:'Hinges',guide:'Size guide',bulk:'Bulk order',chat:'Chat',cart:'Cart',brandline:'Our own brand',hero_title:'<span>Core-9</span> screws and hinges',hero_sub:'Stainless steel. Strong and rust-free. Order on WhatsApp.',hint:'Every product can be turned in 3D',tag0:'Stainless CSK screw',tag1:'Stainless butt hinge',
-  f1:'screw sizes',f2:'screw thickness',f3:'types of hinges',f4:'view of every product',coll_title:'Shop by category',coll_s:'CSK, pan head, drywall and more',coll_h:'Auto-close, butt, piano and glass',
+  f1:'screw sizes',f2:'screw thickness',f3:'types of hinges',f4:'view of every product',coll_title:'Shop by category',coll_s:'CSK, pan head, drywall and more',coll_h:'Butt, piano and glass',
   all_products:'All products',gst:'Prices include GST',all:'All',search:'Search, e.g. 25×8',size:'Size',all_sizes:'All sizes',all_fin:'All finishes',products:'products',nothing:'Nothing found',clear:'Show all',
   from:'From',add:'Add to cart',select:'Select size',sizes:'sizes',sample:'Sample price',thick:'Thickness (gauge)',length:'Length',choose:'Choose',
   order_wa:'Order on WhatsApp',bulk_hint:'10+ packs: 5% off · 50+ packs: 10% off',bulk_on:'Bulk discount applied',details:'Product details',true_size:'Real shape',drag:'Touch and turn',rotate:'Rotate',reset:'Reset',open:'Open',
@@ -782,7 +782,7 @@ const T = {
   how_title:'How to order',s1:'Choose product and size',s2:'Add to cart',s3:'Send on WhatsApp. We call and deliver.',
   about:'Hardware wholesaler in Mumbai. Core-9 is our own brand. Our shop also has other top brands.',contact:'Contact',addr_l:'Shop address',tba:'to be added',good:'Good to know',freedel:'Free delivery above ₹999',pay:'Cash or UPI on delivery',imgnote:'Product pictures are 3D models.',box:(b,n)=>`Full box: ${b} pcs (${n} packs)`},
  hi:{screws:'स्क्रू',hinges:'कब्ज़े',guide:'साइज़ गाइड',bulk:'थोक ऑर्डर',chat:'चैट',cart:'कार्ट',brandline:'हमारा अपना ब्रांड',hero_title:'<span>Core-9</span> स्क्रू और कब्ज़े',hero_sub:'स्टेनलेस स्टील। मज़बूत और जंग-मुक्त। WhatsApp पर ऑर्डर करें।',hint:'हर प्रोडक्ट को 3D में घुमाकर देखें',tag0:'स्टेनलेस CSK स्क्रू',tag1:'स्टेनलेस बट कब्ज़ा',
-  f1:'स्क्रू साइज़',f2:'स्क्रू की मोटाई',f3:'तरह के कब्ज़े',f4:'हर प्रोडक्ट 3D में देखें',coll_title:'श्रेणी चुनें',coll_s:'CSK, पैन हेड, ड्राईवॉल और भी',coll_h:'ऑटो-क्लोज़, बट, पियानो और ग्लास',
+  f1:'स्क्रू साइज़',f2:'स्क्रू की मोटाई',f3:'तरह के कब्ज़े',f4:'हर प्रोडक्ट 3D में देखें',coll_title:'श्रेणी चुनें',coll_s:'CSK, पैन हेड, ड्राईवॉल और भी',coll_h:'बट, पियानो और ग्लास',
   all_products:'सभी प्रोडक्ट',gst:'कीमत में GST शामिल है',all:'सभी',search:'खोजें, जैसे 25×8',size:'साइज़',all_sizes:'सभी साइज़',all_fin:'सभी फ़िनिश',products:'प्रोडक्ट',nothing:'कुछ नहीं मिला',clear:'सब दिखाएँ',
   from:'से शुरू',add:'कार्ट में डालें',select:'साइज़ चुनें',sizes:'साइज़',sample:'नमूना कीमत',thick:'मोटाई (गेज)',length:'लंबाई',choose:'चुनें',
   order_wa:'WhatsApp पर ऑर्डर करें',bulk_hint:'10+ पैक: 5% छूट · 50+ पैक: 10% छूट',bulk_on:'थोक छूट लागू',details:'प्रोडक्ट जानकारी',true_size:'असली आकार',drag:'छूकर घुमाएँ',rotate:'घुमाएँ',reset:'रीसेट',open:'खोलें',
@@ -794,7 +794,7 @@ const T = {
   how_title:'ऑर्डर कैसे करें',s1:'प्रोडक्ट और साइज़ चुनें',s2:'कार्ट में डालें',s3:'WhatsApp पर भेजें। हम कॉल करके डिलीवर करेंगे।',
   about:'मुंबई में हार्डवेयर के थोक व्यापारी। Core-9 हमारा अपना ब्रांड है। हमारी दुकान में दूसरे बड़े ब्रांड भी हैं।',contact:'संपर्क',addr_l:'दुकान का पता',tba:'जल्द जोड़ा जाएगा',good:'जानकारी',freedel:'₹999 से ऊपर डिलीवरी फ्री',pay:'डिलीवरी पर नकद या UPI',imgnote:'प्रोडक्ट की तस्वीरें 3D मॉडल हैं।',box:(b,n)=>`पूरा बॉक्स: ${b} पीस (${n} पैक)`},
  gu:{screws:'સ્ક્રૂ',hinges:'મિજાગરા',guide:'સાઇઝ ગાઇડ',bulk:'જથ્થાબંધ ઓર્ડર',chat:'ચેટ',cart:'કાર્ટ',brandline:'અમારી પોતાની બ્રાન્ડ',hero_title:'<span>Core-9</span> સ્ક્રૂ અને મિજાગરા',hero_sub:'સ્ટેનલેસ સ્ટીલ. મજબૂત અને કાટ-મુક્ત. WhatsApp પર ઓર્ડર કરો.',hint:'દરેક પ્રોડક્ટને 3Dમાં ફેરવીને જુઓ',tag0:'સ્ટેનલેસ CSK સ્ક્રૂ',tag1:'સ્ટેનલેસ બટ મિજાગરું',
-  f1:'સ્ક્રૂ સાઇઝ',f2:'સ્ક્રૂની જાડાઈ',f3:'પ્રકારના મિજાગરા',f4:'દરેક પ્રોડક્ટ 3Dમાં જુઓ',coll_title:'કેટેગરી પસંદ કરો',coll_s:'CSK, પેન હેડ, ડ્રાયવોલ અને વધુ',coll_h:'ઓટો-ક્લોઝ, બટ, પિયાનો અને ગ્લાસ',
+  f1:'સ્ક્રૂ સાઇઝ',f2:'સ્ક્રૂની જાડાઈ',f3:'પ્રકારના મિજાગરા',f4:'દરેક પ્રોડક્ટ 3Dમાં જુઓ',coll_title:'કેટેગરી પસંદ કરો',coll_s:'CSK, પેન હેડ, ડ્રાયવોલ અને વધુ',coll_h:'બટ, પિયાનો અને ગ્લાસ',
   all_products:'બધા પ્રોડક્ટ',gst:'કિંમતમાં GST સામેલ છે',all:'બધા',search:'શોધો, જેમ કે 25×8',size:'સાઇઝ',all_sizes:'બધી સાઇઝ',all_fin:'બધી ફિનિશ',products:'પ્રોડક્ટ',nothing:'કંઈ મળ્યું નહીં',clear:'બધું બતાવો',
   from:'થી શરૂ',add:'કાર્ટમાં ઉમેરો',select:'સાઇઝ પસંદ કરો',sizes:'સાઇઝ',sample:'નમૂના કિંમત',thick:'જાડાઈ (ગેજ)',length:'લંબાઈ',choose:'પસંદ કરો',
   order_wa:'WhatsApp પર ઓર્ડર કરો',bulk_hint:'10+ પેક: 5% છૂટ · 50+ પેક: 10% છૂટ',bulk_on:'જથ્થાબંધ છૂટ લાગુ',details:'પ્રોડક્ટ માહિતી',true_size:'સાચો આકાર',drag:'સ્પર્શ કરીને ફેરવો',rotate:'ફેરવો',reset:'રીસેટ',open:'ખોલો',
@@ -861,8 +861,6 @@ const P = [
   model:{type:'screw', head:'csk', fin:'zinc'}, pose:{len:30, gauge:8}, d:{en:'For particle board, MDF and modular furniture.', hi:'पार्टिकल बोर्ड, MDF और मॉड्यूलर फ़र्नीचर के लिए।', gu:'પાર્ટિકલ બોર્ડ, MDF અને મોડ્યુલર ફર્નિચર માટે.'}, x:{Material:'Mild steel', Head:'Countersunk'}, v:[scr(16,6,65), scr(30,8,110), scr(40,8,145)]},
  {id:'selfdrill', c:'screws', n:{en:'Self-drilling screw', hi:'सेल्फ-ड्रिलिंग स्क्रू', gu:'સેલ્ફ-ડ્રિલિંગ સ્ક્રૂ'}, sub:{en:'Hex head, for metal', hi:'हेक्स हेड, धातु के लिए', gu:'હેક્સ હેડ, ધાતુ માટે'}, fin:'Zinc', u:'Box of 100',
   model:{type:'screw', head:'hex', fin:'zinc', tip:'drill'}, pose:{len:25, gauge:10}, d:{en:'Drills and fixes metal sheet in one step.', hi:'एक बार में धातु की शीट में छेद करके कसता है।', gu:'એક જ વારમાં ધાતુની શીટમાં કાણું પાડીને ફિટ કરે છે.'}, x:{Material:'Carbon steel', Head:'Hex with washer'}, v:[scr(19,8,100), scr(25,10,135)]},
- {id:'autoclose', c:'hinges', n:{en:'Auto-close hinge', hi:'ऑटो-क्लोज़ कब्ज़ा', gu:'ઓટો-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup', hi:'35 mm कप', gu:'35 mm કપ'}, fin:'Nickel', u:'Pair',
-  model:{type:'concealed', fin:'nickel'}, d:{en:'Closes the door by itself. Good everyday price.', hi:'दरवाज़ा अपने आप बंद करता है। रोज़ के काम के लिए सही दाम।', gu:'દરવાજો જાતે બંધ કરે છે. રોજિંદા ઉપયોગ માટે સારો ભાવ.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'105°'}, v:[{s:'0 crank (full overlay)', p:50}, {s:'8 crank (half overlay)', p:55}, {s:'16 crank (inset)', p:65}]},
  {id:'ssbutt', c:'hinges', n:{en:'Steel butt hinge', hi:'स्टील बट कब्ज़ा', gu:'સ્ટીલ બટ મિજાગરું'}, sub:{en:'Stainless, with bearing', hi:'स्टेनलेस, बेयरिंग के साथ', gu:'સ્ટેનલેસ, બેરિંગ સાથે'}, fin:'Satin steel', u:'Pair',
   model:{type:'butt', fin:'satin'}, d:{en:'Strong hinge for main doors and room doors.', hi:'मेन दरवाज़े और कमरे के दरवाज़े के लिए मज़बूत कब्ज़ा।', gu:'મુખ્ય દરવાજા અને રૂમના દરવાજા માટે મજબૂત મિજાગરું.'}, x:{Thickness:'2.5 mm', Material:'Stainless steel'}, v:[{s:'3 inch', p:100, h:76}, {s:'4 inch', p:125, h:102}, {s:'5 inch', p:170, h:127}]},
  {id:'brassbutt', c:'hinges', n:{en:'Brass butt hinge', hi:'पीतल बट कब्ज़ा', gu:'પિત્તળ બટ મિજાગરું'}, sub:{en:'Solid brass, antique', hi:'ठोस पीतल, एंटीक', gu:'નક્કર પિત્તળ, એન્ટિક'}, fin:'Antique brass', u:'Pair',
@@ -881,8 +879,9 @@ const USES = {"core9-csk": "wood wooden door hinge handle channel furniture cabi
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 // no longer sold: kept only so bills made earlier still open
 const OLD = [{id:'softclose', c:'hinges', n:{en:'Soft-close hinge', hi:'सॉफ्ट-क्लोज़ कब्ज़ा', gu:'સોફ્ટ-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup, clip-on', hi:'35 mm कप, क्लिप-ऑन', gu:'35 mm કપ, ક્લિપ-ઓન'}, fin:'Nickel', u:'Pair',
-  model:{type:'concealed', fin:'nickel', damper:true}, d:{en:'Cabinet doors close slowly and without noise.', hi:'कैबिनेट का दरवाज़ा धीरे और बिना आवाज़ बंद होता है।', gu:'કેબિનેટનો દરવાજો ધીમેથી અને અવાજ વગર બંધ થાય છે.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'110°', Mounting:'Clip-on plate'}, v:[{s:'0 crank (full overlay)', p:145}, {s:'8 crank (half overlay)', p:145}, {s:'16 crank (inset)', p:150}]}];
-const oldId = Object.fromEntries(OLD.map(p => [p.id, p])), V1 = P.slice(); V1.splice(P.findIndex(p => p.id === 'autoclose'), 0, OLD[0]);
+  model:{type:'concealed', fin:'nickel', damper:true}, d:{en:'Cabinet doors close slowly and without noise.', hi:'कैबिनेट का दरवाज़ा धीरे और बिना आवाज़ बंद होता है।', gu:'કેબિનેટનો દરવાજો ધીમેથી અને અવાજ વગર બંધ થાય છે.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'110°', Mounting:'Clip-on plate'}, v:[{s:'0 crank (full overlay)', p:145}, {s:'8 crank (half overlay)', p:145}, {s:'16 crank (inset)', p:150}]}, {id:'autoclose', c:'hinges', n:{en:'Auto-close hinge', hi:'ऑटो-क्लोज़ कब्ज़ा', gu:'ઓટો-ક્લોઝ મિજાગરું'}, sub:{en:'35 mm cup', hi:'35 mm कप', gu:'35 mm કપ'}, fin:'Nickel', u:'Pair',
+  model:{type:'concealed', fin:'nickel'}, d:{en:'Closes the door by itself. Good everyday price.', hi:'दरवाज़ा अपने आप बंद करता है। रोज़ के काम के लिए सही दाम।', gu:'દરવાજો જાતે બંધ કરે છે. રોજિંદા ઉપયોગ માટે સારો ભાવ.'}, x:{'Cup diameter':'35 mm', 'Opening angle':'105°'}, v:[{s:'0 crank (full overlay)', p:50}, {s:'8 crank (half overlay)', p:55}, {s:'16 crank (inset)', p:65}]}];
+const oldId = Object.fromEntries(OLD.map(p => [p.id, p])), V1 = P.slice(); V1.splice(P.findIndex(p => p.id === 'ssbutt'), 0, ...OLD);
 const minP = p => Math.min(...p.v.map(v => v.p));
 const $ = s => document.querySelector(s);
 const inr = n => '₹' + (Math.abs(n % 1) > 1e-9 ? (Math.round(n * 100) / 100).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) : Math.round(n).toLocaleString('en-IN'));
@@ -1051,7 +1050,7 @@ document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e =>
 
 // ---------- shop ----------
 const SYN = {kabja:'hinge', kabza:'hinge', kabje:'hinge', kabze:'hinge', mijagra:'hinge', mijagara:'hinge', 'कब्ज़ा':'hinge', 'कब्जा':'hinge', 'कब्ज़े':'hinge', 'મિજાગરું':'hinge', 'મિજાગરા':'hinge',
-  autoclose:'auto-close', rasoi:'kitchen', rasoda:'kitchen', 'रसोई':'kitchen', 'રસોડું':'kitchen', kabat:'wardrobe', almari:'wardrobe', almirah:'wardrobe', alamari:'wardrobe', 'अलमारी':'wardrobe', 'કબાટ':'wardrobe',
+  rasoi:'kitchen', rasoda:'kitchen', 'रसोई':'kitchen', 'રસોડું':'kitchen', kabat:'wardrobe', almari:'wardrobe', almirah:'wardrobe', alamari:'wardrobe', 'अलमारी':'wardrobe', 'કબાટ':'wardrobe',
   pech:'screw', pench:'screw', 'पेच':'screw', darwaza:'door', darvaja:'door', darwaja:'door', kaanch:'glass', kanch:'glass', kach:'glass', pital:'brass', peetal:'brass', pittal:'brass', ss:'stainless', ply:'plywood', lakdi:'wood', chhat:'roof', gypsum:'ceiling', countersunk:'csk'};
 const STOP = new Set(['for', 'of', 'the', 'a', 'an', 'to', 'in', 'on', 'and', 'with', 'my', 'ke', 'ka', 'ki', 'liye', 'के', 'का', 'की', 'लिए', 'में', 'માટે', 'ના', 'ની', 'નું', 'માં']);
 const hayOf = p => norm([...Object.values(p.n), ...Object.values(p.sub), p.brand, ...FINS[p.fin], T.en[p.c], T.hi[p.c], T.gu[p.c], ...p.v.map(v => v.s + ' ' + (v.alias || '')), USES[p.id] || '', ...Object.values(p.d), ...Object.values(MAT[p.id] || {})].join(' '));
@@ -1127,7 +1126,7 @@ Object.assign(T.hi, {stoppers:'डोर स्टॉपर', coll_d:'डोर 
 Object.assign(T.gu, {stoppers:'ડોર સ્ટોપર', coll_d:'ડોર મેગ્નેટ M2 અને M4'});
 MAT['magnet-white'] = MAT['magnet-ivory'] = {en:'Plastic body, metal plate, strong magnet', hi:'प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
 USES['magnet-white'] = USES['magnet-ivory'] = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
-const JOBS = [["kitchen", ["autoclose"]], ["wardrobe", ["autoclose"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
+const JOBS = [["kitchen", ["ssbutt"]], ["wardrobe", ["ssbutt", "piano"]], ["door", ["ssbutt", "brassbutt"]], ["ply", ["chipboard", "core9-csk"]], ["ceiling", ["drywall"]], ["bed", ["piano"]], ["glass", ["glass"]], ["metal", ["selfdrill", "core9-pan"]]];
 const JICON = {"kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
 let jobSel = '';
 // screws that go with the hinge for each job (sizes to be confirmed by the shop)
@@ -1138,7 +1137,7 @@ function fitHTML(job) {
 }
 // fixing screw for each hinge: cup hinges take 3.5 × 16 mm (No. 6 × 5/8 in); butt hinges No. 8 × 1 1/4 in for 3 in and No. 10 × 1 1/4 in for 4 in; piano hinges No. 4
 const BUTT = {'3 inch':'32 × 8', '4 inch':'32 × 10', '5 inch':'38 × 10'};
-const PFIT = {autoclose:'16 × 6', ssbutt:BUTT, brassbutt:BUTT, piano:'16 × 4', glass:'16 × 6'};
+const PFIT = {ssbutt:BUTT, brassbutt:BUTT, piano:'16 × 4', glass:'16 × 6'};
 document.addEventListener('click', e => { const b = e.target.closest('[data-fit]'); if (b) addToCart('core9-csk', b.dataset.fit, 1); });
 function renderFinder() {
   $('#jobs').innerHTML = JOBS.map(([k]) => `<button class="job" data-job="${k}" aria-pressed="${jobSel === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${JICON[k]}"/></svg>${esc(t('j_' + k))}</button>`).join('');
