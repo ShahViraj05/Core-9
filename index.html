@@ -878,7 +878,7 @@ const P = [
  {id:'m5-brown', c:'stoppers', real:true, n:{en:'M5 door catcher · Brown', hi:'M5 डोर कैचर · ब्राउन', gu:'M5 ડોર કેચર · બ્રાઉન'}, sub:{en:'Heavy magnetic door catcher', hi:'हेवी मैग्नेटिक डोर कैचर', gu:'હેવી મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
   model:{type:'catcher', col:'brown'}, d:{en:'The round body goes on the wall or floor and the plate on the door. The magnet catches the plate and holds the door open.', hi:'गोल बॉडी दीवार या फ़र्श पर और प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा खुला रखता है।', gu:'ગોળ બોડી દીવાલ કે ફર્શ પર અને પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો ખુલ્લો રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M5', p:35}]},
  {id:'lhinge', c:'hinges', real:true, grouped:true, gk:'size', pk:'crank', n:{en:'L hinge', hi:'एल कब्ज़ा', gu:'એલ મિજાગરું'}, sub:{en:'Stainless steel, for cabinet shutters', hi:'स्टेनलेस स्टील, कैबिनेट शटर के लिए', gu:'સ્ટેનલેસ સ્ટીલ, કેબિનેટ શટર માટે'}, fin:'Stainless steel', u:'Piece',
-  model:{type:'lhinge', fin:'stainless'}, d:{en:'For wardrobe and cabinet shutters. Choose the crank by how the shutter sits: 6 mm outer, 12 mm centre, 19 mm inner.', hi:'अलमारी और कैबिनेट के शटर के लिए। शटर जैसे बैठता है वैसे क्रैंक चुनें: 6 mm बाहर, 12 mm बीच, 19 mm अंदर।', gu:'કબાટ અને કેબિનેટના શટર માટે. શટર જેમ બેસે તેમ ક્રેંક પસંદ કરો: 6 mm બહાર, 12 mm વચ્ચે, 19 mm અંદર.'}, x:{Material:'Stainless steel', 'Size format':'Length × width × crank'},
+  model:{type:'lhinge', fin:'satin'}, d:{en:'For wardrobe and cabinet shutters. Choose the crank by how the shutter sits: 6 mm outer, 12 mm centre, 19 mm inner.', hi:'अलमारी और कैबिनेट के शटर के लिए। शटर जैसे बैठता है वैसे क्रैंक चुनें: 6 mm बाहर, 12 mm बीच, 19 mm अंदर।', gu:'કબાટ અને કેબિનેટના શટર માટે. શટર જેમ બેસે તેમ ક્રેંક પસંદ કરો: 6 mm બહાર, 12 mm વચ્ચે, 19 mm અંદર.'}, x:{Material:'Stainless steel', 'Size format':'Length × width × crank'},
   // sizes are said as length × strip width × crank; each step up in width or crank adds ₹1
   v:[[75, '3 inch', 19], [100, '4 inch', 31]].flatMap(([h, inch, base]) => [10, 12, 19].flatMap((w, wi) => [6, 12, 19].map((ck, ci) => ({s:`${inch} × ${w} × ${ck} mm`, g:`${inch} × ${w} mm`, lab:`${ck} mm`, p:base + wi + ci, h, w, ck}))))}
 ];
@@ -1279,10 +1279,10 @@ function infoHTML() {
 }
 function vnote() { const p = byId[cur.id], v = p.v.find(x => x.s === cur.s); return v.gauge ? `${t('true_size')} · ${v.len} × ${GD[v.gauge].toFixed(1)} mm` : t('drag'); }
 function vfoot() {
-  const p = byId[cur.id], hinge = ['butt', 'piano', 'glass', 'lhinge'].includes(p.model.type), a = $('#ang')?.value || (p.model.type === 'glass' ? 120 : 150);
+  const p = byId[cur.id], hinge = ['butt', 'piano', 'glass', 'lhinge'].includes(p.model.type), a = $('#ang')?.value || (p.model.type === 'glass' ? 120 : p.model.type === 'lhinge' ? 90 : 150);
   $('#vnote').textContent = vnote();
   $('#vfoot').innerHTML = `<button class="vb" id="resetV">${esc(t('reset'))}</button>
-    ${hinge ? `<label class="angle">${esc(t('open'))}<input type="range" id="ang" min="${p.model.type === 'glass' || p.model.type === 'lhinge' ? 90 : 20}" max="180" value="${a}" aria-label="${esc(t('open'))}"><span id="angOut">${a}°</span></label>` : ''}`;
+    ${hinge ? `<label class="angle">${esc(t('open'))}<input type="range" id="ang" min="${p.model.type === 'glass' ? 90 : p.model.type === 'lhinge' ? 0 : 20}" max="180" value="${a}" aria-label="${esc(t('open'))}"><span id="angOut">${a}°</span></label>` : ''}`;
 }
 let wantSize = '';
 function openProduct(id) {
@@ -1666,7 +1666,7 @@ const brushed = (() => {
 // [colour, roughness, metalness]
 const FIN = {stainless:[0xc9ccd0,.15,1], satin:[0xbfc2c6,.3,1], nickel:[0xd6d0c4,.16,1], chrome:[0xf1f3f5,.04,1], zinc:[0xc8d1da,.22,1], brass:[0xc89d55,.2,1], black:[0x1b1c1f,.36,.6]};
 const MATS = {}, DARKS = {};
-const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, clearcoat:f === 'black' ? .4 : f === 'chrome' ? .6 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
+const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, bumpMap:brushed, bumpScale:f === 'chrome' || f === 'black' ? 0 : .12, anisotropy:f === 'chrome' || f === 'black' ? 0 : f === 'satin' ? .7 : .45, clearcoat:f === 'black' ? .4 : f === 'chrome' ? .6 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
 // darker, duller copy for recesses and cavities, where little light reaches
 const cavity = f => DARKS[f] || (DARKS[f] = new THREE.MeshPhysicalMaterial({color:new THREE.Color(FIN[f][0]).multiplyScalar(.42), roughness:Math.min(1, FIN[f][1] + .25), metalness:FIN[f][2], side:THREE.DoubleSide}));
 const dark = new THREE.MeshStandardMaterial({color:0x060708, roughness:.75, metalness:.4});
@@ -1774,20 +1774,32 @@ function butt({H = 89, fin = 'satin', angle = 150, piano = false} = {}) {
   const top = new THREE.Object3D(); top.position.y = H / 2 + 2; g.add(top);
   return {obj:g, setAngle:set, anchor:top};
 }
-function lhinge({H = 75, w = 12, ck = 12, fin = 'stainless', angle = 150} = {}) {
-  // narrow cabinet hinge: one flat strip, one leaf cranked into an L. w = strip width, ck = crank
-  const m = metal(fin), t = 2, R = 3.1, n = 3, r2 = Math.min(3, w * .27), r1 = r2 * .56, ys = H > 90 ? [-.37, -.12, .12, .37] : [-.33, 0, .33];
-  const sink = new THREE.LatheGeometry([new THREE.Vector2(r1, -t / 2 - t * .14), new THREE.Vector2(r1, -t * .1), new THREE.Vector2(r2, t / 2 + t * .14)], 40).rotateX(Math.PI / 2);
-  const strip = (W, x0) => { const g = new THREE.Group(), hs = ys.map(y => [x0 + (W - x0) / 2, y * H]); g.add(mesh(leafGeo(W, H, t, 0, hs, r2, 1.6), m)); for (const [hx, hy] of hs) { const c = mesh(sink, cavity(fin)); c.position.set(hx, hy, 0); g.add(c); } return g; };
-  const A = new THREE.Group(), B = new THREE.Group();
-  A.add(strip(R + w, R));
-  const web = mesh(leafGeo(R + ck, H, t, R, [], r2, .6), m); web.scale.x = -1; B.add(web);
-  const fl = strip(w + t, t); fl.rotation.y = -Math.PI / 2; fl.position.set(-(R + ck) + t / 2, 0, -t / 2); B.add(fl);
-  const gap = .5, h = (H - (n - 1) * gap) / n, e = R * .18;
+function lhinge({H = 75, w = 12, ck = 12, fin = 'satin', angle = 90} = {}) {
+  // locking L hinge: a wide plate that steps down by the crank into a channel, the pin on the channel's far edge, and a narrow strip (width w) that swings on the pin
+  const m = metal(fin), t = 2, R = 2.5, Wt = Math.round(H * .4), Ww = w + 4, n = 5, ys = H > 90 ? [-.36, -.12, .12, .36] : [-.33, 0, .33];
+  const plate = (x0, x1, hx, r1, r2, corner) => {
+    const g = new THREE.Group(), sh = new THREE.Shape(), c = corner;
+    sh.moveTo(x0 + c, -H / 2); sh.lineTo(x1 - c, -H / 2); sh.quadraticCurveTo(x1, -H / 2, x1, -H / 2 + c); sh.lineTo(x1, H / 2 - c); sh.quadraticCurveTo(x1, H / 2, x1 - c, H / 2); sh.lineTo(x0 + c, H / 2); sh.quadraticCurveTo(x0, H / 2, x0, H / 2 - c); sh.lineTo(x0, -H / 2 + c); sh.quadraticCurveTo(x0, -H / 2, x0 + c, -H / 2);
+    for (const y of ys) { const h = new THREE.Path(); h.absarc(hx, y * H, r2, 0, Math.PI * 2, true); sh.holes.push(h); }
+    g.add(mesh(new THREE.ExtrudeGeometry(sh, {depth:t, bevelEnabled:true, bevelThickness:.3, bevelSize:.3, bevelSegments:3, curveSegments:36}).translate(0, 0, -t / 2), m));
+    const sink = new THREE.LatheGeometry([new THREE.Vector2(r1, -t / 2 - .3), new THREE.Vector2(r1, -t * .1), new THREE.Vector2(r2, t / 2 + .3)], 40).rotateX(Math.PI / 2);
+    for (const y of ys) { const k = mesh(sink, cavity(fin)); k.position.set(hx, y * H, 0); g.add(k); }
+    return g;
+  };
+  const A = new THREE.Group(), B = new THREE.Group(), ax = Ww + R - .3, az = R - .2;
+  const top = plate(-Wt, 0, -Wt * .52, 2.1, 3.7, 1.2); top.position.z = ck + t / 2; A.add(top);
+  const wall = mesh(new RoundedBoxGeometry(t, H, ck + t, 3, .7), m); wall.position.set(-t / 2 + .3, 0, (ck + t) / 2); A.add(wall);
+  const web = mesh(new RoundedBoxGeometry(Ww + t, H, t, 3, .7), m); web.position.set((Ww - t) / 2 + .3, 0, t / 2); A.add(web);
+  for (const [x, z] of [[-t / 2 + .3, ck + t / 2], [-t / 2 + .3, t / 2]]) { const b = mesh(new THREE.CylinderGeometry(t / 2 + .25, t / 2 + .25, H, 28), m); b.position.set(x, 0, z); A.add(b); }   // rounded bends
+  const strip = plate(R * .5, R + w, R + w * .52, Math.min(1.5, w * .14), Math.min(2.5, w * .23), 1); B.add(strip);
+  const gap = .45, h = (H - (n - 1) * gap) / n, e = R * .2;
   const kg = new THREE.LatheGeometry([[.001, -h / 2], [R - e, -h / 2], [R, -h / 2 + e], [R, h / 2 - e], [R - e, h / 2], [.001, h / 2]].map(([x, y]) => new THREE.Vector2(x, y)), 48);
-  for (let i = 0; i < n; i++) { const k = mesh(kg, m); k.position.y = -H / 2 + h / 2 + i * (h + gap); (i % 2 ? B : A).add(k); }
-  const g = new THREE.Group(); g.add(A, B);
-  const set = a => { B.rotation.y = Math.PI - a * Math.PI / 180; }; set(angle);
+  for (let i = 0; i < n; i++) { const k = mesh(kg, m); k.position.y = -H / 2 + h / 2 + i * (h + gap); if (i % 2) B.add(k); else { k.position.x = ax; k.position.z = az; A.add(k); } }
+  for (const sg of [1, -1]) { const cap = mesh(new THREE.SphereGeometry(R * .62, 24, 16), m); cap.scale.y = .55; cap.position.set(ax, sg * (H / 2 + .2), az); A.add(cap); }   // pin ends
+  B.position.set(ax, 0, az);
+  const inner = new THREE.Group(); inner.add(A, B); inner.rotation.x = -Math.PI / 2;   // lying on its back, wide plate up
+  const g = new THREE.Group(); g.add(inner);
+  const set = a => { B.rotation.y = -(180 - a) * Math.PI / 180; }; set(angle);
   return {obj:g, setAngle:set};
 }
 function catcher({col = 'ivory'} = {}) {
@@ -1889,7 +1901,7 @@ function glassHinge({fin = 'chrome', angle = 120} = {}) {
 function build(model, v) {
   if (model.type === 'screw') return screw({...model, len:v?.len || 38, gauge:v?.gauge || 8});
   if (model.type === 'butt') return butt({fin:model.fin, H:v?.h || 89, angle:model.angle || 150});
-  if (model.type === 'lhinge') return lhinge({fin:model.fin, H:v?.h || 75, w:v?.w || 12, ck:v?.ck || 12, angle:model.angle || 150});
+  if (model.type === 'lhinge') return lhinge({fin:model.fin, H:v?.h || 75, w:v?.w || 12, ck:v?.ck || 12, angle:model.angle || 90});
   if (model.type === 'catcher') return catcher({col:model.col});
   if (model.type === 'piano') return butt({fin:model.fin, H:240, piano:true, angle:model.angle || 150});
   if (model.type === 'concealed') return concealed({fin:model.fin, damper:model.damper, overlay:v?.s || '0 crank'});
@@ -1917,6 +1929,9 @@ function studioEnv(r) {
   panel(1.2, 7, 4, 2.5, -8, 5, 0xe8f0ff);
   panel(12, 6, 0, 2.5, 10, 1.9);            // large front softbox for flat faces
   panel(6, 1.4, 0, -1.8, 8, 1.6);           // low front bounce card
+  panel(.5, 9, 5.2, 3, 7.5, 9);             // thin bright strip for a crisp highlight line
+  panel(5, 8, -9.5, 2.5, -1.5, .02);        // black flags: dark reflections give metal its depth
+  panel(4, 7, 9.5, 2.5, -3.5, .02);
   const pm = new THREE.PMREMGenerator(r), tex = pm.fromScene(sc, .015).texture; pm.dispose(); return tex;
 }
 function studio(r) {
@@ -2020,7 +2035,7 @@ const POSE = {
   piano:[[[-1.05, .15, -.6], [0, .6, 1]], [[-.9, -.4, -.9], [.2, .7, 1]]],
   concealed:[[[.15, -.7, 0], [0, .75, 1]], [[.1, 2.3, 0], [.3, .45, 1]]],
   glass:[[[0, -.7, 0], [0, .35, 1]], [[0, .9, 0], [.3, .4, 1]]],
-  lhinge:[[[0, -.75, 0], [0, .35, 1]], [[.1, .8, 0], [.4, .5, 1]]],
+  lhinge:[[[.6, -.7, 0], [0, .4, 1]], [[.65, 2.4, 0], [.2, .45, 1]]],
   catcher:[[[.12, .5, 0], [0, .5, 1]], [[.15, -.6, 0], [.2, .75, 1]]],
   magnet:[[[.5, -.6, 0], [0, .35, 1]], [[.55, .75, 0], [.2, .45, 1]]]
 };
@@ -2065,7 +2080,7 @@ async function stills() {
   await turn('collHinges', [
     ['stainless', 1, 0], ['brass', -1, Math.PI]
   ].map(([fin, sg, flip]) => () => { const h = butt({fin, angle:105}), w = new THREE.Group(); w.rotation.y = flip; w.add(h.obj); return {obj:w, pivot:true, tick:t => h.setAngle(105 + sg * 45 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
-  await turn('collStoppers', [[46, 'white', 0], [60, 'ivory', 1]].map(([L, col, alt]) => () => { const mg = magnet({L, col}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.rotation.y = alt * Math.PI; w.add(mg.obj); return {obj:w, tick:t => mg.tick(t + alt * 1.8)}; }), {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
+  await turn('collStoppers', [() => { const mg = magnet({L:46, col:'white'}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }, () => { const c = catcher({col:'brown'}); return {obj:c.obj, tick:t => c.tick(t + 1.8)}; }], {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
   LIVE.ready = true; liveLoop();
 }
 
@@ -2134,7 +2149,7 @@ function viewInit() {
   V.ctl = new OrbitControls(V.cam, V.canvas); Object.assign(V.ctl, {enableDamping:true, dampingFactor:.08, autoRotate:!reduce, autoRotateSpeed:1.4, enablePan:false, minDistance:1.4, maxDistance:9}); V.ctl.addEventListener('start', () => V.ctl.autoRotate = false);   // stops turning by itself once the customer touches it
   V.ro = new ResizeObserver(() => { const b = V.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; if (!w || !h) return; V.r.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); });
 }
-const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0], lhinge:[0, -.75, 0], catcher:[.12, .5, 0], magnet:[.5, -.55, 0]};
+const VPOSE = {screw:[.12, .4, -.28], butt:[0, -.5, 0], piano:[0, -.5, -1.2], concealed:[.25, -.6, 0], glass:[0, -.6, 0], lhinge:[.6, -.7, 0], catcher:[.12, .5, 0], magnet:[.5, -.55, 0]};
 function setModel(p, v, refit) {
   if (V.obj) { V.S.scene.remove(V.obj); dispose(V.obj); }
   V.api = build(p.model, v); V.obj = place(V.api.obj, VPOSE[p.model.type], V.S); V.S.scene.add(V.obj);
@@ -2146,7 +2161,7 @@ window.SE3D = {
     if (!V.r) viewInit();
     el.innerHTML = ''; el.appendChild(V.canvas); V.ro.observe(el);
     const w = el.clientWidth || 600, h = el.clientHeight || 500; V.r.setSize(w, h, false);
-    V.angle = p.model.type === 'glass' ? 120 : (p.model.type === 'butt' || p.model.type === 'piano' || p.model.type === 'lhinge') ? 150 : 0;
+    V.angle = p.model.type === 'glass' ? 120 : p.model.type === 'lhinge' ? 90 : (p.model.type === 'butt' || p.model.type === 'piano') ? 150 : 0;
     V.ctl.autoRotate = !reduce;
     setModel(p, v, true);
     V.on = true; const step = () => { if (!V.on) return; V.ctl.update(); if (!reduce) V.api?.tick?.(performance.now() / 1000); V.r.render(V.S.scene, V.cam); requestAnimationFrame(step); }; step();
