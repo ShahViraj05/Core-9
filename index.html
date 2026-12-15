@@ -1917,10 +1917,12 @@ async function turn(key, makers, {gap = 1, k = .6, dir = [0, .3, 1], fit = 'h', 
     const made = mk(), o = made.obj || made, inner = new THREE.Group(), sp = new THREE.Group(); if (made.tick) ticks.push(made.tick); inner.add(o); inner.updateMatrixWorld(true);
     const bb = new THREE.Box3(); inner.traverseVisible(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } });
     const c = bb.getCenter(new THREE.Vector3()), h = bb.max.y - bb.min.y, sz = bb.getSize(new THREE.Vector3());
-    o.position.x -= c.x; o.position.z -= c.z; o.position.y -= bb.min.y;      // stand every piece on the same line, centred on its own axis
+    if (!made.pivot) { o.position.x -= c.x; o.position.z -= c.z; } o.position.y -= bb.min.y; const px = made.pivot ? 0 : c.x, pz = made.pivot ? 0 : c.z, far = Math.max(...[bb.min.x, bb.max.x].flatMap(x => [bb.min.z, bb.max.z].map(z => Math.hypot(x - px, z - pz))));      // stand every piece on the same line, centred on its own axis
     inner.scale.setScalar(1 / (fit === 'h' ? h : Math.max(sz.x, sz.y, sz.z)));
-    sp.add(inner); const tl = new THREE.Group(); tl.add(sp); tl.rotation.z = tilt; tl.position.x = (i - (makers.length - 1) / 2) * gap; row.add(tl); spins.push(sp);
+    sp.add(inner); const tl = new THREE.Group(); tl.add(sp); tl.rotation.z = tilt; tl.userData.r = far * inner.scale.x; row.add(tl); spins.push(sp);
   });
+  let x = 0; row.children.forEach((tl, i) => { if (i) x += Math.max(gap, row.children[i - 1].userData.r + tl.userData.r + .08); tl.position.x = x; });   // far enough apart that pieces never cross while turning
+  row.children.forEach(tl => tl.position.x -= x / 2);
   const w = place(row, [0, 0, 0], T.S), gy = T.S.ground.position.y, im = document.querySelector(`img[data-k="${key}"]`), box = im.parentElement;
   const cv = document.createElement('canvas'); cv.className = 'spr'; im.after(cv);
   const c = {key, w, row, spins, ticks, gy, dir, k, swing, spin, cv, x:cv.getContext('2d'), box, seen:false, first:true};
@@ -1999,10 +2001,9 @@ async function stills() {
     () => screw({len:50, gauge:10, head:'hex', fin:'zinc', tip:'drill'}).obj
   ], {gap:.36, k:.8, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
   await turn('collHinges', [
-    () => butt({fin:'stainless', angle:120}).obj,
-    () => butt({fin:'brass', angle:120}).obj
-  ], {gap:1.05, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
-  await turn('collStoppers', [[46, 'white'], [60, 'ivory']].map(([L, col]) => () => { const mg = magnet({L, col}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.add(mg.obj); return {obj:w, tick:mg.tick}; }), {gap:1.08, k:.74, dir:[0, .3, 1], fit:'r', spin:.45});
+    ['stainless', 1, 0], ['brass', -1, Math.PI]
+  ].map(([fin, sg, flip]) => () => { const h = butt({fin, angle:105}), w = new THREE.Group(); w.rotation.y = flip; w.add(h.obj); return {obj:w, pivot:true, tick:t => h.setAngle(105 + sg * 45 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.55});
+  await turn('collStoppers', [[46, 'white', 0], [60, 'ivory', 1]].map(([L, col, alt]) => () => { const mg = magnet({L, col}), w = new THREE.Group(); mg.obj.rotation.x = .45; w.rotation.y = alt * Math.PI; w.add(mg.obj); return {obj:w, tick:t => mg.tick(t + alt * 1.8)}; }), {gap:1.34, k:.78, dir:[0, .3, 1], fit:'r', spin:.45});
   LIVE.ready = true; liveLoop();
 }
 
@@ -2016,7 +2017,7 @@ function hero() {
   const sc = screw({len:50, gauge:10, head:'csk'}), spin = new THREE.Group(); spin.add(sc.obj);
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const hi = butt({fin:'stainless', angle:118}); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);
-  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.861, -.07, -.505).normalize()); pan.obj.position.set(-68.4, -40.2, 18.2);   // on the floor, inside the open hinge, along the left leaf, head just past its edge
+  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.36, -.07, -.93).normalize()); pan.obj.position.set(-55.8, -40.2, 28.8);   // on the floor, inside the open hinge, along the left leaf, head just past its edge
   const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.5; mg.obj.position.set(46, -37.5, 40);
   comp.add(tilt, hi.obj, pan.obj, mg.obj);
   const w = place(comp, [0, -.25, 0], S, .08);
