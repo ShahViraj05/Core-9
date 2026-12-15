@@ -2098,7 +2098,7 @@ async function stills() {
   await turn('collScrews', [
     () => screw({len:50, gauge:10, head:'csk'}).obj,
     () => screw({len:50, gauge:10, head:'pan'}).obj
-  ], {gap:.6, k:.92, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
+  ], {gap:.6, k:1.12, dir:[0, .22, 1], tilt:-.3, swing:.55, spin:1.6});
   await turn('collHinges', [
     [75, 12, 12, 1, 0], [100, 19, 19, -1, Math.PI]
   ].map(([H, w, ck, sg, flip]) => () => { const h = lhinge({H, w, ck, angle:180}), tip = new THREE.Group(), o = new THREE.Group(); tip.rotation.x = .5; tip.add(h.obj); o.rotation.y = flip; o.add(tip); return {obj:o, tick:t => h.setAngle(100 + sg * 70 * Math.sin(t * 1.15))}; }), {gap:1.22, k:.84, dir:[0, .3, 1], fit:'r', spin:.45});
@@ -2116,7 +2116,7 @@ function hero() {
   const sc = screw({len:50, gauge:10, head:'csk'}), spin = new THREE.Group(); spin.add(sc.obj);
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const lh = lhinge({H:89, w:12, ck:12, angle:112}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}; lh.obj.rotation.x = Math.PI / 2; lh.obj.position.set(36, 0, -12.7); hi.obj.add(lh.obj, hi.anchor); hi.anchor.position.set(18, 46, 0); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);   // standing on end, its wide plate where the screw leans
-  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.36, -.07, -.93).normalize()); pan.obj.position.set(-55.8, -40.2, 28.8);   // on the floor, inside the open hinge, along the left leaf, head just past its edge
+  const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.853, -.07, .523).normalize()); pan.obj.position.set(-40, -40.2, .5);   // on the floor, inside the open hinge, along the left leaf, head just past its edge
   const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.5; mg.obj.position.set(46, -37.5, 40);
   comp.add(tilt, hi.obj, pan.obj, mg.obj);
   const w = place(comp, [0, -.25, 0], S, .08);
