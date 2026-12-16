@@ -2221,12 +2221,9 @@ function hero() {
     names.forEach((n, k) => {
       const s = n.s; let x, y, z;
       if (k === 1) {   // screws: from the head, just under them
-        // screws: level like the other two, fixed to the screws. It starts at the screw head and sits just far enough below that the screws never cross it as they turn
-        x = n.x0; z = n.z0; y = -1e9; for (let i = 0; i < s.length; i += 3) if (s[i] < x + n.w + 5 && s[i + 1] > y) { y = s[i + 1]; z = s[i + 2]; }
-        y += pad * .6 - n.h * .2; n.sp.material.rotation = 0;
-        { let z0 = 1e9, z1 = -1e9, bz = z, bs = 1e9; for (let i = 2; i < s.length; i += 3) { if (s[i] < z0) z0 = s[i]; if (s[i] > z1) z1 = s[i]; }   // of all the depths it could be fixed at, take the one where it needs the least room
-          for (let i = -4; i <= 16; i++) { const zz = z0 + (z1 - z0) * i / 12; put(n, x, y, zz, true); const sh = clear(n, true); if (sh < bs) { bs = sh; bz = zz; } } z = bz; put(n, x, y, z, true); }
-        for (let i = 0; i < 3; i++) { const sh = clear(n, true); if (sh > .5) { y += sh; put(n, x, y, z, true); } }
+        // screws: level like the other two. It is set each frame from the screws' own outline (see screwName): its start follows the screw head left and right, and it keeps one fixed step under the lowest point of the screws
+        if (n.sp.parent !== S.scene) S.scene.add(n.sp); n.sp.material.rotation = 0; n.sp.center.set(0, 1);
+        if (!n.c) { n.c = new THREE.Vector3(); for (const q of n.p) n.c.add(q); n.c.divideScalar(n.p.length); }
       } else {   // hinge and magnet: from the top left corner, reading to the right, just above
         let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 3) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
         x = s[c]; z = s[c + 2]; y = 1e9; for (let i = 0; i < s.length; i += 3) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad;
@@ -2240,7 +2237,13 @@ function hero() {
     root.rotation.set(keep[0], keep[1], 0); root.position.y = keep[2]; root.updateMatrixWorld(true);
     screwName();
   }
-  function screwName() {}
+  function screwName() {
+    const n = names[1]; if (!n.sp || !n.c || W < 2) return; let x0 = 1e9, y1 = -1e9; const m = root.matrixWorld;
+    for (const q of n.p) { v.copy(q).applyMatrix4(m).project(cam); if (v.x < x0) x0 = v.x; if (-v.y > y1) y1 = -v.y; }
+    v.copy(n.c).applyMatrix4(m).project(cam); const z = v.z, gap = ((wide ? 7 : 4) - n.h * .2) / H * 2;
+    v.set(x0, -(y1 + gap), z).unproject(cam); const d = -q4.copy(v).applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
+    n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(v);
+  }
   const q4 = new THREE.Vector3();
   names.forEach(n => new MutationObserver(setNames).observe(n.el, {childList:true, characterData:true, subtree:true}));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { names.forEach(n => n.txt = ''); setNames(); });
