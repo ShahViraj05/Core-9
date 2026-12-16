@@ -2221,7 +2221,11 @@ function hero() {
     names.forEach((n, k) => {
       const s = n.s; let x, y, z;
       if (k === 1) {   // screws: from the head, just under them
-        if (n.sp.parent !== S.scene) S.scene.add(n.sp);   // this one is set afresh every frame, see screwName
+        // screws: fixed to the front screw like a caption beside it. It starts at the screw head, sits a little below and runs along the screw, so it turns with the screws as one piece
+        const a0 = pan.obj.getWorldPosition(new THREE.Vector3()), a1 = pan.obj.localToWorld(new THREE.Vector3(0, -38, 0)), ax = a1.clone().sub(a0).normalize(), side = new THREE.Vector3(-ax.z, 0, ax.x); if (side.z < 0) side.negate();
+        const d = -q4.copy(a0).applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
+        n.sp.center.set(0, 1); n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(root.worldToLocal(a0.clone().addScaledVector(side, (wide ? 15 : 10) * u).addScaledVector(ax, -3 * u)));
+        n.a0 = root.worldToLocal(a0); n.a1 = root.worldToLocal(a1);
       } else {   // hinge and magnet: from the top left corner, reading to the right, just above
         let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 3) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
         x = s[c]; z = s[c + 2]; y = 1e9; for (let i = 0; i < s.length; i += 3) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad;
@@ -2235,14 +2239,11 @@ function hero() {
     root.rotation.set(keep[0], keep[1], 0); root.position.y = keep[2]; root.updateMatrixWorld(true);
     screwName();
   }
-  // the screws' name: starts at the screw head and stays the same small step under the screws at every angle. Only the screws' own points are followed, inside the picture, so it costs next to nothing
+  // the screws' name keeps the screws' own slant on screen (two points, nothing else, each frame)
   function screwName() {
-    const n = names[1]; if (!n.sp || !n.s || W < 2) return; const s = n.s; let x0 = 1e9, y = -1e9, z = 0;
-    for (let i = 0, j = 0; i < n.p.length; i++, j += 3) { v.copy(n.p[i]).applyMatrix4(root.matrixWorld).project(cam); const x = (v.x * .5 + .5) * W; s[j] = x; s[j + 1] = (-v.y * .5 + .5) * H; s[j + 2] = v.z; if (x < x0) x0 = x; }
-    for (let j = 0; j < s.length; j += 3) if (s[j] < x0 + n.w + 5 && s[j + 1] > y) { y = s[j + 1]; z = s[j + 2]; }
-    y += (wide ? 6 : 3) - n.h * .2;
-    v.set(x0 / W * 2 - 1, -(y / H * 2 - 1), z).unproject(cam); const d = -q4.copy(v).applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
-    n.sp.center.set(0, 1); n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(v);
+    const n = names[1]; if (!n.sp || !n.a0) return;
+    v.copy(n.a0).applyMatrix4(root.matrixWorld).project(cam); const x = v.x * W, y = v.y * H; v.copy(n.a1).applyMatrix4(root.matrixWorld).project(cam);
+    n.sp.material.rotation = Math.atan2(v.y * H - y, v.x * W - x);
   }
   const q4 = new THREE.Vector3();
   names.forEach(n => new MutationObserver(setNames).observe(n.el, {childList:true, characterData:true, subtree:true}));
