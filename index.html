@@ -2164,7 +2164,7 @@ function hero() {
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const lh = lhinge({H:89, w:12, ck:12, angle:112}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}; lh.obj.rotation.x = Math.PI / 2; lh.obj.position.set(36, 0, -12.7); hi.obj.add(lh.obj, hi.anchor); hi.anchor.position.set(18, 46, 0); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);   // standing on end, its wide plate where the screw leans
   const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.999, -.07, -.062).normalize()); pan.obj.position.set(-30.1, -40.2, 13.4);   // tip at the plate's inner edge, 35 degrees off the plate, head outward   // on the floor, inside the open hinge, along the left leaf, head just past its edge
-  const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.obj.rotation.z = -.61; mgG.add(mg.obj); mgG.rotation.y = -.55; mgG.position.set(33.1, -22.1, 18.9);   // slanted: one end on the floor, the other resting on the hinge's pin edge
+  const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.obj.rotation.z = -.61; mgG.add(mg.obj); mgG.rotation.y = -.55; mgG.position.set(43.3, -22.1, 25.2);   // slanted toward the hinge, with a gap: it does not touch
   comp.add(tilt, hi.obj, pan.obj, mgG);
   const w = place(comp, [0, -.25, 0], S, .08);
   const root = new THREE.Group(); root.add(w); S.scene.add(root);
