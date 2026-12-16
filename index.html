@@ -82,7 +82,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .langbar{display:block;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}.langbar .lang{width:100%}.langbar .lang button{flex:1;height:46px;font-size:17px}}
 </style>
 <a class="skip" href="#shop" data-t="skip">Skip to products</a>
-<div class="topbar" data-t="topbar">Made in India · Stainless Steel · Since 1990</div>
+<div class="topbar" data-t="topbar">Made in India · 304 Stainless Steel · Since 1990</div>
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;" aria-hidden="true"><defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#hn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
@@ -444,8 +444,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 <footer>
   <div class="wrap fc">
     <div><h3>Core-9 by Shah Enterprises</h3><p style="font-weight:700;color:var(--ink);margin-bottom:6px" data-t="slogan">Perfection at the core.</p><p data-t="about">Core-9 is the hardware brand of Shah Enterprises, Mumbai. Fasteners and fittings made to one standard.</p></div>
-    <div><h3 data-t="contact">Contact</h3><ul><li>Shop No. 5, Patel Nagar, M.G. Road,<br>Kandivali (W), Mumbai 400067</li><li><span data-t="phone_l">Phone / WhatsApp</span>: <span data-t="tba">to be added</span></li></ul></div>
-    <div><h3 data-t="good">Good to know</h3><ul><li data-t="gst">Prices include GST</li><li data-t="freedel">Free delivery above ₹999</li><li data-t="area">Delivery across Mumbai. Other cities on request.</li></ul></div>
+    <div><h3 data-t="contact">Contact</h3><ul><li>Shop No. 5, Patel Nagar, M.G. Road,<br>Kandivali (W), Mumbai 400067</li><li><span data-t="phone_l">Phone / WhatsApp</span>: <a href="tel:+918291399654" style="white-space:nowrap">+91 82913 99654</a> (Karan Shah)</li></ul></div>
+    <div><h3 data-t="good">Good to know</h3><ul><li data-t="gst">Prices include GST</li><li data-t="freedel">Free delivery on every order</li><li data-t="minord">Minimum order ₹1,999</li><li data-t="area">Delivery across Mumbai. Other cities on request.</li></ul></div>
   </div>
   <div class="wrap muted" style="margin-top:28px;font-size:15px">© Shah Enterprises · <span data-t="imgnote">Product pictures are 3D models.</span></div>
 </footer>
@@ -711,6 +711,7 @@ header{background:rgba(255,255,255,.94)}
 #bulk .btn.wa:hover,#dealer .btn.wa:hover{background:rgba(230,201,131,.1)}
 footer{background:#070d0f;color:#cfd5d8;border-top:1px solid rgba(255,255,255,.06)}
 footer h3{color:#fff}footer p,footer li,footer .muted{color:#93a0a4}footer b,footer strong{color:#e6c983}footer a{color:#cfd5d8}footer p[data-t=slogan]{color:#e6c983!important}
+.minord{font-size:14.5px;font-weight:600;color:#8a5f1c;background:#fbf4e3;border:1px solid #ecd9a6;border-radius:10px;padding:8px 12px;margin:4px 0}#placeOrder.low{opacity:.45}
 /* round 1 of the audit */
 .dlr{margin-top:34px;padding-top:30px;border-top:1px solid rgba(255,255,255,.1)}.dlr .eyebrow{color:#e6c983}.dlr h2{margin-top:6px}
 .grid .card:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:stretch}
@@ -811,7 +812,7 @@ details.more summary{font-size:15.5px;font-weight:700;padding:12px 0}details.mor
 {
 // Store settings: the shop's WhatsApp number with country code, digits only, e.g. '919XXXXXXXXX'
 const OWNER_WHATSAPP = '19086365693';
-const FREE_SHIP = 999, SHIP = 79;
+const FREE_SHIP = 0, SHIP = 0, MIN_ORDER = 1999;   // wholesale: delivery is always free, orders start at 1,999
 const GD = {4:2.84,5:3.18,6:3.51,7:3.84,8:4.17,10:4.83,12:5.49,14:6.30};
 
 // ---------- words (English, Hindi, Gujarati) ----------
@@ -892,10 +893,10 @@ const CORE9 = [
  [125,14,50,3205,3525],[150,14,50,4052,4457]
 ];
 const scr = (len, gauge, p, box) => ({s:`${len} × ${gauge}`, g:`No. ${gauge}`, len, gauge, p, box, alias:`${len}x${gauge} ${len}*${gauge} ${gauge}x${len} ${len}mm`});
-const SS = {en:'Stainless steel', hi:'स्टेनलेस स्टील', gu:'સ્ટેનલેસ સ્ટીલ'};
+const SS = {en:'304 stainless steel', hi:'304 स्टेनलेस स्टील', gu:'304 સ્ટેનલેસ સ્ટીલ'};
 const core9 = (id, head, col, n, d) => ({id, c:'screws', real:true, grouped:true, n, sub:SS, fin:'Stainless steel', u:'Pack of 100',
   model:{type:'screw', head, fin:'stainless'}, pose:head === 'csk' ? {len:38, gauge:8} : {len:25, gauge:8}, d,
-  x:{'Manufactured by':'Ashutosh Industries, Gujarat', Material:'Stainless steel', Head:(head === 'csk' ? 'Countersunk (flat)' : 'Pan (round)') + ', Phillips', Thread:'Self-tapping', 'Size format':'Length mm × gauge'},
+  x:{'Manufactured by':'Ashutosh Industries, Gujarat', Material:'Stainless steel, grade 304', Head:(head === 'csk' ? 'Countersunk (flat)' : 'Pan (round)') + ', Phillips', Thread:'Self-tapping', 'Size format':'Length mm × gauge'},
   v:CORE9.map(r => scr(r[0], r[1], r[col], r[2]))});
 const P = [
  core9('core9-csk', 'csk', 3, {en:'CSK Phillips screw', hi:'CSK फिलिप्स स्क्रू', gu:'CSK ફિલિપ્સ સ્ક્રૂ'},
@@ -910,8 +911,8 @@ const P = [
   model:{type:'catcher', col:'ivory'}, d:{en:'The round body goes on the wall or floor and the plate on the door. The magnet catches the plate and holds the door open.', hi:'गोल बॉडी दीवार या फ़र्श पर और प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा खुला रखता है।', gu:'ગોળ બોડી દીવાલ કે ફર્શ પર અને પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો ખુલ્લો રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M5', p:35}]},
  {id:'m5-brown', c:'stoppers', real:true, n:{en:'M5 door catcher · Brown', hi:'M5 डोर कैचर · ब्राउन', gu:'M5 ડોર કેચર · બ્રાઉન'}, sub:{en:'Heavy magnetic door catcher', hi:'हेवी मैग्नेटिक डोर कैचर', gu:'હેવી મેગ્નેટિક ડોર કેચર'}, fin:'Nickel', u:'Piece',
   model:{type:'catcher', col:'brown'}, d:{en:'The round body goes on the wall or floor and the plate on the door. The magnet catches the plate and holds the door open.', hi:'गोल बॉडी दीवार या फ़र्श पर और प्लेट दरवाज़े पर लगती है। मैग्नेट प्लेट को पकड़कर दरवाज़ा खुला रखता है।', gu:'ગોળ બોડી દીવાલ કે ફર્શ પર અને પ્લેટ દરવાજા પર લાગે છે. મેગ્નેટ પ્લેટને પકડીને દરવાજો ખુલ્લો રાખે છે.'}, x:{Mounting:'With screws, body and plate'}, v:[{s:'M5', p:35}]},
- {id:'lhinge', c:'hinges', real:true, grouped:true, gk:'size', pk:'crank', n:{en:'L hinge', hi:'एल कब्ज़ा', gu:'એલ મિજાગરું'}, sub:{en:'Stainless steel, for cabinet shutters', hi:'स्टेनलेस स्टील, कैबिनेट शटर के लिए', gu:'સ્ટેનલેસ સ્ટીલ, કેબિનેટ શટર માટે'}, fin:'Stainless steel', u:'Piece',
-  model:{type:'lhinge', fin:'satin'}, d:{en:'For wardrobe and cabinet shutters. Choose the crank by how the shutter sits: 6 mm outer, 12 mm centre, 19 mm inner.', hi:'अलमारी और कैबिनेट के शटर के लिए। शटर जैसे बैठता है वैसे क्रैंक चुनें: 6 mm बाहर, 12 mm बीच, 19 mm अंदर।', gu:'કબાટ અને કેબિનેટના શટર માટે. શટર જેમ બેસે તેમ ક્રેંક પસંદ કરો: 6 mm બહાર, 12 mm વચ્ચે, 19 mm અંદર.'}, x:{Material:'Stainless steel', 'Size format':'Length × width × crank'},
+ {id:'lhinge', c:'hinges', real:true, grouped:true, gk:'size', pk:'crank', n:{en:'L hinge', hi:'एल कब्ज़ा', gu:'એલ મિજાગરું'}, sub:{en:'304 stainless steel, for cabinet shutters', hi:'304 स्टेनलेस स्टील, कैबिनेट शटर के लिए', gu:'304 સ્ટેનલેસ સ્ટીલ, કેબિનેટ શટર માટે'}, fin:'Stainless steel', u:'Piece',
+  model:{type:'lhinge', fin:'satin'}, d:{en:'For wardrobe and cabinet shutters. Choose the crank by how the shutter sits: 6 mm outer, 12 mm centre, 19 mm inner.', hi:'अलमारी और कैबिनेट के शटर के लिए। शटर जैसे बैठता है वैसे क्रैंक चुनें: 6 mm बाहर, 12 mm बीच, 19 mm अंदर।', gu:'કબાટ અને કેબિનેટના શટર માટે. શટર જેમ બેસે તેમ ક્રેંક પસંદ કરો: 6 mm બહાર, 12 mm વચ્ચે, 19 mm અંદર.'}, x:{Material:'Stainless steel, grade 304', 'Size format':'Length × width × crank'},
   // sizes are said as length × strip width × crank; each step up in width or crank adds ₹1
   v:[[75, '3 inch', 19], [100, '4 inch', 31]].flatMap(([h, inch, base]) => [10, 12, 19].flatMap((w, wi) => [6, 12, 19].map((ck, ci) => ({s:`${inch} × ${w} × ${ck} mm`, g:`${inch} × ${w} mm`, lab:`${ck} mm`, p:base + wi + ci, h, w, ck}))))}
 ];
@@ -985,6 +986,7 @@ function whenText() {
   return 'As soon as possible';
 }
 function openDetails(items) {
+  { const tt = totals(items || cart, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } }
   buyNow = items; dmode = 'details'; pendingId = newId();
   if (!cust.mode) cust.mode = 'D'; if (!cust.when) cust.when = 'soon';
   closeAll(true); renderCart(); show('drawer');
@@ -1160,9 +1162,9 @@ Object.assign(T.gu, {calc_pick:'કયું મિજાગરું?', calc_ad
 Object.assign(T.en, {sent_yes:'Yes, I sent it', sent_no:'Not sent yet. Keep my cart.', err_addr:'Please write your address or shop name', sent_p:'Press Send in WhatsApp. We will call you to confirm.'});
 Object.assign(T.hi, {sent_yes:'हाँ, भेज दिया', sent_no:'अभी नहीं भेजा। कार्ट रहने दें।', err_addr:'कृपया अपना पता या दुकान का नाम लिखें'});
 Object.assign(T.gu, {sent_yes:'હા, મોકલી દીધું', sent_no:'હજી મોકલ્યું નથી. કાર્ટ રહેવા દો.', err_addr:'કૃપા કરીને તમારું સરનામું અથવા દુકાનનું નામ લખો'});
-Object.assign(T.en, {"qo_title": "Quick Order", "qo_sub": "Know your sizes? Fill the quantities and add everything in one tap.", "qo_add": "Add all to cart", "qo_clear": "Clear", "qo_sel": "selected", "qo_price": "Price", "qo_qty": "Quantity", "srch_ph": "Search: 25×8, kitchen, kabja…", "srch_btn": "Search", "did": "Showing results for", "try_t": "Try one of these", "ask_wa": "Ask us on WhatsApp", "again_t": "Your last order", "again_btn": "Order again", "again_note": "Today’s prices apply.", "share": "Share", "clear_me": "Clear my saved details", "calc_t": "Hinge calculator", "calc_doors": "Number of doors", "calc_per": "Hinges on each door", "calc_h": "hinges", "calc_p": "pairs", "calc_note": "Tall or heavy doors need more hinges.", "topbar": "Made in India · Stainless Steel · Since 1990", "skip": "Skip to products", "area": "Delivery across Mumbai. Other cities on request.", "ret": "Unopened boxes exchanged within 7 days (sample policy)", "pick_size": "Choose size", "err_date": "Please choose a date"});
-Object.assign(T.hi, {"qo_title": "क्विक ऑर्डर", "qo_sub": "साइज़ पता है? मात्रा भरें और एक बार में सब कार्ट में डालें।", "qo_add": "सब कार्ट में डालें", "qo_clear": "हटाएँ", "qo_sel": "चुने", "qo_price": "दाम", "qo_qty": "मात्रा", "srch_ph": "खोजें: 25×8, रसोई, कब्ज़ा…", "srch_btn": "खोजें", "did": "इसके नतीजे दिखा रहे हैं", "try_t": "इनमें से कोई आज़माएँ", "ask_wa": "WhatsApp पर पूछें", "again_t": "आपका पिछला ऑर्डर", "again_btn": "फिर से ऑर्डर करें", "again_note": "आज के दाम लागू होंगे।", "share": "शेयर करें", "clear_me": "मेरी सेव की हुई जानकारी हटाएँ", "calc_t": "कब्ज़ा कैलकुलेटर", "calc_doors": "दरवाज़ों की संख्या", "calc_per": "हर दरवाज़े पर कब्ज़े", "calc_h": "कब्ज़े", "calc_p": "जोड़ी", "calc_note": "ऊँचे या भारी दरवाज़ों में ज़्यादा कब्ज़े लगते हैं।", "topbar": "भारत में निर्मित · स्टेनलेस स्टील · 1990 से", "skip": "सीधे प्रोडक्ट पर जाएँ", "area": "पूरे मुंबई में डिलीवरी। दूसरे शहर माँग पर।", "ret": "बंद डिब्बे 7 दिन में बदले जाते हैं (नमूना नीति)", "pick_size": "साइज़ चुनें", "err_date": "कृपया तारीख चुनें"});
-Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "સાઇઝ ખબર છે? જથ્થો ભરો અને એક જ વારમાં બધું કાર્ટમાં ઉમેરો.", "qo_add": "બધું કાર્ટમાં ઉમેરો", "qo_clear": "કાઢો", "qo_sel": "પસંદ", "qo_price": "ભાવ", "qo_qty": "જથ્થો", "srch_ph": "શોધો: 25×8, રસોડું, મિજાગરું…", "srch_btn": "શોધો", "did": "આના પરિણામો બતાવીએ છીએ", "try_t": "આમાંથી કોઈ અજમાવો", "ask_wa": "WhatsApp પર પૂછો", "again_t": "તમારો છેલ્લો ઓર્ડર", "again_btn": "ફરી ઓર્ડર કરો", "again_note": "આજના ભાવ લાગુ પડશે.", "share": "શેર કરો", "clear_me": "મારી સાચવેલી માહિતી કાઢી નાખો", "calc_t": "મિજાગરા કેલ્ક્યુલેટર", "calc_doors": "દરવાજાની સંખ્યા", "calc_per": "દરેક દરવાજે મિજાગરા", "calc_h": "મિજાગરા", "calc_p": "જોડી", "calc_note": "ઊંચા કે ભારે દરવાજામાં વધુ મિજાગરા જોઈએ.", "topbar": "ભારતમાં નિર્મિત · સ્ટેનલેસ સ્ટીલ · 1990 થી", "skip": "સીધા પ્રોડક્ટ પર જાઓ", "area": "આખા મુંબઈમાં ડિલિવરી. બીજા શહેર માંગ પર.", "ret": "બંધ બોક્સ 7 દિવસમાં બદલી શકાય (નમૂના નીતિ)", "pick_size": "સાઇઝ પસંદ કરો", "err_date": "કૃપા કરીને તારીખ પસંદ કરો"});
+Object.assign(T.en, {"qo_title": "Quick Order", "qo_sub": "Know your sizes? Fill the quantities and add everything in one tap.", "qo_add": "Add all to cart", "qo_clear": "Clear", "qo_sel": "selected", "qo_price": "Price", "qo_qty": "Quantity", "srch_ph": "Search: 25×8, kitchen, kabja…", "srch_btn": "Search", "did": "Showing results for", "try_t": "Try one of these", "ask_wa": "Ask us on WhatsApp", "again_t": "Your last order", "again_btn": "Order again", "again_note": "Today’s prices apply.", "share": "Share", "clear_me": "Clear my saved details", "calc_t": "Hinge calculator", "calc_doors": "Number of doors", "calc_per": "Hinges on each door", "calc_h": "hinges", "calc_p": "pairs", "calc_note": "Tall or heavy doors need more hinges.", "topbar": "Made in India · 304 Stainless Steel · Since 1990", "skip": "Skip to products", "area": "Delivery across Mumbai. Other cities on request.", "ret": "Unopened boxes exchanged within 7 days (sample policy)", "pick_size": "Choose size", "err_date": "Please choose a date"});
+Object.assign(T.hi, {"qo_title": "क्विक ऑर्डर", "qo_sub": "साइज़ पता है? मात्रा भरें और एक बार में सब कार्ट में डालें।", "qo_add": "सब कार्ट में डालें", "qo_clear": "हटाएँ", "qo_sel": "चुने", "qo_price": "दाम", "qo_qty": "मात्रा", "srch_ph": "खोजें: 25×8, रसोई, कब्ज़ा…", "srch_btn": "खोजें", "did": "इसके नतीजे दिखा रहे हैं", "try_t": "इनमें से कोई आज़माएँ", "ask_wa": "WhatsApp पर पूछें", "again_t": "आपका पिछला ऑर्डर", "again_btn": "फिर से ऑर्डर करें", "again_note": "आज के दाम लागू होंगे।", "share": "शेयर करें", "clear_me": "मेरी सेव की हुई जानकारी हटाएँ", "calc_t": "कब्ज़ा कैलकुलेटर", "calc_doors": "दरवाज़ों की संख्या", "calc_per": "हर दरवाज़े पर कब्ज़े", "calc_h": "कब्ज़े", "calc_p": "जोड़ी", "calc_note": "ऊँचे या भारी दरवाज़ों में ज़्यादा कब्ज़े लगते हैं।", "topbar": "भारत में निर्मित · 304 स्टेनलेस स्टील · 1990 से", "skip": "सीधे प्रोडक्ट पर जाएँ", "area": "पूरे मुंबई में डिलीवरी। दूसरे शहर माँग पर।", "ret": "बंद डिब्बे 7 दिन में बदले जाते हैं (नमूना नीति)", "pick_size": "साइज़ चुनें", "err_date": "कृपया तारीख चुनें"});
+Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "સાઇઝ ખબર છે? જથ્થો ભરો અને એક જ વારમાં બધું કાર્ટમાં ઉમેરો.", "qo_add": "બધું કાર્ટમાં ઉમેરો", "qo_clear": "કાઢો", "qo_sel": "પસંદ", "qo_price": "ભાવ", "qo_qty": "જથ્થો", "srch_ph": "શોધો: 25×8, રસોડું, મિજાગરું…", "srch_btn": "શોધો", "did": "આના પરિણામો બતાવીએ છીએ", "try_t": "આમાંથી કોઈ અજમાવો", "ask_wa": "WhatsApp પર પૂછો", "again_t": "તમારો છેલ્લો ઓર્ડર", "again_btn": "ફરી ઓર્ડર કરો", "again_note": "આજના ભાવ લાગુ પડશે.", "share": "શેર કરો", "clear_me": "મારી સાચવેલી માહિતી કાઢી નાખો", "calc_t": "મિજાગરા કેલ્ક્યુલેટર", "calc_doors": "દરવાજાની સંખ્યા", "calc_per": "દરેક દરવાજે મિજાગરા", "calc_h": "મિજાગરા", "calc_p": "જોડી", "calc_note": "ઊંચા કે ભારે દરવાજામાં વધુ મિજાગરા જોઈએ.", "topbar": "ભારતમાં નિર્મિત · 304 સ્ટેનલેસ સ્ટીલ · 1990 થી", "skip": "સીધા પ્રોડક્ટ પર જાઓ", "area": "આખા મુંબઈમાં ડિલિવરી. બીજા શહેર માંગ પર.", "ret": "બંધ બોક્સ 7 દિવસમાં બદલી શકાય (નમૂના નીતિ)", "pick_size": "સાઇઝ પસંદ કરો", "err_date": "કૃપા કરીને તારીખ પસંદ કરો"});
 Object.assign(T.en, {qo_prod:'Product', qo_put:'Add to list', qo_list:'Your list', qo_sub:'Choose product, size and quantity. Build your list, then add it all to the cart.'});
 Object.assign(T.hi, {qo_prod:'प्रोडक्ट', qo_put:'सूची में जोड़ें', qo_list:'आपकी सूची', qo_sub:'प्रोडक्ट, साइज़ और मात्रा चुनें। सूची बनाएँ, फिर सब एक साथ कार्ट में डालें।'});
 Object.assign(T.gu, {qo_prod:'પ્રોડક્ટ', qo_put:'યાદીમાં ઉમેરો', qo_list:'તમારી યાદી', qo_sub:'પ્રોડક્ટ, સાઇઝ અને જથ્થો પસંદ કરો. યાદી બનાવો, પછી બધું એકસાથે કાર્ટમાં ઉમેરો.'});
@@ -1180,7 +1182,7 @@ Object.assign(T.hi, {stoppers:'डोर स्टॉपर', coll_d:'डोर 
 Object.assign(T.gu, {stoppers:'ડોર સ્ટોપર', coll_d:'ડોર મેગ્નેટ M2, M4 અને M5 કેચર'});
 MAT['magnet-white'] = MAT['magnet-ivory'] = {en:'Plastic body, metal plate, strong magnet', hi:'प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
 USES['magnet-white'] = USES['magnet-ivory'] = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
-MAT.lhinge = {en:'Stainless steel', hi:'स्टेनलेस स्टील', gu:'સ્ટેનલેસ સ્ટીલ'};
+MAT.lhinge = MAT['core9-csk'] = MAT['core9-pan'] = {en:'Stainless steel, grade 304', hi:'स्टेनलेस स्टील, ग्रेड 304', gu:'સ્ટેનલેસ સ્ટીલ, ગ્રેડ 304'};
 USES.lhinge = 'l hinge l type lock cabinet shutter wardrobe crank एल कब्ज़ा अलमारी એલ મિજાગરું કબાટ';
 Object.assign(T.en, {crank:'Crank'}); Object.assign(T.hi, {crank:'क्रैंक'}); Object.assign(T.gu, {crank:'ક્રેંક'});
 MAT['m5-ivory'] = MAT['m5-brown'] = MAT['magnet-white']; USES['m5-ivory'] = USES['m5-brown'] = USES['magnet-white'] + ' m5 heavy round ball catcher';
@@ -1196,6 +1198,9 @@ Object.assign(T.en, {dl_e:'For retailers and distributors', dl_t:'Become a Core-
 Object.assign(T.hi, {dl_e:'रिटेलर और डिस्ट्रीब्यूटर के लिए', dl_t:'Core-9 के डीलर बनें', dl_p:'हम Core-9 को पूरे भारत की हार्डवेयर दुकानों तक ले जा रहे हैं। अपना शहर और दुकान का नाम भेजें, हम डीलर भाव के साथ जवाब देंगे।', dl_b:'डीलरशिप के लिए पूछें'});
 Object.assign(T.gu, {dl_e:'રિટેલર અને ડિસ્ટ્રિબ્યુટર માટે', dl_t:'Core-9 ના ડીલર બનો', dl_p:'અમે Core-9 ને આખા ભારતની હાર્ડવેર દુકાનો સુધી લઈ જઈ રહ્યા છીએ. તમારું શહેર અને દુકાનનું નામ મોકલો, અમે ડીલર ભાવ સાથે જવાબ આપીશું.', dl_b:'ડીલરશિપ માટે પૂછો'});
 // each job lists everything that work needs, door magnets and catchers included
+Object.assign(T.en, {min_more:(m, x) => `Minimum order ${m}. Add ${x} more.`, freedel:'Free delivery on every order', minord:'Minimum order ₹1,999'});
+Object.assign(T.hi, {min_more:(m, x) => `कम से कम ऑर्डर ${m}। ${x} और जोड़ें।`, freedel:'हर ऑर्डर पर डिलीवरी फ्री', minord:'कम से कम ऑर्डर ₹1,999'});
+Object.assign(T.gu, {min_more:(m, x) => `ઓછામાં ઓછો ઓર્ડર ${m}. ${x} વધુ ઉમેરો.`, freedel:'દરેક ઓર્ડર પર ડિલિવરી ફ્રી', minord:'ઓછામાં ઓછો ઓર્ડર ₹1,999'});
 const JOBS = [["kitchen", ["lhinge", "magnet-white"]], ["wardrobe", ["lhinge", "magnet-white", "magnet-ivory"]], ["door", ["m5-ivory", "m5-brown"]], ["ply", ["core9-csk", "magnet-white"]], ["metal", ["core9-pan"]]];
 Object.assign(T.en, {j_stop:'Door stopper'}); Object.assign(T.hi, {j_stop:'डोर स्टॉपर'}); Object.assign(T.gu, {j_stop:'ડોર સ્ટોપર'});
 const JICON = {"stop": "M6 3h12v18H6zM14.5 12h1M3 21h18", "kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
@@ -1377,7 +1382,7 @@ $('#mbox').addEventListener('click', e => {
   const sp = e.target.closest('#spin'); if (sp) { const on = sp.getAttribute('aria-pressed') !== 'true'; sp.setAttribute('aria-pressed', on); window.SE3D?.spin(on); return; }
   if (e.target.closest('#resetV')) { window.SE3D?.reset(); return; }
   if (e.target.closest('#pAdd')) { addToCart(cur.id, cur.s, cur.qty); closeAll(); }
-  if (e.target.closest('#pOrder')) { const items = [{id:cur.id, s:cur.s, qty:cur.qty}]; closeAll(); openDetails(items); }
+  if (e.target.closest('#pOrder')) { const items = [{id:cur.id, s:cur.s, qty:cur.qty}], tt = totals(items, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } closeAll(); openDetails(items); }
 });
 $('#mbox').addEventListener('input', e => { if (e.target.id === 'ang') { $('#angOut').textContent = e.target.value + '°'; window.SE3D?.angle(+e.target.value); } });
 $('#mbox').addEventListener('change', e => { if (e.target.id === 'pQty' && cur) { cur.qty = Math.max(1, Math.floor(+e.target.value) || 1); refreshInfo(); } });
@@ -1398,9 +1403,9 @@ function renderCart() {
   $('#sum').innerHTML = cart.length ? `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
     ${tt.disc ? `<div class="r save"><span>${esc(t('discount'))}</span><span>− ${inr(tt.disc)}</span></div>` : ''}
     <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
-    ${tt.ship ? `<div class="muted" style="font-size:16px">${esc(t('more_free')(inr(FREE_SHIP - tt.after)))}</div>` : ''}
+    ${tt.total < MIN_ORDER ? `<div class="minord">${esc(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total)))}</div>` : ''}
     <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>
-    <button class="btn wa" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>` : '';
+    <button class="btn wa${tt.total < MIN_ORDER ? ' low' : ''}" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>` : '';
   document.querySelectorAll('#lines img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
 }
 $('#sum').addEventListener('click', e => {
