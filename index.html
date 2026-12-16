@@ -1740,7 +1740,7 @@ const brushed = (() => {
 // real hardware is satin, not mirror: higher roughness keeps highlights soft and stops the metal blowing out to white
 const FIN = {stainless:[0xb9bcc0,.4,1], satin:[0xb4b7bb,.5,1], nickel:[0xcbc5b9,.36,1], chrome:[0xe4e7ea,.16,1], zinc:[0xb7c0c9,.46,1], brass:[0xb98f4c,.4,1], black:[0x1b1c1f,.5,.6]};
 const MATS = {}, DARKS = {};
-const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, anisotropy:f === 'satin' ? .6 : 0, clearcoat:f === 'black' ? .2 : f === 'chrome' ? .3 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
+const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, anisotropy:0, clearcoat:f === 'black' ? .2 : f === 'chrome' ? .3 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
 // darker, duller copy for recesses and cavities, where little light reaches
 const cavity = f => DARKS[f] || (DARKS[f] = new THREE.MeshPhysicalMaterial({color:new THREE.Color(FIN[f][0]).multiplyScalar(.42), roughness:Math.min(1, FIN[f][1] + .25), metalness:FIN[f][2], side:THREE.DoubleSide}));
 const dark = new THREE.MeshStandardMaterial({color:0x060708, roughness:.75, metalness:.4});
@@ -2214,14 +2214,14 @@ function hero() {
       let sh = 0;
       for (let a = -.62; a <= .621; a += .124) {
         pose(a); q3.copy(n.sp.position).applyMatrix4(root.matrixWorld).project(cam); const lx = (q3.x * .5 + .5) * W, ly = (-q3.y * .5 + .5) * H, t0 = top ? ly : ly - n.h, t1 = t0 + n.h;
-        for (const m of names) if (top || m === n) for (const q of m.p) { q3.copy(q).applyMatrix4(root.matrixWorld).project(cam); const px = (q3.x * .5 + .5) * W, py = (-q3.y * .5 + .5) * H; if (px > lx - 4 && px < lx + n.w + 4) { if (top) { if (py > t0 - pad && py < t1) sh = Math.max(sh, py + pad - t0); } else if (py < t1 + pad && py > t0) sh = Math.max(sh, t1 + pad - py); } }
+        { const m = n; for (const q of m.p) { q3.copy(q).applyMatrix4(root.matrixWorld).project(cam); const px = (q3.x * .5 + .5) * W, py = (-q3.y * .5 + .5) * H; if (px > lx - 4 && px < lx + n.w + 4) { if (top) { if (py > t0 + n.h * .2 - pad * .6 && py < t1) sh = Math.max(sh, py + pad * .6 - t0 - n.h * .2); } else if (py < t1 + pad && py > t0) sh = Math.max(sh, t1 + pad - py); } } }
       }
       pose(0); return sh;
     };
     names.forEach((n, k) => {
       const s = n.s; let x, y, z;
       if (k === 1) {   // screws: from the head, just under them
-        x = n.x0; z = n.z0; y = -1e9; for (let i = 0; i < s.length; i += 3) if (s[i] < x + n.w + 6 && s[i + 1] > y) y = s[i + 1]; y += pad; put(n, x, y, z, true); for (let i = 0; i < 2; i++) { const sh = clear(n, true); if (sh > .5) { y += sh; put(n, x, y, z, true); } }
+        if (n.sp.parent !== S.scene) S.scene.add(n.sp);   // this one is set afresh every frame, see screwName
       } else {   // hinge and magnet: from the top left corner, reading to the right, just above
         let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 3) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
         x = s[c]; z = s[c + 2]; y = 1e9; for (let i = 0; i < s.length; i += 3) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad;
@@ -2233,7 +2233,18 @@ function hero() {
       }
     });
     root.rotation.set(keep[0], keep[1], 0); root.position.y = keep[2]; root.updateMatrixWorld(true);
+    screwName();
   }
+  // the screws' name: starts at the screw head and stays the same small step under the screws at every angle. Only the screws' own points are followed, inside the picture, so it costs next to nothing
+  function screwName() {
+    const n = names[1]; if (!n.sp || !n.s || W < 2) return; const s = n.s; let x0 = 1e9, y = -1e9, z = 0;
+    for (let i = 0, j = 0; i < n.p.length; i++, j += 3) { v.copy(n.p[i]).applyMatrix4(root.matrixWorld).project(cam); const x = (v.x * .5 + .5) * W; s[j] = x; s[j + 1] = (-v.y * .5 + .5) * H; s[j + 2] = v.z; if (x < x0) x0 = x; }
+    for (let j = 0; j < s.length; j += 3) if (s[j] < x0 + n.w + 5 && s[j + 1] > y) { y = s[j + 1]; z = s[j + 2]; }
+    y += (wide ? 6 : 3) - n.h * .2;
+    v.set(x0 / W * 2 - 1, -(y / H * 2 - 1), z).unproject(cam); const d = -q4.copy(v).applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
+    n.sp.center.set(0, 1); n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(v);
+  }
+  const q4 = new THREE.Vector3();
   names.forEach(n => new MutationObserver(setNames).observe(n.el, {childList:true, characterData:true, subtree:true}));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { names.forEach(n => n.txt = ''); setNames(); });
   new ResizeObserver(size).observe(box); size();
@@ -2248,6 +2259,7 @@ function hero() {
       tx += (mx - tx) * .05; ty += (my - ty) * .05;
       root.rotation.y = tx * .2 + (reduce ? 0 : Math.sin(t * .42) * .42); root.rotation.x = ty * .06;   // a slow sway around the best angle, never the back
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
+      root.updateMatrixWorld(true); screwName();
       r.render(S.scene, cam);
       requestAnimationFrame(step);
     };
