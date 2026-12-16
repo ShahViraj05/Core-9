@@ -2184,7 +2184,7 @@ function hero() {
     if (running) return; running = true;
     const step = () => {
       if (!vis) { running = false; return; }
-      const t = clock.getElapsedTime(); if (!reduce) mg.tick(t);
+      const t = clock.getElapsedTime(); if (!reduce) { mg.tick(t); lh.setAngle(55 + 45 * Math.sin(t * 1.1)); }   // the hinge's strip swings between folded and just past upright, clear of the magnet
       tx += (mx - tx) * .05; ty += (my - ty) * .05;
       root.rotation.y = tx * .28 + (reduce ? 0 : t * .45); root.rotation.x = ty * .1;
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
