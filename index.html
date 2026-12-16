@@ -2165,7 +2165,7 @@ function hero() {
   const sc = screw({len:50, gauge:10, head:'csk'}); lay(sc.obj, [.94, -.045, .33], [-36, 4.6, 30]);
   const pan = screw({len:38, gauge:8, head:'pan'}); lay(pan.obj, [.94, -.03, .33], [-24, 4.2, 48]);
   const lh = lhinge({H:100, w:19, ck:19, angle:90}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}, tip = new THREE.Group(); tip.rotation.set(1.0, 0, .1); tip.add(lh.obj); hi.obj.add(tip, hi.anchor); hi.obj.rotation.y = -.45; hi.obj.position.set(-4, 52, -12);   // the hinge is lifted and tipped toward the viewer; screws and magnet rest on the floor in front
-  const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.setGap(7); mg.obj.rotation.z = -.5; mgG.add(mg.obj); mgG.rotation.y = -.5; mgG.position.set(60, 20, 14);   // slanted: one end on the floor, the end nearer the hinge raised about 30 degrees
+  const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.setGap(7); mg.obj.rotation.z = .42; mgG.add(mg.obj); mgG.rotation.y = 1.12; mgG.position.set(64, 18.2, 30);   // echoes the hinge: same direction, near end on the floor, far end raised about 24 degrees, clear of the hinge
   comp.add(sc.obj, hi.obj, pan.obj, mgG);
   const w = place(comp, [0, -.25, 0], S, .08);
   const root = new THREE.Group(); root.add(w); S.scene.add(root);
