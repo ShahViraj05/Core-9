@@ -2174,7 +2174,7 @@ function hero() {
   // small gold name under each product: a few hundred points of each shape are followed on screen, so the name stays just clear of it through the sway
   root.updateMatrixWorld(true);
   const pts = objs => { const out = [], p = new THREE.Vector3(); for (const o of objs) o.traverse(m => { if (!m.isMesh) return; const a = m.geometry.attributes.position, st = Math.max(1, Math.floor(a.count / 90)); for (let i = 0; i < a.count; i += st) out.push(root.worldToLocal(p.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld)).clone()); }); return out; };
-  const names = [[pts([hi.obj]), -1], [pts([sc.obj, pan.obj]), 1], [pts([mgG]), 1]].map(([p, side], i) => ({p, side, el:box.querySelectorAll('.hl')[i]}));
+  const names = [[pts([hi.obj]), -1], [pts([sc.obj, pan.obj]), 1], [pts([mgG]), -1]].map(([p, side], i) => ({p, side, el:box.querySelectorAll('.hl')[i]}));
   const tags = [[sc.anchor, document.getElementById('tag0'), hi.obj], [hi.anchor, document.getElementById('tag1'), null]];
   const ray = new THREE.Raycaster(), dirV = new THREE.Vector3(); let fr = 0;
   let vis = true, W = 1, H = 1, mx = 0, my = 0, tx = 0, ty = 0, wide = true;
@@ -2182,22 +2182,30 @@ function hero() {
     W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false);
     wide = innerWidth > 860;
     frame(cam, W / H, [0, .38, 1], wide ? .74 : .76);
-    setNames();
   };
-  // the three names stay still: one centred over the hinge, two on one line under the picture. They are set outside the whole sway, so no product ever passes behind them
-  function setNames() {
-    const ry = root.rotation.y, rx = root.rotation.x; let top = 1e9, bot = -1e9; cam.updateMatrixWorld();
-    for (let a = -.64; a <= .641; a += .08) for (const b of [-.06, 0, .06]) {
-      root.rotation.set(b, a, 0); root.updateMatrixWorld(true);
-      for (const n of names) { let x0 = 1e9, x1 = -1e9; for (const q of n.p) { v.copy(q).applyMatrix4(root.matrixWorld).project(cam); const y = (-v.y * .5 + .5) * H; if (y < top) top = y; if (y > bot) bot = y; if (Math.abs(a) < .01 && !b) { const x = (v.x * .5 + .5) * W; if (x < x0) x0 = x; if (x > x1) x1 = x; } } if (Math.abs(a) < .01 && !b) n.cx = (x0 + x1) / 2; }
-    }
-    root.rotation.set(rx, ry, 0); root.updateMatrixWorld(true);
-    const pad = wide ? 16 : 9, edge = wide ? 4 : 18, X = names.map(n => Math.max(4, Math.min(W - n.el.offsetWidth - edge, n.cx - n.el.offsetWidth / 2)));
-    X[1] = Math.min(X[1], X[2] - names[1].el.offsetWidth - 16);
-    names.forEach((n, i) => { const y = n.side > 0 ? Math.min(H - n.el.offsetHeight - 2, bot + pad) : Math.max(2, top - pad - n.el.offsetHeight); n.el.style.transform = `translate(${Math.round(X[i])}px,${Math.round(y)}px)`; n.el.classList.add('on'); });
-  }
+  // each name is pinned to its own product and moves exactly with it: the hinge's and the magnet's start at their top left corner, the screws' starts at the screw head, a little below
   const v = new THREE.Vector3();
-  names.forEach(n => new ResizeObserver(() => W > 1 && setNames()).observe(n.el));
+  function setNames() {
+    for (const n of names) {
+      let x0 = 1e9, y0 = 1e9, y1 = -1e9; const s = n.s || (n.s = new Float32Array(n.p.length * 2));
+      for (let i = 0; i < n.p.length; i++) { v.copy(n.p[i]).applyMatrix4(root.matrixWorld).project(cam); const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; s[i * 2] = x; s[i * 2 + 1] = y; if (x < x0) x0 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      n.x0 = x0; n.y0 = y0; n.y1 = y1;
+      if (!n.w || fr % 90 === 1) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; }
+    }
+    const pad = wide ? 9 : 5;
+    names.forEach((n, k) => {
+      const s = n.s; let x, y;
+      if (n.side > 0 && k === 1) {   // screws: from the head, just under them
+        x = n.x0; y = -1e9; for (let i = 0; i < s.length; i += 2) if (s[i] < x + n.w + 6 && s[i + 1] > y) y = s[i + 1]; y += pad;
+      } else {   // hinge and magnet: from the top left corner, reading to the right, just above
+        let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 2) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
+        x = s[c]; y = 1e9; for (let i = 0; i < s.length; i += 2) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad + n.h;
+        if (k === 2) { const h = names[0].s; for (let i = 0; i < h.length; i += 2) if (h[i + 1] > y - 6 && h[i + 1] < y + n.h + 6 && h[i] + 8 > x && h[i] < x + n.w) x = h[i] + 8; }   // never onto the hinge beside it
+      }
+      x = Math.min(x, W - n.w - 4);   // stays inside the picture
+      n.x = x; n.y = y; n.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; n.el.classList.add('on');
+    });
+  }
   new ResizeObserver(size).observe(box); size();
   new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(box);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive:true});
@@ -2211,7 +2219,7 @@ function hero() {
       root.rotation.y = tx * .2 + (reduce ? 0 : Math.sin(t * .42) * .42); root.rotation.x = ty * .06;   // a slow sway around the best angle, never the back
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
       r.render(S.scene, cam);
-      fr++;
+      fr++; setNames();
       for (const tg of tags) {
         const [a, el, occ] = tg;
         a.getWorldPosition(v);
