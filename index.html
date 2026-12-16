@@ -202,6 +202,36 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
 .qline .qty button{width:40px;height:40px;font-size:20px}.qline .qty input{width:44px;font-size:17px}
 .qline .rm{width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);font-size:15px;color:#555}
 @media(max-width:860px){.qform{grid-template-columns:1fr 1fr}.qform label:first-child{grid-column:1/-1}.qform .btn{grid-column:1/-1}.qline{grid-template-columns:minmax(0,1fr) auto auto;font-size:15.5px}.qline .am{display:none}}
+.qo2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.qtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.qtabs::-webkit-scrollbar{display:none}.qtabs[hidden]{display:none}
+.qtabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:#d9d6d2;font-weight:700;font-size:15px;white-space:nowrap}
+.qtabs button[aria-pressed=true]{background:#e6c983;border-color:#e6c983;color:#1b1a18}
+.qtabs.sm{margin-top:10px}.qtabs.sm button{min-height:36px;padding:0 13px;font-size:14px}
+.qrows{margin-top:12px;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px 8px 16px;border-top:1px solid var(--line)}.qr:first-child{border-top:0}.qr.has{background:#fbf6ea}
+.qr b{display:block;font-size:16.5px;font-weight:800}.qr small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.qr .pz{font-weight:800;font-variant-numeric:tabular-nums;text-align:end;font-size:16px}
+.qr .qty button{width:40px;height:40px;font-size:20px}.qr .qty button[disabled]{opacity:.35}.qr .qty input{width:46px;font-size:17px}
+.qsum{background:#fff;color:var(--ink);border-radius:16px;padding:16px 16px 18px;position:sticky;top:78px}
+.qsum h3{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;margin-bottom:4px}.qsum h3 small{font-size:13px;color:var(--mute);font-weight:700}
+.qlist{max-height:320px;overflow-y:auto}
+.ql{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ql b{display:block;font-size:15px;font-weight:800}.ql small{color:var(--mute);font-size:13px;font-weight:600}.ql .am{font-weight:800;font-variant-numeric:tabular-nums}
+.ql .qx{width:34px;height:34px;border-radius:50%;border:0;background:var(--pearl);color:#666;font-size:13px;display:grid;place-items:center;padding:0}
+.qempty{color:var(--mute);font-size:15px;margin:6px 0 2px}
+.mbar{margin-top:12px}.mtrack{height:8px;border-radius:99px;background:#e8e6e1;overflow:hidden}.mtrack div{height:100%;border-radius:99px;background:#b8893b;transition:width .3s}.mbar.ok .mtrack div{background:#11864a}
+.mmsg{display:block;margin-top:6px;font-size:14px;font-weight:700;color:#8a5f1c}.mbar.ok .mmsg{color:#11864a}
+.qtot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}.qtot small{color:var(--mute);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}.qtot b{font-size:28px;font-weight:800}
+.qfree{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.qsum .btn{width:100%;margin-top:12px;min-height:52px;background:#1b1a18;color:#fff}.qsum .btn[disabled]{opacity:.4}
+#sum .mbar{margin:6px 0 4px}
+.dform{display:grid;gap:12px;margin-top:18px;max-width:480px}
+.dform label,.dform .lb{display:grid;gap:6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b8b5b1}
+.dform input,.dform select{height:48px;border-radius:10px;border:0;background:#fff;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;padding:0 12px;width:100%;text-transform:none;letter-spacing:0}
+.dpills{display:flex;flex-wrap:wrap;gap:8px}.dpills button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:none;color:#e3e0dc;font-weight:700;font-size:14.5px}
+.dpills button[aria-pressed=true]{background:#e6c983;border-color:#e6c983;color:#1b1a18}
+.dform .btn.off{opacity:.5}.dform .btn{justify-self:start}
+@media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:15px}.qr .qty button{width:38px}.qr .qty input{width:40px}}
 .qbar[hidden]{display:none}
 .qbar{position:static;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:18px;background:#151413;border:1px solid #44413d;z-index:3}
 .qbar .qs{font-size:17px;font-weight:600;color:#dfe2e6}.qbar .qs b{font-size:24px;color:#fff;margin-inline-start:8px}
@@ -226,9 +256,7 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
   <div class="wrap">
     <div id="again"></div>
     <div class="sh"><div><span class="eyebrow">Core-9</span><h2 data-t="qo_title">Quick Order</h2></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
-    <div class="qform" id="qoF"></div>
-    <div class="qsel" id="qoL" hidden></div>
-    <div class="qbar" id="qoB"></div>
+    <div class="qo2"><div><div class="qtabs" id="qoP"></div><div class="qtabs sm" id="qoG"></div><div class="qrows" id="qoR"></div></div><aside class="qsum" id="qoS" aria-live="polite"></aside></div>
   </div>
 </section>
 
@@ -399,7 +427,7 @@ select.field{font-weight:600}
       <p class="bulkp" data-t="bulk_sub">Need many boxes for a site or a shop? Send us your list. We will reply with the best price.</p>
       <a class="btn wa" id="bulkLink" href="#" target="_blank" rel="noopener"><svg width="24" height="24"><use href="#i-wa"/></svg><span data-t="bulk_btn">Ask bulk price on WhatsApp</span></a>
       <div class="dlr"><span class="eyebrow" data-t="dl_e">For retailers and distributors</span><h2 data-t="dl_t">Become a Core-9 dealer</h2><p class="bulkp" data-t="dl_p">We are taking Core-9 to hardware shops across India. Send us your city and shop name and we will reply with dealer prices.</p>
-      <a class="btn wa" id="dealerLink" href="#" target="_blank" rel="noopener"><svg width="24" height="24"><use href="#i-wa"/></svg><span data-t="dl_b">Ask for dealership</span></a></div>
+      <div class="dform" id="dlrF"></div></div>
     </div>
     <div>
       <h2 data-t="how_title">How to order</h2>
@@ -894,7 +922,8 @@ const CORE9 = [
  [19,12,200,302,324],[25,12,200,320,346],[32,12,200,345,379],[38,12,100,381,421],[50,12,100,447,491],[60,12,100,828,910],[75,12,100,1340,1474],[100,12,50,2010,2211],[125,12,50,3015,3316],[150,12,50,3980,4378],
  [125,14,50,3205,3525],[150,14,50,4052,4457]
 ];
-const scr = (len, gauge, p, box) => ({s:`${len} × ${gauge}`, g:`No. ${gauge}`, len, gauge, p, box, alias:`${len}x${gauge} ${len}*${gauge} ${gauge}x${len} ${len}mm`});
+// p is what one ordering unit costs. Screws are sold by the full box: the list rate is per 100 pieces, so a box of 300 at 165 per 100 costs 495
+const scr = (len, gauge, rate, box) => ({s:`${len} × ${gauge}`, g:`No. ${gauge}`, len, gauge, rate, p:box ? Math.round(rate * box) / 100 : rate, box, alias:`${len}x${gauge} ${len}*${gauge} ${gauge}x${len} ${len}mm`});
 const SS = {en:'304 stainless steel', hi:'304 स्टेनलेस स्टील', gu:'304 સ્ટેનલેસ સ્ટીલ'};
 const core9 = (id, head, col, n, d) => ({id, c:'screws', real:true, grouped:true, n, sub:SS, fin:'Stainless steel', u:'Pack of 100',
   model:{type:'screw', head, fin:'stainless'}, pose:head === 'csk' ? {len:38, gauge:8} : {len:25, gauge:8}, d,
@@ -942,7 +971,8 @@ const minP = p => Math.min(...p.v.map(v => v.p));
 const $ = s => document.querySelector(s);
 const inr = n => '₹' + (Math.abs(n % 1) > 1e-9 ? (Math.round(n * 100) / 100).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}) : Math.round(n).toLocaleString('en-IN'));
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const unit = p => UNITS[p.u][LI()];
+const unit = (p, v) => v && v.box ? t('boxof')(v.box.toLocaleString('en-IN')) : UNITS[p.u][LI()];
+const unitEn = (p, v) => v && v.box ? `Box of ${v.box.toLocaleString('en-IN')}` : p.u;
 const fin = f => FINS[f][LI()];
 
 // ---------- images from the 3D studio ----------
@@ -960,9 +990,9 @@ const imgTag = (key, i, cls, alt) => IMG[key]?.[i] ? `<img class="${cls} ok${i =
 // ---------- state ----------
 const st = {cat:'', q:'', size:'', fin:''};
 let cart = [], cust = {};
-try { cart = JSON.parse(localStorage.getItem('se-cart3')) || []; cust = JSON.parse(localStorage.getItem('se-cust')) || {}; } catch (e) {}
+try { cart = JSON.parse(localStorage.getItem('se-cart4')) || []; cust = JSON.parse(localStorage.getItem('se-cust')) || {}; } catch (e) {}
 cart = cart.filter(l => byId[l.id]?.v.some(v => v.s === l.s));
-const saveCart = () => { try { localStorage.setItem('se-cart3', JSON.stringify(cart)); } catch (e) {} };
+const saveCart = () => { try { localStorage.setItem('se-cart4', JSON.stringify(cart)); } catch (e) {} };
 const tier = q => 0;   // no automatic discounts: bulk prices are quoted on WhatsApp
 const norm = s => s.toLowerCase().replace(/[×*]/g, 'x');
 
@@ -1002,7 +1032,7 @@ function renderDetails() {
     <label>${esc(t('mobile'))} *<input id="fMob" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98XXXXXXXX" value="${esc(cust.mobile || '')}"></label>
     <label>${esc(t('shop_opt'))}<input id="fShop" autocomplete="organization" value="${esc(cust.shop || '')}"></label>
     <div><span class="lbl">${esc(t('how_get'))}</span><div class="seg2"><button type="button" data-mode="D" aria-pressed="${cust.mode !== 'P'}"><svg width="24" height="24"><use href="#i-truck"/></svg>${esc(t('delivery_opt'))}</button><button type="button" data-mode="P" aria-pressed="${cust.mode === 'P'}"><svg width="24" height="24"><use href="#i-shop"/></svg>${esc(t('pickup_opt'))}</button></div></div>
-    ${cust.mode === 'P' ? `<div class="note">${esc(t('pickup_at'))}: ${PICKUP_AT}</div>` : `<label>${esc(t('address_opt'))}<textarea id="fAddr" rows="2" autocomplete="street-address">${esc(cust.addr || '')}</textarea></label>`}
+    ${cust.mode === 'P' ? `<div class="note">${esc(t('pickup_at'))}: ${PICKUP_AT}</div>` : `<label>${esc(t('address_opt'))}<textarea id="fAddr" rows="2" autocomplete="street-address">${esc(cust.addr || '')}</textarea><small style="font-weight:500;color:var(--mute);font-size:14px;text-transform:none;letter-spacing:0">${esc(t('addr_note'))}</small></label>`}
     <div><span class="lbl">${esc(t('when'))}</span><div class="seg2 three"><button type="button" data-when="soon" aria-pressed="${cust.when === 'soon'}">${esc(t('asap'))}</button><button type="button" data-when="tomorrow" aria-pressed="${cust.when === 'tomorrow'}">${esc(t('tomorrow'))}</button><button type="button" data-when="date" aria-pressed="${cust.when === 'date'}">${esc(t('pick_date'))}</button></div>
     ${cust.when === 'date' ? `<div class="det" style="padding:8px 0 0"><input type="date" id="fDate" min="${localDay()}" value="${esc(cust.date || '')}" aria-label="${esc(t('pick_date'))}"></div>` : ''}</div>
     <div class="err" id="fErr" role="alert"></div>
@@ -1049,17 +1079,17 @@ function dec(str) {
   return JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)));
 }
 function orderPayload(items, id) {
-  return {v:2, i:id, t:Date.now(), n:cust.name || '', m:cleanMob(cust.mobile), s:cust.shop || '', a:cust.mode === 'P' ? '' : (cust.addr || ''), d:cust.mode === 'P' ? 'P' : 'D', w:whenText(), l:L,
+  return {v:3, i:id, t:Date.now(), n:cust.name || '', m:cleanMob(cust.mobile), s:cust.shop || '', a:cust.mode === 'P' ? '' : (cust.addr || ''), d:cust.mode === 'P' ? 'P' : 'D', w:whenText(), l:L,
     it:items.map(l => { const p = byId[l.id], vi = p.v.findIndex(x => x.s === l.s); return [p.id, l.s, l.qty, p.v[vi].p]; })};
 }
 function orderText(items, id) {
   const tt = totals(items, cust.mode), pl = orderPayload(items, id), m = pl.m;
-  const lines = items.map((l, k) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty); return `${k + 1}. ${p.n.en} ${l.s}\n    ${l.qty} × ${inr(v.p)} (${p.u})${d ? ` −${d * 100}%` : ''} = *${inr(v.p * l.qty * (1 - d))}*`; });
-  return [`*CORE-9 · NEW ORDER*`, `Bill no: *${id}*`, new Date().toLocaleString('en-IN', {day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'}), '',
+  const lines = items.map((l, k) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty); return `${k + 1}. ${p.n.en} ${l.s}\n    ${l.qty} × ${inr(v.p)} (${unitEn(p, v)})${d ? ` −${d * 100}%` : ''} = *${inr(v.p * l.qty * (1 - d))}*`; });
+  return [`*CORE-9 · ORDER REQUEST*`, `Order no: *${id}*`, new Date().toLocaleString('en-IN', {day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'}), '',
     `*Customer:* ${pl.n}`, `*Mobile:* +91 ${m.slice(0, 5)} ${m.slice(5)}`, pl.s ? `*Shop:* ${pl.s}` : null,
     pl.d === 'P' ? `*Pickup from shop*` : `*Home delivery*${pl.a ? `\n*Address:* ${pl.a}` : ''}`, `*When:* ${pl.w}`, '',
     `*Items*`, ...lines, '', tt.disc ? `Bulk discount: −${inr(tt.disc)}` : null, `Delivery: ${tt.ship ? inr(tt.ship) : 'Free'}`, `*TOTAL: ${inr(tt.total)}*`, '',
-    `Bill (for shop): ${SITE_URL}#bill-${enc(pl)}`].filter(x => x !== null).join('\n');
+    `Shah Enterprises will confirm this order on WhatsApp.`, '', `Order sheet (for shop): ${SITE_URL}#bill-${enc(pl)}`].filter(x => x !== null).join('\n');
 }
 let sentFrom = null;
 document.addEventListener('click', e => {
@@ -1076,7 +1106,7 @@ document.addEventListener('click', e => {
     $('#fErr').textContent = t(bad[1]); $('#' + bad[0])?.focus(); return;
   }
   const id = a.dataset.order, href = a.href; sentFrom = buyNow ? 'item' : 'cart';
-  try { localStorage.setItem('se-last', JSON.stringify({t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])})); } catch (x) {}
+  try { localStorage.setItem('se-last2', JSON.stringify({t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])})); } catch (x) {}
   renderAgain();
   setTimeout(() => showSent(id, href), 300);
 });
@@ -1101,7 +1131,7 @@ function applyLang() {
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('#bars').innerHTML = `<h3>${esc(t('bars'))}</h3>` + Object.entries(GD).map(([g, d]) => `<div class="bar"><span>No. ${g}</span><span><i style="width:${(d / 6.3 * 100).toFixed(0)}%"></i></span><b>${d.toFixed(1)} mm</b></div>`).join('');
-  render(); renderFinder(); renderQO(); renderAgain(); calc(); renderCart();
+  render(); renderFinder(); renderQO(); renderAgain(); renderDealer(); calc(); renderCart();
   if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
 }
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
@@ -1148,11 +1178,11 @@ function card(p) {
   return `<article class="card">
     <button class="ph" data-open="${p.id}" aria-label="${esc(tr(p.n))}, 3D">${imgTag(p.id, 0, 'a', tr(p.n))}${imgTag(p.id, 1, 'b', '')}${p.v.length > 1 ? `<span class="badge gold">${p.v.length + ' ' + esc(t('sizes'))}</span>` : ''}<span class="v3d"><svg width="16" height="16"><use href="#i-touch"/></svg>3D</span></button>
     <div class="cb"><h3><button data-open="${p.id}">${esc(tr(p.n))}</button></h3><span class="m">${esc(tr(p.sub))}</span>
-      <div class="pr"><span class="price">${inr(pick.p)}</span><span class="unit">/ ${esc(unit(p))}</span></div>
+      <div class="pr"><span class="price">${inr(pick.p)}</span><span class="unit">/ ${esc(unit(p, pick))}</span></div>
       <div class="cadd"><select class="csel" data-for="${p.id}" aria-label="${esc(t('pick_size'))}">${p.v.map(v => `<option value="${esc(v.s)}" ${v === pick ? 'selected' : ''}>${esc(v.s)} · ${inr(v.p)}</option>`).join('')}</select><div class="qty"><button data-cardq="-1" aria-label="Less">−</button><input class="cq" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity"><button data-cardq="1" aria-label="More">+</button></div><button class="btn" data-add="${p.id}" aria-label="${esc(t('add'))}"><svg width="22" height="22"><use href="#i-cart"/></svg><span class="lb">${esc(t('add'))}</span></button></div>
     </div></article>`;
 }
-$('#grid').addEventListener('change', e => { const sel = e.target.closest('.csel'); if (!sel) return; const p = byId[sel.dataset.for], v = p.v.find(x => x.s === sel.value); if (v) sel.closest('.cb').querySelector('.pr .price').textContent = inr(v.p); });
+$('#grid').addEventListener('change', e => { const sel = e.target.closest('.csel'); if (!sel) return; const p = byId[sel.dataset.for], v = p.v.find(x => x.s === sel.value); if (v) { const pr = sel.closest('.cb').querySelector('.pr'); pr.querySelector('.price').textContent = inr(v.p); pr.querySelector('.unit').textContent = '/ ' + unit(p, v); } });
 // ---------- product finder: pick the job, see the right product ----------
 Object.assign(T.en, {"hero_sub": "Behind every great finish.", "f1": "Years of Expertise", "f2": "Retail Partners", "f3": "Quality Checked", "f4": "Order delivery", "story_title": "Why Core-9?", "story_sub": "A family name behind every box.", "story_p": "We are a family hardware business in Mumbai. For over 35 years, shops and carpenters have bought from us on trust. Core-9 is our own brand. Core is the part inside that must be right. 9 is a number our family holds dear, so we put it only on what we are proud of.", "prom_title": "The Core-9 Standard", "p1": "True size", "p2": "Full count in the box", "p3": "Clean, sharp thread", "p4": "Head does not slip", "p5": "Fights rust", "p6": "Smooth hinge movement", "p7": "Even finish", "p8": "Strong packing", "p9": "Fair price, same for all", "material": "Made of"});
 Object.assign(T.hi, {"hero_sub": "हर उत्कृष्ट कारीगरी के पीछे।", "f1": "साल का अनुभव", "f2": "रिटेल पार्टनर", "f3": "क्वालिटी चेक", "f4": "ऑर्डर डिलीवरी", "story_title": "Core-9 क्यों?", "story_sub": "हर डिब्बे के पीछे एक परिवार का नाम।", "story_p": "हम मुंबई का एक पारिवारिक हार्डवेयर व्यापार हैं। 35 साल से ज़्यादा समय से दुकानदार और कारीगर हमसे भरोसे पर माल लेते हैं। Core-9 हमारा अपना ब्रांड है। Core यानी अंदर का वह हिस्सा जो सही होना ही चाहिए। 9 हमारे परिवार का प्रिय अंक है, इसलिए हम इसे उसी चीज़ पर लगाते हैं जिस पर हमें गर्व है।", "prom_title": "Core-9 स्टैंडर्ड", "p1": "सही नाप", "p2": "डिब्बे में पूरी गिनती", "p3": "साफ़, तेज़ चूड़ी", "p4": "हेड फिसलता नहीं", "p5": "जंग से बचाव", "p6": "कब्ज़ा आराम से चलता है", "p7": "एक जैसी फिनिश", "p8": "मज़बूत पैकिंग", "p9": "सही दाम, सबके लिए एक", "material": "किससे बना"});
@@ -1212,7 +1242,7 @@ let jobSel = '';
 const FIT = {};   // no fixing-screw suggestion until the right screw for the L hinge and the catchers is confirmed
 function fitHTML(job) {
   const f = FIT[job], p = f && byId[f[0]], v = p?.v.find(x => x.s === f[1]); if (!v) return '';
-  return `<h3 style="margin-top:16px">${esc(t('fit_t'))}</h3><div class="srow"><div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))} · ${esc(v.s)}</b><span>${esc(t('fit_d'))}</span><a class="btn" href="#p-${p.id}~${encodeURIComponent(v.s)}">${esc(v.s)} · ${inr(v.p)} / ${esc(unit(p))}</a></div></div></div>`;
+  return `<h3 style="margin-top:16px">${esc(t('fit_t'))}</h3><div class="srow"><div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))} · ${esc(v.s)}</b><span>${esc(t('fit_d'))}</span><a class="btn" href="#p-${p.id}~${encodeURIComponent(v.s)}">${esc(v.s)} · ${inr(v.p)} / ${esc(unit(p, v))}</a></div></div></div>`;
 }
 // fixing screw for each hinge: cup hinges take 3.5 × 16 mm (No. 6 × 5/8 in); butt hinges No. 8 × 1 1/4 in for 3 in and No. 10 × 1 1/4 in for 4 in; piano hinges No. 4
 const BUTT = {'3 inch':'32 × 8', '4 inch':'32 × 10', '5 inch':'38 × 10'};
@@ -1226,43 +1256,77 @@ function renderFinder() {
   box.querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
 }
 $('#jobs').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; jobSel = jobSel === b.dataset.job ? '' : b.dataset.job; renderFinder(); if (jobSel) $('#sugg').scrollIntoView({block:'nearest'}); });
-const QO = {pid:'core9-csk', s:'', n:1, q:{}};
-const qoKey = (id, s) => id + '|' + s;
+Object.assign(T.en, {boxof:n => `box of ${n}`, per100:r => `${r} per 100 pcs`, qo_sub:'Pick a product and set the quantities. Your order builds as you go.', qo_order:'Your order', qo_items:n => n === 1 ? '1 item' : `${n} items`, qo_empty:'Set a quantity and your order builds here.', qo_review:'Review order', min_ok:'Minimum order reached', addr_note:'We will confirm delivery details on WhatsApp.',
+  dl_p:'We are taking Core-9 to hardware shops across India. Tell us about your business and we will reply with dealer prices.', df_type:'Business type', df_r:'Hardware retailer', df_w:'Wholesaler', df_d:'Distributor', df_c:'Contractor', df_name:'Business name', df_name_ph:'Shop or company name', df_city:'City and state', df_city_ph:'e.g. Ahmedabad, Gujarat', df_int:'Product interest', df_all:'All products', df_send:'Send enquiry on WhatsApp'});
+Object.assign(T.hi, {boxof:n => `${n} पीस का बॉक्स`, per100:r => `${r} प्रति 100 पीस`, qo_sub:'प्रोडक्ट चुनें और मात्रा भरें। आपका ऑर्डर साथ-साथ बनता जाता है।', qo_order:'आपका ऑर्डर', qo_items:n => `${n} आइटम`, qo_empty:'मात्रा भरें, आपका ऑर्डर यहाँ बनता जाएगा।', qo_review:'ऑर्डर देखें', min_ok:'न्यूनतम ऑर्डर पूरा हुआ', addr_note:'डिलीवरी की जानकारी हम WhatsApp पर पक्की करेंगे।',
+  dl_p:'हम Core-9 को पूरे भारत की हार्डवेयर दुकानों तक ले जा रहे हैं। अपने व्यापार के बारे में बताएँ, हम डीलर भाव के साथ जवाब देंगे।', df_type:'व्यापार का प्रकार', df_r:'हार्डवेयर रिटेलर', df_w:'होलसेलर', df_d:'डिस्ट्रीब्यूटर', df_c:'कॉन्ट्रैक्टर', df_name:'व्यापार का नाम', df_name_ph:'दुकान या कंपनी का नाम', df_city:'शहर और राज्य', df_city_ph:'जैसे अहमदाबाद, गुजरात', df_int:'किस प्रोडक्ट में रुचि', df_all:'सभी प्रोडक्ट', df_send:'WhatsApp पर पूछताछ भेजें'});
+Object.assign(T.gu, {boxof:n => `${n} પીસનું બોક્સ`, per100:r => `100 પીસના ${r}`, qo_sub:'પ્રોડક્ટ પસંદ કરો અને જથ્થો ભરો. તમારો ઓર્ડર સાથે સાથે બનતો જાય છે.', qo_order:'તમારો ઓર્ડર', qo_items:n => `${n} આઇટમ`, qo_empty:'જથ્થો ભરો, તમારો ઓર્ડર અહીં બનતો જશે.', qo_review:'ઓર્ડર જુઓ', min_ok:'ઓછામાં ઓછો ઓર્ડર પૂરો થયો', addr_note:'ડિલિવરીની વિગતો અમે WhatsApp પર પાકી કરીશું.',
+  dl_p:'અમે Core-9 ને આખા ભારતની હાર્ડવેર દુકાનો સુધી લઈ જઈ રહ્યા છીએ. તમારા વ્યવસાય વિશે જણાવો, અમે ડીલર ભાવ સાથે જવાબ આપીશું.', df_type:'વ્યવસાયનો પ્રકાર', df_r:'હાર્ડવેર રિટેલર', df_w:'હોલસેલર', df_d:'ડિસ્ટ્રિબ્યુટર', df_c:'કોન્ટ્રાક્ટર', df_name:'વ્યવસાયનું નામ', df_name_ph:'દુકાન કે કંપનીનું નામ', df_city:'શહેર અને રાજ્ય', df_city_ph:'દા.ત. અમદાવાદ, ગુજરાત', df_int:'કયા પ્રોડક્ટમાં રસ', df_all:'બધા પ્રોડક્ટ', df_send:'WhatsApp પર પૂછપરછ મોકલો'});
+// ---------- Quick Order: one order, built straight in the cart ----------
+// every plus and minus here changes the cart itself. There is no second list to transfer and nothing is lost on reload
+const QO = {tab:'core9-csk', g:{}};
+const QTABS = [['core9-csk', ['core9-csk']], ['core9-pan', ['core9-pan']], ['lhinge', ['lhinge']], ['stoppers', ['magnet-white', 'magnet-ivory', 'm5-ivory', 'm5-brown']]];
+const qtyOf = (id, s) => cart.find(x => x.id === id && x.s === s)?.qty || 0;
+function setQty(id, s, q) {
+  q = Math.max(0, Math.min(9999, Math.floor(+q) || 0)); const i = cart.findIndex(x => x.id === id && x.s === s);
+  if (!byId[id]?.v.some(x => x.s === s)) return;
+  if (!q) { if (i >= 0) cart.splice(i, 1); } else if (i >= 0) cart[i].qty = q; else cart.push({id, s, qty:q});
+  saveCart(); renderCart();
+}
+function minBar(total) {
+  const ok = total >= MIN_ORDER;
+  return `<div class="mbar${ok ? ' ok' : ''}"><div class="mtrack"><div style="width:${Math.min(100, total / MIN_ORDER * 100).toFixed(1)}%"></div></div><span class="mmsg">${esc(ok ? t('min_ok') : t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - total)))}</span></div>`;
+}
 function qoSum() {
-  const picked = Object.entries(QO.q).filter(([k, q]) => q > 0).map(([k, q]) => { const [id, sz] = k.split('|'), p = byId[id]; return [k, p, p?.v.find(x => x.s === sz), q]; }).filter(x => x[2]);
-  const n = picked.reduce((a, x) => a + x[3], 0), tot = picked.reduce((a, x) => a + x[3] * x[2].p, 0);
-  $('#qoL').hidden = !picked.length;
-  $('#qoL').innerHTML = picked.length ? `<h3>${esc(t('qo_list'))}</h3>` + picked.map(([k, p, v, q]) => `<div class="qline"><span>${esc(tr(p.n))} · <b>${esc(v.s)}</b></span><div class="qty"><button data-lq="-1" data-k="${esc(k)}" aria-label="Less">−</button><input class="li" data-k="${esc(k)}" type="number" min="1" value="${q}" inputmode="numeric" aria-label="Quantity"><button data-lq="1" data-k="${esc(k)}" aria-label="More">+</button></div><span class="am">${inr(q * v.p)}</span><button class="rm" data-qx="${esc(k)}" aria-label="Remove">✕</button></div>`).join('') : '';
-  $('#qoB').innerHTML = `<span class="qs">${n} ${esc(t('qo_sel'))}<b>${inr(tot)}</b></span><span style="display:flex;gap:8px;align-items:center">${n ? `<button class="lnk" id="qoClear">${esc(t('qo_clear'))}</button>` : ''}<button class="btn" id="qoAdd" ${n ? '' : 'disabled'}><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('qo_add'))}</button></span>`;
-  $('#qoB').hidden = !picked.length;
+  const el = document.getElementById('qoS'); if (!el) return; const tt = totals(cart);
+  el.innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
+    (cart.length ? `<div class="qlist">` + cart.map((l, i) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s); return `<div class="ql"><div><b>${esc(tr(p.n))} · ${esc(l.s)}</b><small>${l.qty} × ${esc(unit(p, v))} · ${inr(v.p)}</small></div><span class="am">${inr(v.p * l.qty)}</span><button class="qx" data-qrm="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`; }).join('') + `</div>` : `<p class="qempty">${esc(t('qo_empty'))}</p>`) +
+    minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p><button class="btn" id="qoGo" ${cart.length ? '' : 'disabled'}>${esc(t('qo_review'))}</button>`;
+  document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
 function renderQO() {
-  const p = byId[QO.pid]; if (!p.v.some(v => v.s === QO.s)) QO.s = ((p.pose && p.v.find(x => x.len === p.pose.len && x.gauge === p.pose.gauge)) || p.v[0]).s;
-  const opt = v => `<option value="${esc(v.s)}" ${v.s === QO.s ? 'selected' : ''}>${esc(v.s)} · ${inr(v.p)}</option>`;
-  const sizes = p.grouped ? [...new Set(p.v.map(v => v.g))].map(g => `<optgroup label="${esc(g)}">${p.v.filter(v => v.g === g).map(opt).join('')}</optgroup>`).join('') : p.v.map(opt).join('');
-  $('#qoF').innerHTML = `<label>${esc(t('qo_prod'))}<select id="qoPid">${P.map(x => `<option value="${x.id}" ${x.id === QO.pid ? 'selected' : ''}>${esc(tr(x.n))}</option>`).join('')}</select></label>
-    <label>${esc(t('size'))}<select id="qoSz">${sizes}</select></label>
-    <div class="qfq">${esc(t('qo_qty'))}<div class="qty"><button data-fq="-1" aria-label="Less">−</button><input id="qoN" type="number" min="1" value="${QO.n || 1}" inputmode="numeric" aria-label="Quantity"><button data-fq="1" aria-label="More">+</button></div></div>
-    <button class="btn" id="qoPut">+ ${esc(t('qo_put'))}</button>`;
+  const tab = QTABS.find(x => x[0] === QO.tab) || QTABS[0], prods = tab[1].map(id => byId[id]), p0 = prods[0], multi = prods.length > 1;
+  $('#qoP').innerHTML = QTABS.map(([k, ids]) => `<button data-qt="${k}" aria-pressed="${k === tab[0]}">${esc(ids.length > 1 ? t('stoppers') : tr(byId[k].n))}</button>`).join('');
+  const groups = !multi && p0.grouped ? [...new Set(p0.v.map(v => v.g))] : [];
+  if (groups.length && !groups.includes(QO.g[tab[0]])) QO.g[tab[0]] = (p0.pose && p0.v.find(x => x.len === p0.pose.len && x.gauge === p0.pose.gauge)?.g) || groups[0];
+  const g = QO.g[tab[0]];
+  $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length;
+  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}${v.box ? ' · ' + esc(t('per100')(inr(v.rate))) : ''}</small></div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
   qoSum();
 }
-const qn = v => Math.max(1, Math.min(9999, Math.floor(+v) || 1));
 $('#quick').addEventListener('click', e => {
-  const f = e.target.closest('[data-fq]'); if (f) { QO.n = qn((+$('#qoN').value || 1) + +f.dataset.fq); $('#qoN').value = QO.n; return; }
-  if (e.target.closest('#qoPut')) { const k = qoKey(QO.pid, QO.s); QO.q[k] = Math.min(9999, (QO.q[k] || 0) + qn($('#qoN').value)); QO.n = 1; renderQO(); return; }
-  const l = e.target.closest('[data-lq]'); if (l) { QO.q[l.dataset.k] = qn((QO.q[l.dataset.k] || 1) + +l.dataset.lq); qoSum(); return; }
-  const x = e.target.closest('[data-qx]'); if (x) { delete QO.q[x.dataset.qx]; qoSum(); return; }
-  if (e.target.closest('#qoClear')) { QO.q = {}; qoSum(); return; }
-  if (e.target.closest('#qoAdd')) { let n = 0; for (const [k, q] of Object.entries(QO.q)) { if (!q) continue; const [id, sz] = k.split('|'); if (!byId[id]?.v.some(x => x.s === sz)) continue; const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty += q : cart.push({id, s:sz, qty:q}); n += q; } if (!n) return; QO.q = {}; saveCart(); renderCart(); qoSum(); toast('✓ ' + t('qo_added')(n), t('view_cart'), openCart); return; }
+  const tb = e.target.closest('[data-qt]'); if (tb) { QO.tab = tb.dataset.qt; renderQO(); return; }
+  const gb = e.target.closest('[data-qg]'); if (gb) { QO.g[QO.tab] = gb.dataset.qg; renderQO(); return; }
+  const st = e.target.closest('[data-qd]'); if (st) { const r = st.closest('.qr'); setQty(r.dataset.id, r.dataset.s, qtyOf(r.dataset.id, r.dataset.s) + +st.dataset.qd); return; }
+  const rm = e.target.closest('[data-qrm]'); if (rm) { cart.splice(+rm.dataset.qrm, 1); saveCart(); renderCart(); return; }
+  if (e.target.closest('#qoGo')) { openCart(); return; }
   if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; for (const [id, sz, q] of last.it) { if (!byId[id]?.v.some(x => x.s === sz)) continue; const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty += q : cart.push({id, s:sz, qty:q}); } saveCart(); openCart(); }
 });
-$('#quick').addEventListener('change', e => {
-  if (e.target.id === 'qoPid') { QO.pid = e.target.value; QO.s = ''; QO.n = qn($('#qoN').value); renderQO(); }
-  else if (e.target.id === 'qoSz') QO.s = e.target.value;
-  else if (e.target.id === 'qoN') { QO.n = qn(e.target.value); e.target.value = QO.n; }
-  else if (e.target.classList.contains('li')) { QO.q[e.target.dataset.k] = qn(e.target.value); qoSum(); }
+$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'); setQty(r.dataset.id, r.dataset.s, e.target.value); });
+$('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
+// ---------- dealer enquiry: four fields, sent on WhatsApp ----------
+const DF = {type:'r', name:'', city:'', int:''};
+function dfLink() {
+  const a = document.getElementById('dealerLink'); if (!a) return; const ok = !!DF.name.trim() && !!DF.city.trim();
+  const en = {r:'Hardware retailer', w:'Wholesaler', d:'Distributor', c:'Contractor'}, pi = {'':'All products', screws:'Screws', hinges:'Hinges', stoppers:'Door stoppers'};
+  a.href = ok ? waLink(`Hello Shah Enterprises, I would like to become a Core-9 dealer.\nBusiness type: ${en[DF.type]}\nBusiness name: ${DF.name.trim()}\nCity and state: ${DF.city.trim()}\nProduct interest: ${pi[DF.int]}`) : '#';
+  a.classList.toggle('off', !ok); a.dataset.ok = ok ? '1' : '';
+}
+function renderDealer() {
+  const el = document.getElementById('dlrF'); if (!el) return;
+  el.innerHTML = `<div class="lb">${esc(t('df_type'))}<div class="dpills">${['r', 'w', 'd', 'c'].map(k => `<button type="button" data-dft="${k}" aria-pressed="${DF.type === k}">${esc(t('df_' + k))}</button>`).join('')}</div></div>
+    <label>${esc(t('df_name'))}<input id="dfName" autocomplete="organization" placeholder="${esc(t('df_name_ph'))}" value="${esc(DF.name)}"></label>
+    <label>${esc(t('df_city'))}<input id="dfCity" autocomplete="address-level2" placeholder="${esc(t('df_city_ph'))}" value="${esc(DF.city)}"></label>
+    <label>${esc(t('df_int'))}<select id="dfInt">${[['', t('df_all')], ['screws', t('screws')], ['hinges', t('hinges')], ['stoppers', t('stoppers')]].map(([k, n]) => `<option value="${k}" ${DF.int === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    <a class="btn wa" id="dealerLink" href="#" target="_blank" rel="noopener"><svg width="24" height="24"><use href="#i-wa"/></svg><span>${esc(t('df_send'))}</span></a>`;
+  dfLink();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dft]'); if (b) { DF.type = b.dataset.dft; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); dfLink(); return; }
+  const a = e.target.closest('#dealerLink'); if (a && !a.dataset.ok) { e.preventDefault(); (DF.name.trim() ? $('#dfCity') : $('#dfName')).focus(); }
 });
-function lastOrder() { try { const o = JSON.parse(localStorage.getItem('se-last')); return o && Array.isArray(o.it) && o.it.length ? o : null; } catch (e) { return null; } }
+document.addEventListener('input', e => { if (e.target.id === 'dfName') DF.name = e.target.value; else if (e.target.id === 'dfCity') DF.city = e.target.value; else if (e.target.id === 'dfInt') DF.int = e.target.value; else return; dfLink(); });
+function lastOrder() { try { const o = JSON.parse(localStorage.getItem('se-last2')); return o && Array.isArray(o.it) && o.it.length ? o : null; } catch (e) { return null; } }
 function renderAgain() {
   const o = lastOrder(), items = o ? o.it.map(([id, sz, qn]) => ({p:byId[id], v:byId[id]?.v.find(x => x.s === sz), qn})).filter(x => x.v) : [];
   $('#again').innerHTML = items.length ? `<div class="again"><div><h3>${esc(t('again_t'))}</h3><p>${items.slice(0, 3).map(x => `${esc(tr(x.p.n))} ${esc(x.v.s)} × ${x.qn}`).join(' · ')}${items.length > 3 ? ` · +${items.length - 3}` : ''}</p><small>${inr(items.reduce((a, x) => a + x.v.p * x.qn, 0))} · ${esc(t('again_note'))}</small></div><button class="btn" id="againBtn">${esc(t('again_btn'))}</button></div>` : '';
@@ -1333,10 +1397,10 @@ function sizePicker(p) {
 }
 function infoHTML() {
   const p = byId[cur.id], v = p.v.find(x => x.s === cur.s), d = tier(cur.qty);
-  const specs = {...p.x}; if (v.box) specs['Box quantity'] = `${v.box.toLocaleString('en-IN')} pcs`; if (v.gauge) specs['Size'] = `${v.len} mm long, ${GD[v.gauge].toFixed(1)} mm thick`;
+  const specs = {...p.x}; if (v.box) { specs['Box quantity'] = `${v.box.toLocaleString('en-IN')} pcs`; specs['Rate'] = `${inr(v.rate)} per 100 pcs`; } if (v.gauge) specs['Size'] = `${v.len} mm long, ${GD[v.gauge].toFixed(1)} mm thick`;
   return `<span class="sub">Core-9 · ${esc(tr(p.sub))}</span>
     <h2 id="mt">${esc(tr(p.n))}</h2>
-    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p))}</span>${v.box > 100 ? `<div class="unit">${esc(t('box')(v.box.toLocaleString('en-IN'), v.box / 100))}</div>` : ''}</div>
+    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p, v))}</span>${v.box ? `<div class="unit">${esc(t('per100')(inr(v.rate)))}</div>` : ''}</div>
     ${sizePicker(p)}
     <div class="acts">
       <div class="qty"><button data-q="-1" aria-label="Less">−</button><input id="pQty" type="number" min="1" value="${cur.qty}" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>
@@ -1345,7 +1409,7 @@ function infoHTML() {
     </div>
     <p class="desc">${esc(tr(p.d))}</p>
     ${MAT[p.id] ? `<p class="mat">${esc(t('material'))}: <b>${esc(tr(MAT[p.id]))}</b></p>` : ''}
-    ${(() => { const fz0 = PFIT[p.id], fz = fz0 && typeof fz0 === 'object' ? fz0[cur.s] : fz0, sp = byId['core9-csk'], sv = fz && sp.v.find(x => x.s === fz); return sv ? `<div class="pfit"><div><small>${esc(t('fit_t'))}</small><b>${esc(tr(sp.n))} · ${esc(sv.s)}</b><span>${inr(sv.p)} / ${esc(unit(sp))}</span></div><button class="btn ghost" data-fit="${esc(sv.s)}"><svg width="20" height="20"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>` : ''; })()}
+    ${(() => { const fz0 = PFIT[p.id], fz = fz0 && typeof fz0 === 'object' ? fz0[cur.s] : fz0, sp = byId['core9-csk'], sv = fz && sp.v.find(x => x.s === fz); return sv ? `<div class="pfit"><div><small>${esc(t('fit_t'))}</small><b>${esc(tr(sp.n))} · ${esc(sv.s)}</b><span>${inr(sv.p)} / ${esc(unit(sp, sv))}</span></div><button class="btn ghost" data-fit="${esc(sv.s)}"><svg width="20" height="20"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>` : ''; })()}
     <button class="shr" id="pShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>${esc(t('share'))}</button>
     <details class="more"><summary>${esc(t('details'))}</summary><table class="specs">${Object.entries(specs).map(([k, val]) => `<tr><th>${esc(k)}</th><td>${esc(val)}</td></tr>`).join('')}</table></details>`;
 }
@@ -1400,6 +1464,7 @@ $('#mbox').addEventListener('change', e => { if (e.target.id === 'pQty' && cur) 
 
 // ---------- cart ----------
 function renderCart() {
+  qoSum();
   if (dmode === 'details') { $('#cartCount').textContent = totals(cart).n; renderDetails(); return; }
   $('#dTitle').textContent = t('your_cart');
   const tt = totals(cart);
@@ -1407,14 +1472,14 @@ function renderCart() {
   $('#lines').innerHTML = cart.length ? cart.map((l, i) => {
     const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty);
     return `<div class="line"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div>
-      <div><b>${esc(tr(p.n))}</b><span class="m">${esc(l.s)} · ${inr(v.p)} / ${esc(unit(p))}</span>${d ? `<div class="save">✓ ${d * 100}% ${esc(t('off'))}</div>` : ''}
+      <div><b>${esc(tr(p.n))}</b><span class="m">${esc(l.s)} · ${inr(v.p)} / ${esc(unit(p, v))}</span>${d ? `<div class="save">✓ ${d * 100}% ${esc(t('off'))}</div>` : ''}
       <div class="lrow"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><input data-ci="${i}" type="number" min="1" value="${l.qty}" aria-label="Quantity"><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><span class="lt">${inr(v.p * l.qty * (1 - d))}</span></div>
       <button class="rm" data-rmi="${i}">${esc(t('remove'))}</button></div></div>`;
   }).join('') : `<div class="empty" style="margin-top:20px"><h3 style="font-size:24px;margin-bottom:14px">${esc(t('empty'))}</h3><button class="btn" data-close data-goshop>${esc(t('see'))}</button></div>`;
   $('#sum').innerHTML = cart.length ? `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
     ${tt.disc ? `<div class="r save"><span>${esc(t('discount'))}</span><span>− ${inr(tt.disc)}</span></div>` : ''}
     <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
-    ${tt.total < MIN_ORDER ? `<div class="minord">${esc(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total)))}</div>` : ''}
+    ${minBar(tt.total)}
     <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>
     <button class="btn wa${tt.total < MIN_ORDER ? ' low' : ''}" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>` : '';
   document.querySelectorAll('#lines img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
@@ -1470,7 +1535,6 @@ function toast(text, action, fn) {
 }
 $('#chatLink').href = waLink('Hello Shah Enterprises, I have a question about Core-9 products.');
 $('#bulkLink').href = waLink('Hello Shah Enterprises, please send bulk price for:\n');
-$('#dealerLink').href = waLink('Hello Shah Enterprises, I would like to become a Core-9 dealer.\nCity: \nShop name: \n');
 const route = () => { const h = location.hash.slice(1);
   if (h.startsWith('bill-')) return showBill(h.slice(5));
   if (h === 'orders') return showBook();
@@ -1520,7 +1584,7 @@ function billData(o) {
     const p = typeof pi === 'string' ? byId[pi] || oldId[pi] : V1[pi], v = typeof vi === 'string' ? p?.v.find(x => x.s === vi) : p?.v[vi];
     if (!v) return {name:'Unknown item', size:'', unit:'', q, rate:pAt || 0, d:0, amt:(pAt || 0) * q, warn:null};
     const d = tier(q);
-    const rate = pAt ?? v.p; return {name:'Core-9 ' + p.n.en, size:v.s, unit:p.u, q, rate, d, amt:rate * q * (1 - d), warn:pAt != null && pAt !== v.p ? v.p : null};
+    const byBox = (o.v || 0) >= 3 || !v.box, now = byBox ? v.p : v.rate, rate = pAt ?? now; return {name:'Core-9 ' + p.n.en, size:v.s, unit:byBox ? unitEn(p, v) : p.u, q, rate, d, amt:rate * q * (1 - d), warn:pAt != null && pAt !== now ? now : null};
   });
   const sub = items.reduce((s, x) => s + x.rate * x.q, 0), disc = items.reduce((s, x) => s + x.rate * x.q * x.d, 0), after = sub - disc;
   const ship = !items.length || o.d === 'P' || after >= FREE_SHIP ? 0 : SHIP;
@@ -1530,7 +1594,7 @@ function billHTML(o, b, pdf) {
   const dt = new Date(o.t), m = String(o.m || '');
   return `<div class="bill" id="billDoc">
     <div class="bh"><div class="bb"><div><b class="wm">C${pdf ? 'O' : `<svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;margin:0 .065em -.055em .05em;flex:none" aria-hidden="true"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#201f1d"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#bn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg>`}RE-9<sup>TM</sup></b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
-      <div class="bt"><h2>BILL</h2><div>Bill no: <b>${esc(o.i)}</b></div><div>Date: <b>${dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})}</b></div><div>Time: ${dt.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</div></div></div>
+      <div class="bt"><h2 style="font-size:22px">ORDER REQUEST</h2><div>Order no: <b>${esc(o.i)}</b></div><div>Date: <b>${dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})}</b></div><div>Time: ${dt.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</div></div></div>
     <div class="from">${esc(SHOP.addr)}${SHOP.phone ? ' · Phone: ' + esc(SHOP.phone) : ''}${SHOP.gstin ? ' · GSTIN: ' + esc(SHOP.gstin) : ''}</div>
     <div class="parties">
       <div><small>BILL TO</small><b>${esc(o.n || '—')}</b><span>Mobile: +91 ${esc(m.slice(0, 5))} ${esc(m.slice(5))}</span>${o.s ? `<span>${esc(o.s)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</div>
@@ -1542,7 +1606,7 @@ function billHTML(o, b, pdf) {
     <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(Math.floor(b.total + 1e-9))}${Math.round(b.total * 100) % 100 ? ' and ' + words(Math.round(b.total * 100) % 100) + ' Paise' : ''} only</div>
       <table class="tbl"><tr><td>Subtotal</td><td>${inr(b.sub)}</td></tr>${b.disc ? `<tr><td>Bulk discount</td><td>− ${inr(b.disc)}</td></tr>` : ''}<tr><td>Delivery</td><td>${b.ship ? inr(b.ship) : 'Free'}</td></tr><tr class="gt"><td>Total</td><td>${inr(b.total)}</td></tr></table></div>
     <div class="sign"><div>Customer signature</div><div>For Shah Enterprises<br>Authorised signatory</div></div>
-    <div class="bfoot">Prices include GST · <b>Thank you for choosing Core-9</b></div>
+    <div class="bfoot">Order request: becomes final when Shah Enterprises confirms it on WhatsApp · Prices include GST · <b>Thank you for choosing Core-9</b></div>
   </div>`;
 }
 const adminOn = () => { closeAll(true); document.body.classList.add('adm'); window.scrollTo(0, 0); $('#admin').scrollTop = 0; };
