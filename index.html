@@ -128,7 +128,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <div class="cta"><a class="btn gold" href="#collections" id="startBtn"><span data-t="start">Start shopping</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
       <a class="hint" href="#finder"><span data-t="finder_title">Not sure what you need?</span> <b data-t="finder_link">Help me choose</b> →</a>
     </div>
-    <div class="stage" id="heroStage"><span class="hl" data-t="hl_h">L hinge</span><span class="hl" data-t="hl_s">Screws</span><span class="hl" data-t="hl_m">Door magnet</span></div>
+    <div class="stage" id="heroStage"><span class="hl" data-t="hl_h">L - hinge</span><span class="hl" data-t="hl_s">Screws</span><span class="hl" data-t="hl_m">Door magnet</span></div>
   </div>
   <span class="tag" id="tag0"><em data-t="tag0">Stainless CSK screw</em></span>
   <span class="tag" id="tag1"><em data-t="tag1">Stainless butt hinge</em></span>
@@ -1203,7 +1203,7 @@ Object.assign(T.gu, {dl_e:'રિટેલર અને ડિસ્ટ્રિ
 Object.assign(T.en, {min_more:(m, x) => `Minimum order ${m}. Add ${x} more.`, freedel:'Free delivery on every order', minord:'Minimum order ₹1,999'});
 Object.assign(T.hi, {min_more:(m, x) => `कम से कम ऑर्डर ${m}। ${x} और जोड़ें।`, freedel:'हर ऑर्डर पर डिलीवरी फ्री', minord:'कम से कम ऑर्डर ₹1,999'});
 Object.assign(T.gu, {min_more:(m, x) => `ઓછામાં ઓછો ઓર્ડર ${m}. ${x} વધુ ઉમેરો.`, freedel:'દરેક ઓર્ડર પર ડિલિવરી ફ્રી', minord:'ઓછામાં ઓછો ઓર્ડર ₹1,999'});
-Object.assign(T.en, {hl_h:'L hinge', hl_s:'Screws', hl_m:'Door magnet'}); Object.assign(T.hi, {hl_h:'एल कब्ज़ा', hl_s:'स्क्रू', hl_m:'डोर मैग्नेट'}); Object.assign(T.gu, {hl_h:'એલ મિજાગરું', hl_s:'સ્ક્રૂ', hl_m:'ડોર મેગ્નેટ'});
+Object.assign(T.en, {hl_h:'L - hinge', hl_s:'Screws', hl_m:'Door magnet'}); Object.assign(T.hi, {hl_h:'एल कब्ज़ा', hl_s:'स्क्रू', hl_m:'डोर मैग्नेट'}); Object.assign(T.gu, {hl_h:'એલ મિજાગરું', hl_s:'સ્ક્રૂ', hl_m:'ડોર મેગ્નેટ'});
 const JOBS = [["kitchen", ["lhinge", "magnet-white"]], ["wardrobe", ["lhinge", "magnet-white", "magnet-ivory"]], ["door", ["m5-ivory", "m5-brown"]], ["ply", ["core9-csk", "magnet-white"]], ["metal", ["core9-pan"]]];
 Object.assign(T.en, {j_stop:'Door stopper'}); Object.assign(T.hi, {j_stop:'डोर स्टॉपर'}); Object.assign(T.gu, {j_stop:'ડોર સ્ટોપર'});
 const JICON = {"stop": "M6 3h12v18H6zM14.5 12h1M3 21h18", "kitchen": "M3 4h18v16H3zM12 4v16M9 11v2M15 11v2", "wardrobe": "M5 3h14v17H5zM12 3v17M10 11v2M14 11v2M7 20v1.5M17 20v1.5", "door": "M6 3h12v18H6zM14.5 12h1M3 21h18", "ply": "M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4", "ceiling": "M3 5h18M6 5v4M18 5v4M4 9h16v3H4zM12 12v3M9.5 18a2.5 2.5 0 0 1 5 0z", "bed": "M3 18v-7h18v7M3 14h18M5 11V8h14v3M3 18v2M21 18v2", "glass": "M5 3h14v18H5zM10 7l-2 2M13 7l-5 5", "metal": "M2 9c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0M2 15c2-3 3-3 5 0s3 3 5 0 3-3 5 0 3 3 5 0"};
@@ -2221,11 +2221,12 @@ function hero() {
     names.forEach((n, k) => {
       const s = n.s; let x, y, z;
       if (k === 1) {   // screws: from the head, just under them
-        // screws: fixed to the front screw like a caption beside it. It starts at the screw head, sits a little below and runs along the screw, so it turns with the screws as one piece
-        const a0 = pan.obj.getWorldPosition(new THREE.Vector3()), a1 = pan.obj.localToWorld(new THREE.Vector3(0, -38, 0)), ax = a1.clone().sub(a0).normalize(), side = new THREE.Vector3(-ax.z, 0, ax.x); if (side.z < 0) side.negate();
-        const d = -q4.copy(a0).applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
-        n.sp.center.set(0, 1); n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(root.worldToLocal(a0.clone().addScaledVector(side, (wide ? 15 : 10) * u).addScaledVector(ax, -3 * u)));
-        n.a0 = root.worldToLocal(a0); n.a1 = root.worldToLocal(a1);
+        // screws: level like the other two, fixed to the screws. It starts at the screw head and sits just far enough below that the screws never cross it as they turn
+        x = n.x0; z = n.z0; y = -1e9; for (let i = 0; i < s.length; i += 3) if (s[i] < x + n.w + 5 && s[i + 1] > y) { y = s[i + 1]; z = s[i + 2]; }
+        y += pad * .6 - n.h * .2; n.sp.material.rotation = 0;
+        { let z0 = 1e9, z1 = -1e9, bz = z, bs = 1e9; for (let i = 2; i < s.length; i += 3) { if (s[i] < z0) z0 = s[i]; if (s[i] > z1) z1 = s[i]; }   // of all the depths it could be fixed at, take the one where it needs the least room
+          for (let i = -4; i <= 16; i++) { const zz = z0 + (z1 - z0) * i / 12; put(n, x, y, zz, true); const sh = clear(n, true); if (sh < bs) { bs = sh; bz = zz; } } z = bz; put(n, x, y, z, true); }
+        for (let i = 0; i < 3; i++) { const sh = clear(n, true); if (sh > .5) { y += sh; put(n, x, y, z, true); } }
       } else {   // hinge and magnet: from the top left corner, reading to the right, just above
         let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 3) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
         x = s[c]; z = s[c + 2]; y = 1e9; for (let i = 0; i < s.length; i += 3) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad;
@@ -2239,12 +2240,7 @@ function hero() {
     root.rotation.set(keep[0], keep[1], 0); root.position.y = keep[2]; root.updateMatrixWorld(true);
     screwName();
   }
-  // the screws' name keeps the screws' own slant on screen (two points, nothing else, each frame)
-  function screwName() {
-    const n = names[1]; if (!n.sp || !n.a0) return;
-    v.copy(n.a0).applyMatrix4(root.matrixWorld).project(cam); const x = v.x * W, y = v.y * H; v.copy(n.a1).applyMatrix4(root.matrixWorld).project(cam);
-    n.sp.material.rotation = Math.atan2(v.y * H - y, v.x * W - x);
-  }
+  function screwName() {}
   const q4 = new THREE.Vector3();
   names.forEach(n => new MutationObserver(setNames).observe(n.el, {childList:true, characterData:true, subtree:true}));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { names.forEach(n => n.txt = ''); setNames(); });
