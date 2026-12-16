@@ -202,6 +202,7 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
 .qline .qty button{width:40px;height:40px;font-size:20px}.qline .qty input{width:44px;font-size:17px}
 .qline .rm{width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);font-size:15px;color:#555}
 @media(max-width:860px){.qform{grid-template-columns:1fr 1fr}.qform label:first-child{grid-column:1/-1}.qform .btn{grid-column:1/-1}.qline{grid-template-columns:minmax(0,1fr) auto auto;font-size:15.5px}.qline .am{display:none}}
+#toast.pop{animation:tpop .42s cubic-bezier(.2,.9,.3,1.2)}@keyframes tpop{0%{opacity:0;translate:0 26px;scale:.94}100%{opacity:1;translate:0 0;scale:1}}@media(prefers-reduced-motion:reduce){#toast.pop{animation:tpop .2s linear}}
 .qo2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
 .qtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.qtabs::-webkit-scrollbar{display:none}.qtabs[hidden]{display:none}
 .qtabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:#d9d6d2;font-weight:700;font-size:15px;white-space:nowrap}
@@ -1531,6 +1532,7 @@ function toast(text, action, fn) {
   const el = $('#toast');
   el.innerHTML = `<span>${esc(text)}</span>${action ? `<button>${esc(action)}</button>` : ''}`;
   if (action) el.querySelector('button').onclick = () => { el.classList.remove('on'); fn(); };
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');   // drops away and comes back each time, so a second add within a few seconds is clearly a new confirmation
   el.classList.add('on'); clearTimeout(tt0); tt0 = setTimeout(() => el.classList.remove('on'), 3600);
 }
 $('#chatLink').href = waLink('Hello Shah Enterprises, I have a question about Core-9 products.');
