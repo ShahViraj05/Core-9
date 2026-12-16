@@ -107,7 +107,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .cta .btn{min-height:62px;padding:0 30px;font-size:19px}
 .stage{position:relative;height:100%;min-height:440px}
-.hl{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;color:rgba(230,201,131,.82);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s;will-change:transform}.hl.on{opacity:1}@media(max-width:860px){.hl{font-size:8.5px;letter-spacing:.1em}}
+.hl{display:none;position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;color:rgba(230,201,131,.82);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s;will-change:transform}.hl.on{opacity:1}@media(max-width:860px){.hl{font-size:8.5px;letter-spacing:.1em}}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .3s;will-change:transform}
 .tag em{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
@@ -2182,30 +2182,60 @@ function hero() {
     W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false);
     wide = innerWidth > 860;
     frame(cam, W / H, [0, .38, 1], wide ? .74 : .76);
+    setNames();
   };
-  // each name is pinned to its own product and moves exactly with it: the hinge's and the magnet's start at their top left corner, the screws' starts at the screw head, a little below
+  // each name is drawn inside the 3D picture itself and fixed to its product, so it turns with it in the very same frame and costs nothing while the picture moves.
+  // the hinge's and the magnet's start at their top left corner and read to the right; the screws' starts at the screw head, a little below
   const v = new THREE.Vector3();
-  function setNames() {
-    for (const n of names) {
-      let x0 = 1e9, y0 = 1e9, y1 = -1e9; const s = n.s || (n.s = new Float32Array(n.p.length * 2));
-      for (let i = 0; i < n.p.length; i++) { v.copy(n.p[i]).applyMatrix4(root.matrixWorld).project(cam); const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; s[i * 2] = x; s[i * 2 + 1] = y; if (x < x0) x0 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      n.x0 = x0; n.y0 = y0; n.y1 = y1;
-      if (!n.w || fr % 90 === 1) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; }
-    }
-    const pad = wide ? 9 : 5;
-    names.forEach((n, k) => {
-      const s = n.s; let x, y;
-      if (n.side > 0 && k === 1) {   // screws: from the head, just under them
-        x = n.x0; y = -1e9; for (let i = 0; i < s.length; i += 2) if (s[i] < x + n.w + 6 && s[i + 1] > y) y = s[i + 1]; y += pad;
-      } else {   // hinge and magnet: from the top left corner, reading to the right, just above
-        let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 2) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
-        x = s[c]; y = 1e9; for (let i = 0; i < s.length; i += 2) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad + n.h;
-        if (k === 2) { const h = names[0].s; for (let i = 0; i < h.length; i += 2) if (h[i + 1] > y - 6 && h[i + 1] < y + n.h + 6 && h[i] + 8 > x && h[i] < x + n.w) x = h[i] + 8; }   // never onto the hinge beside it
-      }
-      x = Math.min(x, W - n.w - 4);   // stays inside the picture
-      n.x = x; n.y = y; n.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; n.el.classList.add('on');
-    });
+  function drawName(n) {
+    const t = n.el.textContent.toUpperCase(), px = wide ? 10 : 8.5, q = 4, c = document.createElement('canvas'), g = c.getContext('2d'), font = `600 ${px * q}px ${getComputedStyle(document.body).fontFamily}`;
+    g.font = font; const plain = /^[\x00-\x7f]*$/.test(t), sp = plain ? px * q * .14 : 0, ch = plain ? [...t] : [t], ws = ch.map(x => g.measureText(x).width);
+    c.width = Math.ceil(ws.reduce((a, b) => a + b, 0) + sp * (ch.length - 1)) + 4; c.height = Math.ceil(px * q * 1.5);
+    g.font = font; g.fillStyle = 'rgba(230,201,131,.86)'; g.textBaseline = 'middle'; let x = 2; ch.forEach((cc, i) => { g.fillText(cc, x, c.height / 2 + px * q * .04); x += ws[i] + sp; });
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    if (!n.sp) { n.sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, depthWrite:false, toneMapped:false, fog:false})); n.sp.renderOrder = 50; root.add(n.sp); }
+    else { n.sp.material.map.dispose(); n.sp.material.map = tex; n.sp.material.needsUpdate = true; }
+    n.w = c.width / q; n.h = c.height / q; n.txt = t; n.px = px;
   }
+  function setNames() {
+    if (W < 2 || H < 2) return;
+    for (const n of names) if (!n.sp || n.txt !== n.el.textContent.toUpperCase() || n.px !== (wide ? 10 : 8.5)) drawName(n);
+    const keep = [root.rotation.x, root.rotation.y, root.position.y];
+    const pose = a => { root.rotation.set(0, a, 0); root.position.y = 0; root.updateMatrixWorld(true); }; pose(0); cam.updateMatrixWorld();
+    for (const n of names) {
+      const s = n.s || (n.s = new Float32Array(n.p.length * 3)); n.x0 = 1e9;
+      for (let i = 0; i < n.p.length; i++) { v.copy(n.p[i]).applyMatrix4(root.matrixWorld).project(cam); const x = (v.x * .5 + .5) * W; s[i * 3] = x; s[i * 3 + 1] = (-v.y * .5 + .5) * H; s[i * 3 + 2] = v.z; if (x < n.x0) { n.x0 = x; n.z0 = v.z; } }
+    }
+    const pad = wide ? 9 : 5, put = (n, x, y, z, top) => {   // screen point, at the depth of the product's own corner, back into the picture
+      v.set(x / W * 2 - 1, -(y / H * 2 - 1), z).unproject(cam); const d = -v.clone().applyMatrix4(cam.matrixWorldInverse).z, u = 2 * d * Math.tan(cam.fov * Math.PI / 360) / H;
+      n.sp.center.set(0, top ? 1 : 0); n.sp.scale.set(n.w * u, n.h * u, 1); n.sp.position.copy(root.worldToLocal(v));
+    };
+    const q3 = new THREE.Vector3(), clear = (n, top) => {   // how far the name must move away so that nothing touches it at any point of the sway
+      let sh = 0;
+      for (let a = -.62; a <= .621; a += .124) {
+        pose(a); q3.copy(n.sp.position).applyMatrix4(root.matrixWorld).project(cam); const lx = (q3.x * .5 + .5) * W, ly = (-q3.y * .5 + .5) * H, t0 = top ? ly : ly - n.h, t1 = t0 + n.h;
+        for (const m of names) if (top || m === n) for (const q of m.p) { q3.copy(q).applyMatrix4(root.matrixWorld).project(cam); const px = (q3.x * .5 + .5) * W, py = (-q3.y * .5 + .5) * H; if (px > lx - 4 && px < lx + n.w + 4) { if (top) { if (py > t0 - pad && py < t1) sh = Math.max(sh, py + pad - t0); } else if (py < t1 + pad && py > t0) sh = Math.max(sh, t1 + pad - py); } }
+      }
+      pose(0); return sh;
+    };
+    names.forEach((n, k) => {
+      const s = n.s; let x, y, z;
+      if (k === 1) {   // screws: from the head, just under them
+        x = n.x0; z = n.z0; y = -1e9; for (let i = 0; i < s.length; i += 3) if (s[i] < x + n.w + 6 && s[i + 1] > y) y = s[i + 1]; y += pad; put(n, x, y, z, true); for (let i = 0; i < 2; i++) { const sh = clear(n, true); if (sh > .5) { y += sh; put(n, x, y, z, true); } }
+      } else {   // hinge and magnet: from the top left corner, reading to the right, just above
+        let c = 0, best = 1e9; for (let i = 0; i < s.length; i += 3) { const d = s[i] * (k ? .35 : .6) + s[i + 1]; if (d < best) { best = d; c = i; } }
+        x = s[c]; z = s[c + 2]; y = 1e9; for (let i = 0; i < s.length; i += 3) if (s[i] > x - 6 && s[i] < x + n.w + 6 && s[i + 1] < y) y = s[i + 1]; y -= pad;
+        if (k === 2) { const h = names[0].s; for (let i = 0; i < h.length; i += 3) if (h[i + 1] > y - n.h - 6 && h[i + 1] < y + 6 && h[i] + 8 > x && h[i] < x + n.w) x = h[i] + 8; }   // never onto the hinge beside it
+        put(n, x, y, z, false);
+        let over = 0; for (let a = -.62; a <= .621; a += .155) { pose(a); v.copy(n.sp.position).applyMatrix4(root.matrixWorld).project(cam); over = Math.max(over, (v.x * .5 + .5) * W + n.w - (W - 4)); }   // stays inside the picture through the whole sway
+        pose(0); if (over > 0) { x -= over; put(n, x, y, z, false); }
+        for (let i = 0; i < 2; i++) { const sh = clear(n, false); if (sh > .5) { y -= sh; put(n, x, y, z, false); } }
+      }
+    });
+    root.rotation.set(keep[0], keep[1], 0); root.position.y = keep[2]; root.updateMatrixWorld(true);
+  }
+  names.forEach(n => new MutationObserver(setNames).observe(n.el, {childList:true, characterData:true, subtree:true}));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { names.forEach(n => n.txt = ''); setNames(); });
   new ResizeObserver(size).observe(box); size();
   new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(box);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive:true});
@@ -2219,19 +2249,6 @@ function hero() {
       root.rotation.y = tx * .2 + (reduce ? 0 : Math.sin(t * .42) * .42); root.rotation.x = ty * .06;   // a slow sway around the best angle, never the back
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
       r.render(S.scene, cam);
-      fr++; setNames();
-      for (const tg of tags) {
-        const [a, el, occ] = tg;
-        a.getWorldPosition(v);
-        if (occ && fr % 4 === 0) {   // hide a label while its part is behind the hinge
-          const dist = dirV.copy(v).sub(cam.position).length(); ray.set(cam.position, dirV.normalize());
-          const hit = ray.intersectObject(occ, true)[0]; tg[3] = !!hit && hit.distance < dist - .03;
-        }
-        v.project(cam);
-        const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H;
-        el.style.transform = `translate(${x - 5 + box.offsetLeft}px,${y - el.offsetHeight / 2 + box.offsetTop}px)`;
-        el.classList.toggle('on', wide && v.z < 1 && !tg[3]);
-      }
       requestAnimationFrame(step);
     };
     step();
