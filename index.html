@@ -1738,7 +1738,7 @@ const brushed = (() => {
 // real hardware is satin, not mirror: higher roughness keeps highlights soft and stops the metal blowing out to white
 const FIN = {stainless:[0xb9bcc0,.4,1], satin:[0xb4b7bb,.5,1], nickel:[0xcbc5b9,.36,1], chrome:[0xe4e7ea,.16,1], zinc:[0xb7c0c9,.46,1], brass:[0xb98f4c,.4,1], black:[0x1b1c1f,.5,.6]};
 const MATS = {}, DARKS = {};
-const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, clearcoat:f === 'black' ? .2 : f === 'chrome' ? .3 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
+const metal = f => MATS[f] || (MATS[f] = new THREE.MeshPhysicalMaterial({color:FIN[f][0], roughness:FIN[f][1], metalness:FIN[f][2], roughnessMap:brushed, anisotropy:f === 'satin' ? .6 : 0, clearcoat:f === 'black' ? .2 : f === 'chrome' ? .3 : 0, clearcoatRoughness:.2, side:THREE.DoubleSide}));
 // darker, duller copy for recesses and cavities, where little light reaches
 const cavity = f => DARKS[f] || (DARKS[f] = new THREE.MeshPhysicalMaterial({color:new THREE.Color(FIN[f][0]).multiplyScalar(.42), roughness:Math.min(1, FIN[f][1] + .25), metalness:FIN[f][2], side:THREE.DoubleSide}));
 const dark = new THREE.MeshStandardMaterial({color:0x060708, roughness:.75, metalness:.4});
@@ -2164,7 +2164,7 @@ function hero() {
   const lay = (o, dir, pos) => { o.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(...dir).normalize()); o.position.set(...pos); return o; };
   const sc = screw({len:50, gauge:10, head:'csk'}); lay(sc.obj, [.94, -.045, .33], [-36, 4.6, 30]);
   const pan = screw({len:38, gauge:8, head:'pan'}); lay(pan.obj, [.94, -.03, .33], [-24, 4.2, 48]);
-  const lh = lhinge({H:75, w:12, ck:12, angle:100}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}; hi.obj.add(lh.obj, hi.anchor); hi.anchor.position.set(-20, 26, 0); hi.obj.rotation.y = -.38; hi.obj.position.set(-4, 0, -16);
+  const lh = lhinge({H:100, w:19, ck:19, angle:100}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}, tip = new THREE.Group(); tip.rotation.set(1.0, 0, .1); tip.add(lh.obj); hi.obj.add(tip, hi.anchor); hi.obj.rotation.y = -.45; hi.obj.position.set(-4, 52, -12);   // the hinge is lifted and tipped toward the viewer; screws and magnet rest on the floor in front
   const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.setGap(7); mgG.add(mg.obj); mgG.rotation.y = -.5; mgG.position.set(58, 7, 14);
   comp.add(sc.obj, hi.obj, pan.obj, mgG);
   const w = place(comp, [0, -.25, 0], S, .08);
@@ -2175,7 +2175,7 @@ function hero() {
   const size = () => {
     W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; r.setSize(W, H, false);
     wide = innerWidth > 860;
-    frame(cam, W / H, [0, .62, 1], wide ? .8 : .88);
+    frame(cam, W / H, [0, .38, 1], wide ? .74 : .76);
   };
   new ResizeObserver(size).observe(box); size();
   new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(box);
