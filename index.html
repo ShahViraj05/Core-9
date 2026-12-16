@@ -2164,8 +2164,8 @@ function hero() {
   const tilt = new THREE.Group(); tilt.add(spin); tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.221, -.906, -.36).normalize()); tilt.position.set(-5.6, 1, 1.2);   // leaning on the hinge leaf, tip on the ground
   const lh = lhinge({H:89, w:12, ck:12, angle:112}), hi = {obj:new THREE.Group(), anchor:new THREE.Object3D()}; lh.obj.rotation.x = Math.PI / 2; lh.obj.position.set(36, 0, -12.7); hi.obj.add(lh.obj, hi.anchor); hi.anchor.position.set(18, 46, 0); hi.obj.rotation.set(0, -.55, .04); hi.obj.position.set(-34, 0, -10);   // standing on end, its wide plate where the screw leans
   const pan = screw({len:25, gauge:8, head:'pan'}); pan.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(.999, -.07, -.062).normalize()); pan.obj.position.set(-30.1, -40.2, 13.4);   // tip at the plate's inner edge, 35 degrees off the plate, head outward   // on the floor, inside the open hinge, along the left leaf, head just past its edge
-  const mg = magnet({L:46, col:'white'}); mg.obj.rotation.y = -.5; mg.obj.position.set(46, -37.5, 40);
-  comp.add(tilt, hi.obj, pan.obj, mg.obj);
+  const mg = magnet({L:46, col:'white'}), mgG = new THREE.Group(); mg.obj.rotation.z = -.61; mgG.add(mg.obj); mgG.rotation.y = -.55; mgG.position.set(33.1, -22.1, 18.9);   // slanted: one end on the floor, the other resting on the hinge's pin edge
+  comp.add(tilt, hi.obj, pan.obj, mgG);
   const w = place(comp, [0, -.25, 0], S, .08);
   const root = new THREE.Group(); root.add(w); S.scene.add(root);
   const tags = [[sc.anchor, document.getElementById('tag0'), hi.obj], [hi.anchor, document.getElementById('tag1'), null]];
@@ -2184,7 +2184,7 @@ function hero() {
     if (running) return; running = true;
     const step = () => {
       if (!vis) { running = false; return; }
-      const t = clock.getElapsedTime(); if (!reduce) { mg.tick(t); lh.setAngle(55 + 45 * Math.sin(t * 1.1)); }   // the hinge's strip swings between folded and just past upright, clear of the magnet
+      const t = clock.getElapsedTime(); if (!reduce) { mg.tick(t); lh.setAngle(52 + 42 * Math.sin(t * 1.1)); }   // the hinge's strip swings between folded and just past upright, clear of the magnet
       tx += (mx - tx) * .05; ty += (my - ty) * .05;
       root.rotation.y = tx * .28 + (reduce ? 0 : t * .45); root.rotation.x = ty * .1;
       if (!reduce) { root.position.y = Math.sin(t * .8) * .025; }
