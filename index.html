@@ -159,14 +159,9 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .coll[aria-pressed=true] .go{transform:rotate(90deg);background:#b8893b}
 .coll[aria-pressed=true] .tap{color:#23211f}
 body.cat-stoppers #shop .tools,body.cat-hinges #shop .tools,#chips{display:none}
-#guide{display:none!important}
-body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hinges) #guide{display:none}
-#shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}#guide{padding-block:clamp(20px,3vw,36px) 0}
+body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop{display:none}
+#shop .tabs{display:none}#shop{padding-top:clamp(24px,4vw,48px)}
 .pfit{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--pearl)}.pfit small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}.pfit b{display:block;font-size:16px}.pfit span{font-size:14.5px;color:var(--mute)}.pfit .btn{min-height:44px;padding:0 14px;font-size:15px;flex:none}
-.cres{grid-column:1/-1;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid #b8893b;background:#fbf6ea;border-radius:16px;padding:10px 14px 10px 10px}
-.cres .th{width:96px;aspect-ratio:1;position:relative;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#fff,#e3e6ea 80%);overflow:hidden}.cres .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.cres b{display:block;font-size:19px;font-weight:800;line-height:1.2}.cres span{display:block;font-size:16px;color:#44413d}.cres .tot{font-size:26px;font-weight:800;text-align:end}.cres .tot small{display:block;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:560px){.cres{grid-template-columns:72px minmax(0,1fr)}.cres .th{width:72px}.cres .tot{grid-column:1/-1;text-align:start;display:flex;gap:10px;align-items:baseline}}
 .topbar{background:var(--graph);color:#e6c983;font-size:14.5px;font-weight:600;text-align:center;padding:7px 14px;letter-spacing:.01em}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 16px;z-index:200;font-weight:800}.skip:focus{left:8px;top:8px}
 .hsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;max-width:520px;margin:0 0 18px;box-shadow:0 6px 24px rgba(24,23,22,.06)}
@@ -203,6 +198,15 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
 .qline .rm{width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);font-size:15px;color:#555}
 @media(max-width:860px){.qform{grid-template-columns:1fr 1fr}.qform label:first-child{grid-column:1/-1}.qform .btn{grid-column:1/-1}.qline{grid-template-columns:minmax(0,1fr) auto auto;font-size:15.5px}.qline .am{display:none}}
 #toast.pop{animation:tpop .42s cubic-bezier(.2,.9,.3,1.2)}@keyframes tpop{0%{opacity:0;translate:0 26px;scale:.94}100%{opacity:1;translate:0 0;scale:1}}@media(prefers-reduced-motion:reduce){#toast.pop{animation:tpop .2s linear}}
+.qfix{display:none}
+@media(max-width:860px){
+.qfix{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:11px 14px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.qfix[hidden]{display:none}.qfix.on{transform:none}
+.qfp{position:absolute;left:0;right:0;top:0;height:4px;background:#e8e6e1}.qfp div{height:100%;background:#b8893b;transition:width .3s}.qfix.ok .qfp div{background:#11864a}
+.qft b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qft small{display:block;font-size:14px;font-weight:700;color:#8a5f1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qfix.ok .qft small{color:#11864a}
+.qfix .btn{min-height:48px;padding:0 16px;background:#1b1a18;color:#fff;font-size:16px;white-space:nowrap}
+body.qfix-on .toast.on{bottom:92px}
+}
 .qo2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
 .qtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.qtabs::-webkit-scrollbar{display:none}.qtabs[hidden]{display:none}
 .qtabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:#d9d6d2;font-weight:700;font-size:15px;white-space:nowrap}
@@ -244,14 +248,8 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop,body:not(.cat-hi
 .did{margin:0 0 12px;font-size:16.5px;color:var(--mute)}.did b{color:var(--ink)}
 .tries{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tries button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:700}
 .empty .tries{justify-content:center;margin-top:14px}
-#guide>.wrap>.sh,#guide .eg,#guide .guide{display:none}
-.calc{margin-top:0!important;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
-.calc h3{font-size:24px;grid-column:1/-1}.calc label{display:grid;gap:6px;font-weight:700;font-size:16px}.calc input{height:52px;border:1.5px solid var(--line);border-radius:12px;font:800 20px/1 inherit;font-family:inherit;padding:0 14px;width:100%}
-.calc .seg2 button{min-height:52px}.calc .out{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.calc .out div{flex:1;min-width:140px;background:var(--pearl);border-top:3px solid var(--brass);border-radius:12px;padding:12px 16px}
-.calc .out b{display:block;font-size:34px;font-weight:800;line-height:1.1}.calc .out span{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.calc p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15.5px}
 .shr{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:700}
-@media(max-width:860px){.calc{grid-template-columns:1fr}.qrow{padding:8px 10px;font-size:16px;gap:8px}.hsearch{margin-bottom:14px}.hsearch .btn{padding:0 14px}.topbar{font-size:13px}}
+@media(max-width:860px){.qrow{padding:8px 10px;font-size:16px;gap:8px}.hsearch{margin-bottom:14px}.hsearch .btn{padding:0 14px}.topbar{font-size:13px}}
 </style>
 <section class="sec qo" id="quick">
   <div class="wrap">
@@ -378,36 +376,7 @@ select.field{font-weight:600}
 </section>
 
 <style>
-.guide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
-.lineup{position:relative;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#fff,#e2e5e9 75%);border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
-.lineup img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}.lineup img.ok{opacity:1}
-.bars{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
-.bars h3{font-size:24px;margin-bottom:6px}
-.bar{display:grid;grid-template-columns:4.4em minmax(0,1fr) 4.6em;gap:14px;align-items:center;font-size:17px;font-weight:600}
-.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#9aa0a7,#d9dce0 60%,#b3afab)}
-.bar b{text-align:end;font-weight:700}
-.eg{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px;font-size:19px}
-.eg b{font-size:30px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-@media(max-width:860px){.guide{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="guide">
-  <div class="wrap">
-    <div class="sh"><h2 data-t="guide_title">Understand screw size</h2></div>
-    <div class="eg"><b>25 × 8</b><span data-t="guide_eg">= 25 mm long, No. 8 thick (about 4.2 mm)</span></div>
-    <div class="guide">
-      <div class="lineup"><span class="ld"></span><img id="lineupImg" alt="Core-9 CSK screws in six sizes at true relative scale: 13 × 4, 25 × 6, 38 × 8, 50 × 10, 75 × 12, 125 × 14"></div>
-      <div class="bars" id="bars"></div>
-    </div>
-  <div class="calc" id="calc"><h3 data-t="calc_t">Hinge calculator</h3>
-      <label><span data-t="calc_doors">Number of doors</span><input id="cDoors" type="number" min="1" value="12" inputmode="numeric"></label>
-      <div><span class="lbl" data-t="calc_per" style="display:block;font-weight:700;font-size:16px;margin-bottom:6px">Hinges on each door</span><div class="seg2 three" id="cPer"><button type="button" data-per="2" aria-pressed="true">2</button><button type="button" data-per="3" aria-pressed="false">3</button><button type="button" data-per="4" aria-pressed="false">4</button></div></div>
-      <div class="out"><div><span data-t="calc_h">hinges</span><b id="cH">24</b></div><div><span data-t="calc_p">pairs</span><b id="cP">12</b></div></div>
-      <label style="grid-column:1/-1"><span data-t="calc_pick">Which hinge?</span><select id="cSel" class="csel" style="height:52px;font-size:17px"></select></label>
-      <div class="cres" id="cRes"></div>
-      <button class="btn" id="cAdd" style="grid-column:1/-1;min-height:56px"></button>
-      <p data-t="calc_note">Tall or heavy doors need more hinges.</p></div>
-  </div>
-</section>
 
 <style>
 #bulk{background:linear-gradient(135deg,#292826,#1b1a18);color:#fff}
@@ -651,6 +620,7 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
   <div class="sum" id="sum"></div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
+<div class="qfix" id="qfix" hidden><div class="qfp"><div></div></div><div class="qft"><b id="qfN"></b><small id="qfM"></small></div><button class="btn" id="qfGo"></button></div>
 <div class="toast" id="toast" role="status"></div>
 <style id="sys">
 /* ---- Core-9 design system, pass 2: tighter scale, one dark tone, hairlines instead of heavy boxes ---- */
@@ -703,9 +673,6 @@ nav.main a{font-size:15px;font-weight:600;padding:8px 12px}
 .csel{height:44px;font-size:15px;border-radius:10px}.cadd .qty{border-radius:10px}.cadd .qty button{height:42px}.cadd .qty input{height:42px;font-size:17px}
 .cb .btn{min-height:46px;font-size:15.5px}
 /* calculator, finder, reasons, bulk */
-.calc{border-radius:18px;padding:20px}.calc h3{font-size:20px}.calc label{font-size:14.5px}.calc input{height:48px;font-size:18px;border-radius:10px}.calc .seg2 button{min-height:48px}
-.calc .out b{font-size:28px;font-weight:700}.calc .out span{font-size:11.5px;letter-spacing:.12em}
-.cres{border-radius:14px}.cres b{font-size:17px}.cres span{font-size:15px}.cres .tot{font-size:22px;font-weight:700}
 .job{border-radius:14px;font-size:15px;font-weight:600;min-height:104px;padding:16px 10px 14px}.job svg{width:36px;height:36px}
 .sugg h3{font-size:17px}.sg{border-radius:14px}.sg b{font-size:17px}.sg span{font-size:14.5px}
 .why li{border-radius:14px;padding:16px;background:var(--pearl)}.why li>b{width:32px;height:32px;font-size:14px}.why h3{font-size:16.5px}.why p{font-size:14.5px}
@@ -755,7 +722,7 @@ footer h3{color:#fff}footer p,footer li,footer .muted{color:#a09c97}footer b,foo
 /* size and type tags: quiet gold lettering on the picture, no pill */
 .badge.gold{padding:0;border:0;background:none;color:rgba(230,201,131,.82);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;left:12px;top:11px}
 /* every product sits in the same dark spotlight as the top picture */
-.ph,.coll .im,.viewer,.cres .th,.th,.lineup{background:radial-gradient(ellipse 62% 58% at 50% 46%,#4c4844 0%,#211f1d 46%,#0e0d0c 100%)}
+.ph,.coll .im,.viewer,.th{background:radial-gradient(ellipse 62% 58% at 50% 46%,#4c4844 0%,#211f1d 46%,#0e0d0c 100%)}
 #bulk{background:linear-gradient(180deg,#181716,#0d0c0b)}#bulk h2{font-size:clamp(24px,2.6vw,36px)}
 .bulkp{font-size:17px;margin:12px 0 20px}.step{font-size:16px;border-radius:14px;padding:12px 16px;grid-template-columns:44px minmax(0,1fr)}.step span{width:44px;height:44px}.step span svg{width:22px;height:22px}
 footer{font-size:15px}.fc{font-size:15px}footer h3{font-size:17px}
@@ -856,8 +823,7 @@ const T = {
   your_cart:'Your cart',empty:'Your cart is empty',see:'See products',remove:'Remove',undo:'Undo',subtotal:'Price',discount:'Bulk discount',delivery:'Delivery',free:'Free',total:'Total',
   more_free:x=>`Add ${x} more for free delivery`,addr_opt:'Add name and address',name:'Your name',address:'Address or area',
   sent_t:'Your order is ready in WhatsApp',sent_p:'Press Send in WhatsApp. We will call you to confirm.',order_no:'Order number',again:'Open WhatsApp again',done:'Done',added:'Added to cart',view_cart:'View cart',
-  guide_title:'Understand screw size',guide_eg:'= 25 mm long, No. 8 thick (about 4.2 mm)',bars:'Thickness by gauge',
-  bulk_title:'Buying in bulk?',t1:'1 to 9 packs',t1v:'Normal price',t2:'10 to 49 packs',t3:'50 packs or more',off:'off',bulk_btn:'Ask bulk price on WhatsApp',
+    bulk_title:'Buying in bulk?',t1:'1 to 9 packs',t1v:'Normal price',t2:'10 to 49 packs',t3:'50 packs or more',off:'off',bulk_btn:'Ask bulk price on WhatsApp',
   how_title:'How to order',s1:'Choose product and size',s2:'Add to cart',s3:'Send on WhatsApp. We call and deliver.',
   about:'Core-9 is the hardware brand of Shah Enterprises, Mumbai. Fasteners and fittings made to one standard.',contact:'Contact',addr_l:'Shop address',tba:'to be added',good:'Good to know',freedel:'Free delivery above ₹999',imgnote:'Product pictures are 3D models.',box:(b,n)=>`Full box: ${b} pcs (${n} packs)`},
  hi:{screws:'स्क्रू',hinges:'कब्ज़े',guide:'साइज़ गाइड',bulk:'थोक ऑर्डर',chat:'चैट',cart:'कार्ट',brandline:'हमारा अपना ब्रांड',hero_title:'<span>Core-9</span> स्क्रू और कब्ज़े',hero_sub:'स्टेनलेस स्टील। मज़बूत और जंग-मुक्त। WhatsApp पर ऑर्डर करें।',hint:'हर प्रोडक्ट को 3D में घुमाकर देखें',tag0:'स्टेनलेस CSK स्क्रू',tag1:'स्टेनलेस बट कब्ज़ा',
@@ -868,8 +834,7 @@ const T = {
   your_cart:'आपका कार्ट',empty:'कार्ट खाली है',see:'प्रोडक्ट देखें',remove:'हटाएँ',undo:'वापस लाएँ',subtotal:'कीमत',discount:'थोक छूट',delivery:'डिलीवरी',free:'फ्री',total:'कुल',
   more_free:x=>`${x} और जोड़ें, डिलीवरी फ्री`,addr_opt:'नाम और पता जोड़ें',name:'आपका नाम',address:'पता या इलाका',
   sent_t:'आपका ऑर्डर WhatsApp में तैयार है',sent_p:'WhatsApp में Send दबाएँ। हम कॉल करके पक्का करेंगे।',order_no:'ऑर्डर नंबर',again:'WhatsApp फिर खोलें',done:'ठीक है',added:'कार्ट में जोड़ा',view_cart:'कार्ट देखें',
-  guide_title:'स्क्रू का साइज़ समझें',guide_eg:'= 25 mm लंबा, नंबर 8 मोटा (लगभग 4.2 mm)',bars:'गेज के हिसाब से मोटाई',
-  bulk_title:'थोक में खरीदना है?',t1:'1 से 9 पैक',t1v:'सामान्य कीमत',t2:'10 से 49 पैक',t3:'50 या ज़्यादा पैक',off:'छूट',bulk_btn:'थोक भाव WhatsApp पर पूछें',
+    bulk_title:'थोक में खरीदना है?',t1:'1 से 9 पैक',t1v:'सामान्य कीमत',t2:'10 से 49 पैक',t3:'50 या ज़्यादा पैक',off:'छूट',bulk_btn:'थोक भाव WhatsApp पर पूछें',
   how_title:'ऑर्डर कैसे करें',s1:'प्रोडक्ट और साइज़ चुनें',s2:'कार्ट में डालें',s3:'WhatsApp पर भेजें। हम कॉल करके डिलीवर करेंगे।',
   about:'Core-9, शाह एंटरप्राइज़ेज़, मुंबई का हार्डवेयर ब्रांड है। फास्टनर और फिटिंग, एक ही मानक पर बने।',contact:'संपर्क',addr_l:'दुकान का पता',tba:'जल्द जोड़ा जाएगा',good:'जानकारी',freedel:'₹999 से ऊपर डिलीवरी फ्री',imgnote:'प्रोडक्ट की तस्वीरें 3D मॉडल हैं।',box:(b,n)=>`पूरा बॉक्स: ${b} पीस (${n} पैक)`},
  gu:{screws:'સ્ક્રૂ',hinges:'મિજાગરા',guide:'સાઇઝ ગાઇડ',bulk:'જથ્થાબંધ ઓર્ડર',chat:'ચેટ',cart:'કાર્ટ',brandline:'અમારી પોતાની બ્રાન્ડ',hero_title:'<span>Core-9</span> સ્ક્રૂ અને મિજાગરા',hero_sub:'સ્ટેનલેસ સ્ટીલ. મજબૂત અને કાટ-મુક્ત. WhatsApp પર ઓર્ડર કરો.',hint:'દરેક પ્રોડક્ટને 3Dમાં ફેરવીને જુઓ',tag0:'સ્ટેનલેસ CSK સ્ક્રૂ',tag1:'સ્ટેનલેસ બટ મિજાગરું',
@@ -880,8 +845,7 @@ const T = {
   your_cart:'તમારું કાર્ટ',empty:'કાર્ટ ખાલી છે',see:'પ્રોડક્ટ જુઓ',remove:'કાઢો',undo:'પાછું લાવો',subtotal:'કિંમત',discount:'જથ્થાબંધ છૂટ',delivery:'ડિલિવરી',free:'ફ્રી',total:'કુલ',
   more_free:x=>`${x} વધુ ઉમેરો, ડિલિવરી ફ્રી`,addr_opt:'નામ અને સરનામું ઉમેરો',name:'તમારું નામ',address:'સરનામું અથવા વિસ્તાર',
   sent_t:'તમારો ઓર્ડર WhatsAppમાં તૈયાર છે',sent_p:'WhatsAppમાં Send દબાવો. અમે કોલ કરીને પાકું કરીશું.',order_no:'ઓર્ડર નંબર',again:'WhatsApp ફરી ખોલો',done:'બરાબર',added:'કાર્ટમાં ઉમેર્યું',view_cart:'કાર્ટ જુઓ',
-  guide_title:'સ્ક્રૂની સાઇઝ સમજો',guide_eg:'= 25 mm લાંબો, નંબર 8 જાડો (આશરે 4.2 mm)',bars:'ગેજ પ્રમાણે જાડાઈ',
-  bulk_title:'જથ્થાબંધ ખરીદવું છે?',t1:'1 થી 9 પેક',t1v:'સામાન્ય કિંમત',t2:'10 થી 49 પેક',t3:'50 કે વધુ પેક',off:'છૂટ',bulk_btn:'જથ્થાબંધ ભાવ WhatsApp પર પૂછો',
+    bulk_title:'જથ્થાબંધ ખરીદવું છે?',t1:'1 થી 9 પેક',t1v:'સામાન્ય કિંમત',t2:'10 થી 49 પેક',t3:'50 કે વધુ પેક',off:'છૂટ',bulk_btn:'જથ્થાબંધ ભાવ WhatsApp પર પૂછો',
   how_title:'ઓર્ડર કેવી રીતે કરવો',s1:'પ્રોડક્ટ અને સાઇઝ પસંદ કરો',s2:'કાર્ટમાં ઉમેરો',s3:'WhatsApp પર મોકલો. અમે કોલ કરીને ડિલિવર કરીશું.',
   about:'Core-9 એ શાહ એન્ટરપ્રાઇઝિસ, મુંબઈની હાર્ડવેર બ્રાન્ડ છે. ફાસ્ટનર અને ફિટિંગ, એક જ ધોરણે બનેલાં.',contact:'સંપર્ક',addr_l:'દુકાનનું સરનામું',tba:'જલ્દી ઉમેરાશે',good:'જાણવા જેવું',freedel:'₹999 થી વધુ પર ડિલિવરી ફ્રી',imgnote:'પ્રોડક્ટના ફોટા 3D મોડલ છે.',box:(b,n)=>`આખું બોક્સ: ${b} પીસ (${n} પેક)`}
 };
@@ -1098,7 +1062,11 @@ document.addEventListener('click', e => {
     if (navigator.share) navigator.share({title:text, text, url}).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
   if (e.target.closest('#clearMe')) { cust = {mode:'D', when:'soon'}; saveCust(); renderDetails(); }
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-sent="1"]')) { cart = []; saveCart(); renderCart(); } }, true);
+let pendingLast = null;
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-sent]') && pendingLast) { try { localStorage.setItem('se-last2', JSON.stringify(pendingLast)); } catch (x) {} pendingLast = null; renderAgain(); }
+  if (e.target.closest('[data-sent="1"]')) { cart = []; saveCart(); renderCart(); }
+}, true);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-order]'); if (!a) return;
   if (a.id === 'sendWa' && !a.dataset.ok) {
@@ -1107,8 +1075,7 @@ document.addEventListener('click', e => {
     $('#fErr').textContent = t(bad[1]); $('#' + bad[0])?.focus(); return;
   }
   const id = a.dataset.order, href = a.href; sentFrom = buyNow ? 'item' : 'cart';
-  try { localStorage.setItem('se-last2', JSON.stringify({t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])})); } catch (x) {}
-  renderAgain();
+  pendingLast = {t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])};   // kept aside; it becomes the Buy Again order only on "Yes, I sent it"
   setTimeout(() => showSent(id, href), 300);
 });
 function showSent(id, href) {
@@ -1131,8 +1098,7 @@ function applyLang() {
   $('#h1').innerHTML = t('hero_title');
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
-  $('#bars').innerHTML = `<h3>${esc(t('bars'))}</h3>` + Object.entries(GD).map(([g, d]) => `<div class="bar"><span>No. ${g}</span><span><i style="width:${(d / 6.3 * 100).toFixed(0)}%"></i></span><b>${d.toFixed(1)} mm</b></div>`).join('');
-  render(); renderFinder(); renderQO(); renderAgain(); renderDealer(); calc(); renderCart();
+  render(); renderFinder(); renderQO(); renderAgain(); renderDealer(); renderCart();
   if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
 }
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
@@ -1189,21 +1155,21 @@ Object.assign(T.en, {"hero_sub": "Behind every great finish.", "f1": "Years of E
 Object.assign(T.hi, {"hero_sub": "हर उत्कृष्ट कारीगरी के पीछे।", "f1": "साल का अनुभव", "f2": "रिटेल पार्टनर", "f3": "क्वालिटी चेक", "f4": "ऑर्डर डिलीवरी", "story_title": "Core-9 क्यों?", "story_sub": "हर डिब्बे के पीछे एक परिवार का नाम।", "story_p": "हम मुंबई का एक पारिवारिक हार्डवेयर व्यापार हैं। 35 साल से ज़्यादा समय से दुकानदार और कारीगर हमसे भरोसे पर माल लेते हैं। Core-9 हमारा अपना ब्रांड है। Core यानी अंदर का वह हिस्सा जो सही होना ही चाहिए। 9 हमारे परिवार का प्रिय अंक है, इसलिए हम इसे उसी चीज़ पर लगाते हैं जिस पर हमें गर्व है।", "prom_title": "Core-9 स्टैंडर्ड", "p1": "सही नाप", "p2": "डिब्बे में पूरी गिनती", "p3": "साफ़, तेज़ चूड़ी", "p4": "हेड फिसलता नहीं", "p5": "जंग से बचाव", "p6": "कब्ज़ा आराम से चलता है", "p7": "एक जैसी फिनिश", "p8": "मज़बूत पैकिंग", "p9": "सही दाम, सबके लिए एक", "material": "किससे बना"});
 Object.assign(T.gu, {"hero_sub": "દરેક ઉત્તમ કારીગરીની પાછળ.", "f1": "વર્ષનો અનુભવ", "f2": "રિટેલ પાર્ટનર", "f3": "ક્વોલિટી ચેક", "f4": "ઓર્ડર ડિલિવરી", "story_title": "Core-9 કેમ?", "story_sub": "દરેક બોક્સ પાછળ એક પરિવારનું નામ.", "story_p": "અમે મુંબઈનો એક પારિવારિક હાર્ડવેર વેપાર છીએ. 35 વર્ષથી વધુ સમયથી દુકાનદારો અને કારીગરો અમારી પાસેથી ભરોસે માલ લે છે. Core-9 અમારી પોતાની બ્રાન્ડ છે. Core એટલે અંદરનો એ ભાગ જે સાચો હોવો જ જોઈએ. 9 અમારા પરિવારનો પ્રિય અંક છે, એટલે અમે તેને એ જ વસ્તુ પર મૂકીએ છીએ જેના પર અમને ગર્વ છે.", "prom_title": "Core-9 સ્ટાન્ડર્ડ", "p1": "સાચું માપ", "p2": "બોક્સમાં પૂરી ગણતરી", "p3": "સાફ, ધારદાર આંટા", "p4": "હેડ લપસતું નથી", "p5": "કાટ સામે રક્ષણ", "p6": "મિજાગરું સરળ ચાલે", "p7": "એકસરખી ફિનિશ", "p8": "મજબૂત પેકિંગ", "p9": "વાજબી ભાવ, બધા માટે એક", "material": "શેમાંથી બનેલું"});
 const MAT = {"core9-csk": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "core9-pan": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "drywall": {"en": "Hardened steel, black coated", "hi": "कड़ा स्टील, काली कोटिंग", "gu": "કઠણ સ્ટીલ, કાળું કોટિંગ"}, "chipboard": {"en": "Steel, zinc coated", "hi": "स्टील, ज़िंक कोटिंग", "gu": "સ્ટીલ, ઝિંક કોટિંગ"}, "selfdrill": {"en": "Steel, zinc coated", "hi": "स्टील, ज़िंक कोटिंग", "gu": "સ્ટીલ, ઝિંક કોટિંગ"}, "softclose": {"en": "Steel, nickel coated", "hi": "स्टील, निकल कोटिंग", "gu": "સ્ટીલ, નિકલ કોટિંગ"}, "autoclose": {"en": "Steel, nickel coated", "hi": "स्टील, निकल कोटिंग", "gu": "સ્ટીલ, નિકલ કોટિંગ"}, "ssbutt": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "brassbutt": {"en": "Solid brass", "hi": "ठोस पीतल", "gu": "નક્કર પિત્તળ"}, "piano": {"en": "Stainless steel", "hi": "स्टेनलेस स्टील", "gu": "સ્ટેનલેસ સ્ટીલ"}, "glass": {"en": "Zinc alloy, chrome coated", "hi": "ज़िंक अलॉय, क्रोम कोटिंग", "gu": "ઝિંક એલોય, ક્રોમ કોટિંગ"}};
-Object.assign(T.en, {calc_pick:'Which hinge?', calc_add:n => `Add ${n} pairs to cart`, qo_list:'Selected so far', qo_added:n => `${n} added to cart. Keep adding or view cart.`});
-Object.assign(T.hi, {calc_pick:'कौन सा कब्ज़ा?', calc_add:n => `${n} जोड़ी कार्ट में डालें`, qo_list:'अब तक चुना', qo_added:n => `${n} कार्ट में जोड़े। और चुनें या कार्ट देखें।`});
-Object.assign(T.gu, {calc_pick:'કયું મિજાગરું?', calc_add:n => `${n} જોડી કાર્ટમાં ઉમેરો`, qo_list:'અત્યાર સુધી પસંદ કર્યું', qo_added:n => `${n} કાર્ટમાં ઉમેર્યા. વધુ ઉમેરો અથવા કાર્ટ જુઓ.`});
+Object.assign(T.en, {qo_list:'Selected so far', qo_added:n => `${n} added to cart. Keep adding or view cart.`});
+Object.assign(T.hi, {qo_list:'अब तक चुना', qo_added:n => `${n} कार्ट में जोड़े। और चुनें या कार्ट देखें।`});
+Object.assign(T.gu, {qo_list:'અત્યાર સુધી પસંદ કર્યું', qo_added:n => `${n} કાર્ટમાં ઉમેર્યા. વધુ ઉમેરો અથવા કાર્ટ જુઓ.`});
 Object.assign(T.en, {sent_yes:'Yes, I sent it', sent_no:'Not sent yet. Keep my cart.', err_addr:'Please write your address or shop name', sent_p:'Press Send in WhatsApp. We will call you to confirm.'});
 Object.assign(T.hi, {sent_yes:'हाँ, भेज दिया', sent_no:'अभी नहीं भेजा। कार्ट रहने दें।', err_addr:'कृपया अपना पता या दुकान का नाम लिखें'});
 Object.assign(T.gu, {sent_yes:'હા, મોકલી દીધું', sent_no:'હજી મોકલ્યું નથી. કાર્ટ રહેવા દો.', err_addr:'કૃપા કરીને તમારું સરનામું અથવા દુકાનનું નામ લખો'});
-Object.assign(T.en, {"qo_title": "Quick Order", "qo_sub": "Know your sizes? Fill the quantities and add everything in one tap.", "qo_add": "Add all to cart", "qo_clear": "Clear", "qo_sel": "selected", "qo_price": "Price", "qo_qty": "Quantity", "srch_ph": "Search: 25×8, kitchen, kabja…", "srch_btn": "Search", "did": "Showing results for", "try_t": "Try one of these", "ask_wa": "Ask us on WhatsApp", "again_t": "Your last order", "again_btn": "Order again", "again_note": "Today’s prices apply.", "share": "Share", "clear_me": "Clear my saved details", "calc_t": "Hinge calculator", "calc_doors": "Number of doors", "calc_per": "Hinges on each door", "calc_h": "hinges", "calc_p": "pairs", "calc_note": "Tall or heavy doors need more hinges.", "topbar": "Made in India · 304 Stainless Steel · Since 1990", "skip": "Skip to products", "area": "Delivery across Mumbai. Other cities on request.", "ret": "Unopened boxes exchanged within 7 days (sample policy)", "pick_size": "Choose size", "err_date": "Please choose a date"});
-Object.assign(T.hi, {"qo_title": "क्विक ऑर्डर", "qo_sub": "साइज़ पता है? मात्रा भरें और एक बार में सब कार्ट में डालें।", "qo_add": "सब कार्ट में डालें", "qo_clear": "हटाएँ", "qo_sel": "चुने", "qo_price": "दाम", "qo_qty": "मात्रा", "srch_ph": "खोजें: 25×8, रसोई, कब्ज़ा…", "srch_btn": "खोजें", "did": "इसके नतीजे दिखा रहे हैं", "try_t": "इनमें से कोई आज़माएँ", "ask_wa": "WhatsApp पर पूछें", "again_t": "आपका पिछला ऑर्डर", "again_btn": "फिर से ऑर्डर करें", "again_note": "आज के दाम लागू होंगे।", "share": "शेयर करें", "clear_me": "मेरी सेव की हुई जानकारी हटाएँ", "calc_t": "कब्ज़ा कैलकुलेटर", "calc_doors": "दरवाज़ों की संख्या", "calc_per": "हर दरवाज़े पर कब्ज़े", "calc_h": "कब्ज़े", "calc_p": "जोड़ी", "calc_note": "ऊँचे या भारी दरवाज़ों में ज़्यादा कब्ज़े लगते हैं।", "topbar": "भारत में निर्मित · 304 स्टेनलेस स्टील · 1990 से", "skip": "सीधे प्रोडक्ट पर जाएँ", "area": "पूरे मुंबई में डिलीवरी। दूसरे शहर माँग पर।", "ret": "बंद डिब्बे 7 दिन में बदले जाते हैं (नमूना नीति)", "pick_size": "साइज़ चुनें", "err_date": "कृपया तारीख चुनें"});
-Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "સાઇઝ ખબર છે? જથ્થો ભરો અને એક જ વારમાં બધું કાર્ટમાં ઉમેરો.", "qo_add": "બધું કાર્ટમાં ઉમેરો", "qo_clear": "કાઢો", "qo_sel": "પસંદ", "qo_price": "ભાવ", "qo_qty": "જથ્થો", "srch_ph": "શોધો: 25×8, રસોડું, મિજાગરું…", "srch_btn": "શોધો", "did": "આના પરિણામો બતાવીએ છીએ", "try_t": "આમાંથી કોઈ અજમાવો", "ask_wa": "WhatsApp પર પૂછો", "again_t": "તમારો છેલ્લો ઓર્ડર", "again_btn": "ફરી ઓર્ડર કરો", "again_note": "આજના ભાવ લાગુ પડશે.", "share": "શેર કરો", "clear_me": "મારી સાચવેલી માહિતી કાઢી નાખો", "calc_t": "મિજાગરા કેલ્ક્યુલેટર", "calc_doors": "દરવાજાની સંખ્યા", "calc_per": "દરેક દરવાજે મિજાગરા", "calc_h": "મિજાગરા", "calc_p": "જોડી", "calc_note": "ઊંચા કે ભારે દરવાજામાં વધુ મિજાગરા જોઈએ.", "topbar": "ભારતમાં નિર્મિત · 304 સ્ટેનલેસ સ્ટીલ · 1990 થી", "skip": "સીધા પ્રોડક્ટ પર જાઓ", "area": "આખા મુંબઈમાં ડિલિવરી. બીજા શહેર માંગ પર.", "ret": "બંધ બોક્સ 7 દિવસમાં બદલી શકાય (નમૂના નીતિ)", "pick_size": "સાઇઝ પસંદ કરો", "err_date": "કૃપા કરીને તારીખ પસંદ કરો"});
+Object.assign(T.en, {"qo_title": "Quick Order", "qo_sub": "Know your sizes? Fill the quantities and add everything in one tap.", "qo_add": "Add all to cart", "qo_clear": "Clear", "qo_sel": "selected", "qo_price": "Price", "qo_qty": "Quantity", "srch_ph": "Search: 25×8, kitchen, kabja…", "srch_btn": "Search", "did": "Showing results for", "try_t": "Try one of these", "ask_wa": "Ask us on WhatsApp", "again_t": "Your last order", "again_btn": "Order again", "again_note": "Today’s prices apply.", "share": "Share", "clear_me": "Clear my saved details", "topbar": "Made in India · 304 Stainless Steel · Since 1990", "skip": "Skip to products", "area": "Delivery across Mumbai. Other cities on request.", "ret": "Unopened boxes exchanged within 7 days (sample policy)", "pick_size": "Choose size", "err_date": "Please choose a date"});
+Object.assign(T.hi, {"qo_title": "क्विक ऑर्डर", "qo_sub": "साइज़ पता है? मात्रा भरें और एक बार में सब कार्ट में डालें।", "qo_add": "सब कार्ट में डालें", "qo_clear": "हटाएँ", "qo_sel": "चुने", "qo_price": "दाम", "qo_qty": "मात्रा", "srch_ph": "खोजें: 25×8, रसोई, कब्ज़ा…", "srch_btn": "खोजें", "did": "इसके नतीजे दिखा रहे हैं", "try_t": "इनमें से कोई आज़माएँ", "ask_wa": "WhatsApp पर पूछें", "again_t": "आपका पिछला ऑर्डर", "again_btn": "फिर से ऑर्डर करें", "again_note": "आज के दाम लागू होंगे।", "share": "शेयर करें", "clear_me": "मेरी सेव की हुई जानकारी हटाएँ", "topbar": "भारत में निर्मित · 304 स्टेनलेस स्टील · 1990 से", "skip": "सीधे प्रोडक्ट पर जाएँ", "area": "पूरे मुंबई में डिलीवरी। दूसरे शहर माँग पर।", "ret": "बंद डिब्बे 7 दिन में बदले जाते हैं (नमूना नीति)", "pick_size": "साइज़ चुनें", "err_date": "कृपया तारीख चुनें"});
+Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "સાઇઝ ખબર છે? જથ્થો ભરો અને એક જ વારમાં બધું કાર્ટમાં ઉમેરો.", "qo_add": "બધું કાર્ટમાં ઉમેરો", "qo_clear": "કાઢો", "qo_sel": "પસંદ", "qo_price": "ભાવ", "qo_qty": "જથ્થો", "srch_ph": "શોધો: 25×8, રસોડું, મિજાગરું…", "srch_btn": "શોધો", "did": "આના પરિણામો બતાવીએ છીએ", "try_t": "આમાંથી કોઈ અજમાવો", "ask_wa": "WhatsApp પર પૂછો", "again_t": "તમારો છેલ્લો ઓર્ડર", "again_btn": "ફરી ઓર્ડર કરો", "again_note": "આજના ભાવ લાગુ પડશે.", "share": "શેર કરો", "clear_me": "મારી સાચવેલી માહિતી કાઢી નાખો", "topbar": "ભારતમાં નિર્મિત · 304 સ્ટેનલેસ સ્ટીલ · 1990 થી", "skip": "સીધા પ્રોડક્ટ પર જાઓ", "area": "આખા મુંબઈમાં ડિલિવરી. બીજા શહેર માંગ પર.", "ret": "બંધ બોક્સ 7 દિવસમાં બદલી શકાય (નમૂના નીતિ)", "pick_size": "સાઇઝ પસંદ કરો", "err_date": "કૃપા કરીને તારીખ પસંદ કરો"});
 Object.assign(T.en, {qo_prod:'Product', qo_put:'Add to list', qo_list:'Your list', qo_sub:'Choose product, size and quantity. Build your list, then add it all to the cart.'});
 Object.assign(T.hi, {qo_prod:'प्रोडक्ट', qo_put:'सूची में जोड़ें', qo_list:'आपकी सूची', qo_sub:'प्रोडक्ट, साइज़ और मात्रा चुनें। सूची बनाएँ, फिर सब एक साथ कार्ट में डालें।'});
 Object.assign(T.gu, {qo_prod:'પ્રોડક્ટ', qo_put:'યાદીમાં ઉમેરો', qo_list:'તમારી યાદી', qo_sub:'પ્રોડક્ટ, સાઇઝ અને જથ્થો પસંદ કરો. યાદી બનાવો, પછી બધું એકસાથે કાર્ટમાં ઉમેરો.'});
-Object.assign(T.en, {start:'Start shopping', tap:'Tap to see all', coll_title:'What do you need?', calc_t:'How many hinges do I need?', each:'each', total:'Total'});
-Object.assign(T.hi, {start:'खरीदारी शुरू करें', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', calc_t:'मुझे कितने कब्ज़े चाहिए?', each:'प्रति', total:'कुल'});
-Object.assign(T.gu, {start:'ખરીદી શરૂ કરો', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', calc_t:'મારે કેટલાં મિજાગરાં જોઈએ?', each:'દીઠ', total:'કુલ'});
+Object.assign(T.en, {start:'Start shopping', tap:'Tap to see all', coll_title:'What do you need?', each:'each', total:'Total'});
+Object.assign(T.hi, {start:'खरीदारी शुरू करें', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', each:'प्रति', total:'कुल'});
+Object.assign(T.gu, {start:'ખરીદી શરૂ કરો', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', each:'દીઠ', total:'કુલ'});
 Object.assign(T.en, {"why_t": "9 core reasons", "why_e": "Why professionals choose Core-9", "r1t": "True to size", "r1d": "What the box says is what you get.", "r2t": "Full count, every box", "r2d": "100 means 100.", "r3t": "Engineered to hold", "r3d": "Drives in straight. The head does not strip.", "r4t": "Corrosion protected", "r4d": "The right material for each job, stated on every product.", "r5t": "Precision fit", "r5d": "Movement checked before packing.", "r6t": "Consistent finish", "r6d": "Every piece looks the same as the last.", "r7t": "Sealed and protected", "r7d": "Reaches you clean and undamaged.", "r8t": "One price for all", "r8d": "The same for every customer.", "r9t": "A family name behind it", "r9d": "Supplying Mumbai’s hardware shops for over 35 years."});
 Object.assign(T.hi, {"why_t": "9 मुख्य कारण", "why_e": "कारीगर Core-9 क्यों चुनते हैं", "r1t": "हर बार सही नाप", "r1d": "डिब्बे पर जो लिखा है, वही मिलता है।", "r2t": "हर डिब्बे में पूरी गिनती", "r2d": "100 मतलब 100।", "r3t": "मज़बूत पकड़ के लिए बना", "r3d": "सीधा कसता है। हेड घिसता नहीं।", "r4t": "जंग से बचाव", "r4d": "हर काम के लिए सही मटीरियल, हर प्रोडक्ट पर लिखा हुआ।", "r5t": "सटीक फिटिंग", "r5d": "पैकिंग से पहले चाल जाँची जाती है।", "r6t": "एक जैसी फिनिश", "r6d": "हर पीस पिछले जैसा ही दिखता है।", "r7t": "सीलबंद और सुरक्षित", "r7d": "आप तक साफ़ और सही हालत में पहुँचता है।", "r8t": "सबके लिए एक दाम", "r8d": "हर ग्राहक के लिए एक ही।", "r9t": "पीछे एक परिवार का नाम", "r9d": "35 साल से ज़्यादा समय से मुंबई की हार्डवेयर दुकानों को सप्लाई।"});
 Object.assign(T.gu, {"why_t": "9 મુખ્ય કારણો", "why_e": "કારીગરો Core-9 કેમ પસંદ કરે છે", "r1t": "દર વખતે સાચું માપ", "r1d": "બોક્સ પર જે લખ્યું છે, તે જ મળે છે.", "r2t": "દરેક બોક્સમાં પૂરી ગણતરી", "r2d": "100 એટલે 100.", "r3t": "મજબૂત પકડ માટે બનેલું", "r3d": "સીધું બેસે છે. હેડ ઘસાતું નથી.", "r4t": "કાટ સામે રક્ષણ", "r4d": "દરેક કામ માટે યોગ્ય મટીરિયલ, દરેક પ્રોડક્ટ પર લખેલું.", "r5t": "ચોક્કસ ફિટિંગ", "r5d": "પેકિંગ પહેલાં ચાલ તપાસાય છે.", "r6t": "એકસરખી ફિનિશ", "r6d": "દરેક પીસ આગળના જેવો જ દેખાય છે.", "r7t": "સીલબંધ અને સુરક્ષિત", "r7d": "તમારા સુધી સાફ અને સલામત પહોંચે છે.", "r8t": "બધા માટે એક ભાવ", "r8d": "દરેક ગ્રાહક માટે એક જ.", "r9t": "પાછળ એક પરિવારનું નામ", "r9d": "35 વર્ષથી વધુ સમયથી મુંબઈની હાર્ડવેર દુકાનોને સપ્લાય."});
@@ -1257,11 +1223,11 @@ function renderFinder() {
   box.querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
 }
 $('#jobs').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; jobSel = jobSel === b.dataset.job ? '' : b.dataset.job; renderFinder(); if (jobSel) $('#sugg').scrollIntoView({block:'nearest'}); });
-Object.assign(T.en, {boxof:n => `box of ${n}`, per100:r => `${r} per 100 pcs`, qo_sub:'Pick a product and set the quantities. Your order builds as you go.', qo_order:'Your order', qo_items:n => n === 1 ? '1 item' : `${n} items`, qo_empty:'Set a quantity and your order builds here.', qo_review:'Review order', min_ok:'Minimum order reached', addr_note:'We will confirm delivery details on WhatsApp.',
+Object.assign(T.en, {boxof:n => `box of ${n}`, per100:r => `${r} per 100 pcs`, qo_sub:'Pick a product and set the quantities. Your order builds as you go.', qo_order:'Your order', qo_items:n => n === 1 ? '1 item' : `${n} items`, qo_empty:'Set a quantity and your order builds here.', qo_review:'Review order', qb_sizes:n => n === 1 ? '1 size' : `${n} sizes`, qb_more:(x, m) => `${x} more to reach ${m}`, min_ok:'Minimum order reached', addr_note:'We will confirm delivery details on WhatsApp.',
   dl_p:'We are taking Core-9 to hardware shops across India. Tell us about your business and we will reply with dealer prices.', df_type:'Business type', df_r:'Hardware retailer', df_w:'Wholesaler', df_d:'Distributor', df_c:'Contractor', df_name:'Business name', df_name_ph:'Shop or company name', df_city:'City and state', df_city_ph:'e.g. Ahmedabad, Gujarat', df_int:'Product interest', df_all:'All products', df_send:'Send enquiry on WhatsApp'});
-Object.assign(T.hi, {boxof:n => `${n} पीस का बॉक्स`, per100:r => `${r} प्रति 100 पीस`, qo_sub:'प्रोडक्ट चुनें और मात्रा भरें। आपका ऑर्डर साथ-साथ बनता जाता है।', qo_order:'आपका ऑर्डर', qo_items:n => `${n} आइटम`, qo_empty:'मात्रा भरें, आपका ऑर्डर यहाँ बनता जाएगा।', qo_review:'ऑर्डर देखें', min_ok:'न्यूनतम ऑर्डर पूरा हुआ', addr_note:'डिलीवरी की जानकारी हम WhatsApp पर पक्की करेंगे।',
+Object.assign(T.hi, {boxof:n => `${n} पीस का बॉक्स`, per100:r => `${r} प्रति 100 पीस`, qo_sub:'प्रोडक्ट चुनें और मात्रा भरें। आपका ऑर्डर साथ-साथ बनता जाता है।', qo_order:'आपका ऑर्डर', qo_items:n => `${n} आइटम`, qo_empty:'मात्रा भरें, आपका ऑर्डर यहाँ बनता जाएगा।', qo_review:'ऑर्डर देखें', qb_sizes:n => `${n} साइज़`, qb_more:(x, m) => `${m} के लिए ${x} और`, min_ok:'न्यूनतम ऑर्डर पूरा हुआ', addr_note:'डिलीवरी की जानकारी हम WhatsApp पर पक्की करेंगे।',
   dl_p:'हम Core-9 को पूरे भारत की हार्डवेयर दुकानों तक ले जा रहे हैं। अपने व्यापार के बारे में बताएँ, हम डीलर भाव के साथ जवाब देंगे।', df_type:'व्यापार का प्रकार', df_r:'हार्डवेयर रिटेलर', df_w:'होलसेलर', df_d:'डिस्ट्रीब्यूटर', df_c:'कॉन्ट्रैक्टर', df_name:'व्यापार का नाम', df_name_ph:'दुकान या कंपनी का नाम', df_city:'शहर और राज्य', df_city_ph:'जैसे अहमदाबाद, गुजरात', df_int:'किस प्रोडक्ट में रुचि', df_all:'सभी प्रोडक्ट', df_send:'WhatsApp पर पूछताछ भेजें'});
-Object.assign(T.gu, {boxof:n => `${n} પીસનું બોક્સ`, per100:r => `100 પીસના ${r}`, qo_sub:'પ્રોડક્ટ પસંદ કરો અને જથ્થો ભરો. તમારો ઓર્ડર સાથે સાથે બનતો જાય છે.', qo_order:'તમારો ઓર્ડર', qo_items:n => `${n} આઇટમ`, qo_empty:'જથ્થો ભરો, તમારો ઓર્ડર અહીં બનતો જશે.', qo_review:'ઓર્ડર જુઓ', min_ok:'ઓછામાં ઓછો ઓર્ડર પૂરો થયો', addr_note:'ડિલિવરીની વિગતો અમે WhatsApp પર પાકી કરીશું.',
+Object.assign(T.gu, {boxof:n => `${n} પીસનું બોક્સ`, per100:r => `100 પીસના ${r}`, qo_sub:'પ્રોડક્ટ પસંદ કરો અને જથ્થો ભરો. તમારો ઓર્ડર સાથે સાથે બનતો જાય છે.', qo_order:'તમારો ઓર્ડર', qo_items:n => `${n} આઇટમ`, qo_empty:'જથ્થો ભરો, તમારો ઓર્ડર અહીં બનતો જશે.', qo_review:'ઓર્ડર જુઓ', qb_sizes:n => `${n} સાઇઝ`, qb_more:(x, m) => `${m} માટે ${x} વધુ`, min_ok:'ઓછામાં ઓછો ઓર્ડર પૂરો થયો', addr_note:'ડિલિવરીની વિગતો અમે WhatsApp પર પાકી કરીશું.',
   dl_p:'અમે Core-9 ને આખા ભારતની હાર્ડવેર દુકાનો સુધી લઈ જઈ રહ્યા છીએ. તમારા વ્યવસાય વિશે જણાવો, અમે ડીલર ભાવ સાથે જવાબ આપીશું.', df_type:'વ્યવસાયનો પ્રકાર', df_r:'હાર્ડવેર રિટેલર', df_w:'હોલસેલર', df_d:'ડિસ્ટ્રિબ્યુટર', df_c:'કોન્ટ્રાક્ટર', df_name:'વ્યવસાયનું નામ', df_name_ph:'દુકાન કે કંપનીનું નામ', df_city:'શહેર અને રાજ્ય', df_city_ph:'દા.ત. અમદાવાદ, ગુજરાત', df_int:'કયા પ્રોડક્ટમાં રસ', df_all:'બધા પ્રોડક્ટ', df_send:'WhatsApp પર પૂછપરછ મોકલો'});
 // ---------- Quick Order: one order, built straight in the cart ----------
 // every plus and minus here changes the cart itself. There is no second list to transfer and nothing is lost on reload
@@ -1283,8 +1249,23 @@ function qoSum() {
   el.innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
     (cart.length ? `<div class="qlist">` + cart.map((l, i) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s); return `<div class="ql"><div><b>${esc(tr(p.n))} · ${esc(l.s)}</b><small>${l.qty} × ${esc(unit(p, v))} · ${inr(v.p)}</small></div><span class="am">${inr(v.p * l.qty)}</span><button class="qx" data-qrm="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`; }).join('') + `</div>` : `<p class="qempty">${esc(t('qo_empty'))}</p>`) +
     minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p><button class="btn" id="qoGo" ${cart.length ? '' : 'disabled'}>${esc(t('qo_review'))}</button>`;
+  qfSync();
   document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
+// phone only: while Quick Order is on screen and something is picked, a slim bar keeps the count, total and minimum-order gap in sight. It steps aside when the full order summary itself is on screen
+const QF = {quick:false, sum:false};
+function qfSync() {
+  const el = document.getElementById('qfix'); if (!el) return; const tt = totals(cart), ok = tt.total >= MIN_ORDER, show = QF.quick && !QF.sum && cart.length > 0;
+  $('#qfN').textContent = `${t('qb_sizes')(cart.length)} · ${inr(tt.total)}`; $('#qfM').textContent = ok ? t('min_ok') : t('qb_more')(inr(MIN_ORDER - tt.total), inr(MIN_ORDER)); $('#qfGo').textContent = t('qo_review');
+  el.classList.toggle('ok', ok); el.querySelector('.qfp div').style.width = Math.min(100, tt.total / MIN_ORDER * 100).toFixed(1) + '%';
+  QF.show = show; if (show) { el.hidden = false; requestAnimationFrame(() => QF.show && el.classList.add('on')); } else { el.classList.remove('on'); if (!cart.length) el.hidden = true; }
+  document.body.classList.toggle('qfix-on', show);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => { QF.quick = es[0].isIntersecting; qfSync(); }, {rootMargin:'-80px 0px -120px 0px'}).observe($('#quick'));
+  new IntersectionObserver(es => { QF.sum = es[0].isIntersecting; qfSync(); }, {rootMargin:'0px 0px -90px 0px'}).observe($('#qoS'));
+}
+$('#qfGo').addEventListener('click', openCart);
 function renderQO() {
   const tab = QTABS.find(x => x[0] === QO.tab) || QTABS[0], prods = tab[1].map(id => byId[id]), p0 = prods[0], multi = prods.length > 1;
   $('#qoP').innerHTML = QTABS.map(([k, ids]) => `<button data-qt="${k}" aria-pressed="${k === tab[0]}">${esc(ids.length > 1 ? t('stoppers') : tr(byId[k].n))}</button>`).join('');
@@ -1292,7 +1273,7 @@ function renderQO() {
   if (groups.length && !groups.includes(QO.g[tab[0]])) QO.g[tab[0]] = (p0.pose && p0.v.find(x => x.len === p0.pose.len && x.gauge === p0.pose.gauge)?.g) || groups[0];
   const g = QO.g[tab[0]];
   $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length;
-  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}${v.box ? ' · ' + esc(t('per100')(inr(v.rate))) : ''}</small></div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
+  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}</small>${v.box ? `<small>${esc(t('per100')(inr(v.rate)))}</small>` : ''}</div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
   qoSum();
 }
 $('#quick').addEventListener('click', e => {
@@ -1332,19 +1313,6 @@ function renderAgain() {
   const o = lastOrder(), items = o ? o.it.map(([id, sz, qn]) => ({p:byId[id], v:byId[id]?.v.find(x => x.s === sz), qn})).filter(x => x.v) : [];
   $('#again').innerHTML = items.length ? `<div class="again"><div><h3>${esc(t('again_t'))}</h3><p>${items.slice(0, 3).map(x => `${esc(tr(x.p.n))} ${esc(x.v.s)} × ${x.qn}`).join(' · ')}${items.length > 3 ? ` · +${items.length - 3}` : ''}</p><small>${inr(items.reduce((a, x) => a + x.v.p * x.qn, 0))} · ${esc(t('again_note'))}</small></div><button class="btn" id="againBtn">${esc(t('again_btn'))}</button></div>` : '';
 }
-function calc() {
-  const d = Math.max(1, Math.min(9999, Math.floor(+$('#cDoors').value) || 1)), per = +$('#cPer [aria-pressed=true]').dataset.per, pairs = Math.ceil(d * per / 2);
-  $('#cH').textContent = d * per; $('#cP').textContent = pairs;
-  const sel = $('#cSel'), keep = sel.value;
-  sel.innerHTML = P.filter(p => p.c === 'hinges' && p.u === 'Pair').flatMap(p => p.v.map(v => `<option value="${esc(p.id + '|' + v.s)}">${esc(tr(p.n))} · ${esc(v.s)} · ${inr(v.p)}</option>`)).join(''); if (keep) sel.value = keep;
-  const [hid, hs] = sel.value.split('|'), hp = byId[hid], hv = hp?.v.find(x => x.s === hs);
-  $('#cRes').innerHTML = hv ? `<div class="th">${imgTag(hp.id, 0, '', tr(hp.n))}</div><div><b>${esc(tr(hp.n))}</b><span>${esc(hv.s)}</span><span>${pairs} ${esc(t('calc_p'))} × ${inr(hv.p)}</span></div><div class="tot"><small>${esc(t('total'))}</small>${inr(pairs * hv.p)}</div>` : '';
-  $('#cRes').querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK('hinges'); im.classList.add('ok'); } });
-  $('#cAdd').innerHTML = `<svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('calc_add')(pairs))}`; $('#cAdd').dataset.n = pairs;
-}
-$('#calc').addEventListener('click', e => { if (!e.target.closest('#cAdd')) return; const [id, sz] = $('#cSel').value.split('|'); if (byId[id]?.v.some(x => x.s === sz)) addToCart(id, sz, +$('#cAdd').dataset.n || 1); });
-$('#calc').addEventListener('input', calc); $('#calc').addEventListener('change', calc);
-$('#cPer').addEventListener('click', e => { const b = e.target.closest('[data-per]'); if (!b) return; $('#cPer').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 function render() {
   document.body.classList.toggle('cat-screws', st.cat === 'screws'); document.body.classList.toggle('cat-hinges', st.cat === 'hinges'); document.body.classList.toggle('cat-stoppers', st.cat === 'stoppers');
   placeShop();
@@ -1374,7 +1342,7 @@ function placeShop() {
   else if ($('#collections').nextElementSibling !== shop) $('#collections').after(shop);
 }
 addEventListener('resize', () => placeShop());
-$('#top').after($('.facts').parentElement, $('#collections'), $('#shop'), $('#guide'), $('#story'), $('#quick'));
+$('#top').after($('.facts').parentElement, $('#collections'), $('#shop'), $('#story'), $('#quick'));
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; st.q = ''; $('#q').value = ''; render(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
 $('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
@@ -1555,7 +1523,7 @@ addEventListener('se3d-fail', useFallback);
 addEventListener('se3d', () => { $('#top').classList.remove('loading'); if (cur && byId[cur.id]) mount3d(); });
 setTimeout(() => { if (!window.SE3D) useFallback(); }, 12000);
 window.SHOP = {P, setImg, GD, tag:k => t(k)};
-for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['collStoppers', 'collStoppers'], ['lineupImg', 'lineup']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
+for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['collStoppers', 'collStoppers']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
 // ---------- shop owner: printable bill and order book ----------
 // Fill these in: they print on every bill.
 const SHOP = {addr:'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W), Mumbai 400067', phone:'', gstin:''};
@@ -1776,7 +1744,7 @@ async function exportCsv() {
 }
 
 applyLang(); route();
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}); document.querySelectorAll('.facts, #quick .wrap, #collections .cols, #finder .wrap, #story .wrap, #bulk .wrap, #guide .wrap, #shop .wrap').forEach(el => { el.classList.add('rv'); io.observe(el); }); }
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'}); document.querySelectorAll('.facts, #quick .wrap, #collections .cols, #finder .wrap, #story .wrap, #bulk .wrap, #shop .wrap').forEach(el => { el.classList.add('rv'); io.observe(el); }); }
 }
 </script>
 
@@ -2201,15 +2169,6 @@ async function stills() {
     const ps = POSE[p.model.type];
     for (let i = 0; i < (FINE ? 2 : 1); i++) SHOP.setImg(p.id, i, await shot(() => build({...p.model, angle:i ? 95 : undefined}, v).obj, {rot:ps[i][0], dir:ps[i][1], k:p.model.type === 'screw' ? .82 : .95}));
   }
-  const anchors = [];
-  SHOP.setImg('lineup', 0, await shot(() => {
-    const g = new THREE.Group(); let x = 0;
-    for (const [l, ga] of [[13, 4], [25, 6], [38, 8], [50, 10], [75, 12], [125, 14]]) {
-      const s = screw({len:l, gauge:ga, head:'csk'}); s.obj.position.set(x, l, 0); s.obj.rotation.y = x; g.add(s.obj);
-      const a = new THREE.Object3D(); a.position.set(x, -11, 0); g.add(a); anchors.push([a, `${l} × ${ga}`]); x += 32;
-    }
-    return g;
-  }, {w:1600, h:1000, dir:[0, .1, 1], k:.66, labels:anchors}));
   await turn('collScrews', [
     () => screw({len:50, gauge:10, head:'csk'}).obj,
     () => screw({len:50, gauge:10, head:'pan'}).obj
