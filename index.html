@@ -46,6 +46,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
   <symbol id="i-screw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-2 4H9z"/><path d="M10 7v10l2 4 2-4V7"/><path d="M10 10l4-1.5M10 13l4-1.5M10 16l4-1.5"/></symbol>
   <symbol id="i-hinge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><rect x="10.5" y="3" width="3" height="18" rx="1.5"/><circle cx="6.8" cy="8" r=".9" fill="currentColor"/><circle cx="6.8" cy="16" r=".9" fill="currentColor"/><circle cx="17.2" cy="8" r=".9" fill="currentColor"/><circle cx="17.2" cy="16" r=".9" fill="currentColor"/></symbol>
@@ -198,6 +199,43 @@ body:not(.cat-screws):not(.cat-hinges):not(.cat-stoppers) #shop{display:none}
 .qline .rm{width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);font-size:15px;color:#555}
 @media(max-width:860px){.qform{grid-template-columns:1fr 1fr}.qform label:first-child{grid-column:1/-1}.qform .btn{grid-column:1/-1}.qline{grid-template-columns:minmax(0,1fr) auto auto;font-size:15.5px}.qline .am{display:none}}
 #toast.pop{animation:tpop .42s cubic-bezier(.2,.9,.3,1.2)}@keyframes tpop{0%{opacity:0;translate:0 26px;scale:.94}100%{opacity:1;translate:0 0;scale:1}}@media(prefers-reduced-motion:reduce){#toast.pop{animation:tpop .2s linear}}
+.qoh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.vobtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(230,201,131,.6);background:rgba(230,201,131,.1);color:#e6c983;font-weight:700;font-size:15px;white-space:nowrap}
+.vo{position:fixed;inset:0;z-index:70;background:rgba(20,19,18,.58);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+.vo.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
+.voc{position:relative;width:min(560px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;background:#fff;color:var(--ink);border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
+.vo.on .voc{transform:none}
+@media(min-width:861px){.vo{align-items:center;padding:24px}.voc{border-radius:22px;max-height:88vh;padding:26px 24px 22px}}
+.voc .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--pearl);font-size:22px;line-height:1;color:#444}
+.voc h2{font-size:24px;margin:0 46px 14px 0}
+.volang{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}.volang>span{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.vochips{display:flex;gap:8px}.vochips button{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:16px;color:var(--ink)}
+.vochips button[aria-pressed=true]{background:#1b1a18;border-color:#1b1a18;color:#fff}
+.vomic{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border-radius:16px;border:0;background:#e6c983;color:#1b1a18;font-weight:800;font-size:18px}
+.vomic .vodot{display:grid;place-items:center}
+.vomic.live{background:#1b1a18;color:#fff}.vomic.live .vodot{color:#ff7a6b;animation:vopulse 1.1s ease-in-out infinite}
+@keyframes vopulse{50%{opacity:.35;scale:.86}}
+.voheard{margin:10px 2px 0;font-size:16px;color:#44413d;font-style:italic}.voheard:empty{display:none}
+.voerr{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fdf0ee;color:#9c2b1f;font-weight:600;font-size:15px}
+.volink{margin-top:12px;background:none;border:0;padding:6px 0;color:#6b5a2e;font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
+.votype{display:grid;gap:10px;margin-top:12px}.votype textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:500 16px/1.45 inherit;font-family:inherit;resize:vertical;min-height:96px;color:var(--ink)}
+.votype .btn{min-height:48px;background:#1b1a18;color:#fff}
+#voRev h3{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;margin:20px 0 4px}#voRev h3 small{font-size:13px;color:var(--mute);font-weight:700}
+.voi{display:grid;grid-template-columns:26px minmax(0,1fr) auto 34px;gap:8px 10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.voi.unk{grid-template-columns:26px minmax(0,1fr) 34px}
+.vos{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#e4f3ea;color:#11864a}
+.voi.need .vos{background:#fbefd3;color:#8a5f1c}.voi.unk .vos{background:#fdf0ee;color:#9c2b1f}
+.vob b{display:block;font-size:16.5px;font-weight:800;line-height:1.25}.vob small{display:block;font-size:13.5px;color:var(--mute);font-weight:600;margin-top:2px}
+.vob .vow{color:#8a5f1c}.voi.unk .vow{color:#9c2b1f}.vob .vor{font-weight:500;font-style:italic}.vob .von{color:#44413d}
+.vop{display:grid;gap:5px;margin-top:8px}.vop span{font-size:14px;font-weight:700;color:#8a5f1c}.vop select{height:46px;border:1.5px solid #b8893b;border-radius:10px;font:700 15.5px/1 inherit;font-family:inherit;padding:0 8px;width:100%;min-width:0;background:#fff;color:var(--ink)}
+.voq{display:grid;justify-items:end;gap:4px}.voq .qty button{width:38px;height:40px;font-size:20px}.voq .qty input{width:44px;font-size:17px}.voq .qty button[disabled]{opacity:.35}
+.voi.need .voq .qty input:placeholder-shown{background:#fbefd3}
+.voa{font-weight:800;font-variant-numeric:tabular-nums;font-size:15.5px}
+.voi .qx{width:34px;height:34px;border-radius:50%;border:0;background:var(--pearl);color:#666;font-size:13px;display:grid;place-items:center;padding:0}
+.vof{border-top:1px solid var(--line);padding-top:6px}.vofx{margin:8px 0 0;font-weight:700;font-size:14.5px;color:#8a5f1c}.vomn{margin:2px 0 0;font-size:14px;font-weight:700;color:#8a5f1c}
+.vof .btn{width:100%;min-height:54px;margin-top:12px}.vof .btn[disabled]{opacity:.4}
+.vopriv{margin:14px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}.vopriv[hidden]{display:none}
+@media(max-width:560px){.voi{grid-template-columns:26px minmax(0,1fr) 34px}.voi .vob{grid-column:2}.voi .qx{grid-column:3;grid-row:1}.voi .voq{grid-column:2/4;grid-row:2;display:flex;justify-content:space-between;align-items:center;width:100%}.vochips button{padding:0 13px}}
 .qfix{display:none}
 @media(max-width:860px){
 .qfix{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:11px 14px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px rgba(0,0,0,.2);transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
@@ -254,7 +292,7 @@ body.qfix-on .toast.on{bottom:92px}
 <section class="sec qo" id="quick">
   <div class="wrap">
     <div id="again"></div>
-    <div class="sh"><div><span class="eyebrow">Core-9</span><h2 data-t="qo_title">Quick Order</h2></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
+    <div class="sh"><div><span class="eyebrow">Core-9</span><div class="qoh"><h2 data-t="qo_title">Quick Order</h2><button type="button" class="vobtn" id="voOpen"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Voice Order</span></button></div></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
     <div class="qo2"><div><div class="qtabs" id="qoP"></div><div class="qtabs sm" id="qoG"></div><div class="qrows" id="qoR"></div></div><aside class="qsum" id="qoS" aria-live="polite"></aside></div>
   </div>
 </section>
@@ -620,6 +658,7 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
   <div class="sum" id="sum"></div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
+<div class="vo" id="vo" role="dialog" aria-modal="true" aria-labelledby="voT" aria-hidden="true"><div class="voc"><button type="button" class="x" data-voclose aria-label="Close">×</button><div id="voTop"></div><div id="voRev"></div><p class="vopriv" id="voPriv" data-t="vo_priv"></p></div></div>
 <div class="qfix" id="qfix" hidden><div class="qfp"><div></div></div><div class="qft"><b id="qfN"></b><small id="qfM"></small></div><button class="btn" id="qfGo"></button></div>
 <div class="toast" id="toast" role="status"></div>
 <style id="sys">
@@ -1098,7 +1137,7 @@ function applyLang() {
   $('#h1').innerHTML = t('hero_title');
   $('#q').placeholder = t('search');
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
-  render(); renderFinder(); renderQO(); renderAgain(); renderDealer(); renderCart();
+  render(); renderFinder(); renderQO(); renderAgain(); renderDealer(); renderCart(); voLabel();
   if (cur) { $('#info').innerHTML = infoHTML(); vfoot(); }
 }
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; L = b.dataset.l; try { localStorage.setItem('se-lang', L); } catch (x) {} applyLang(); }));
@@ -1309,6 +1348,407 @@ document.addEventListener('click', e => {
   const a = e.target.closest('#dealerLink'); if (a && !a.dataset.ok) { e.preventDefault(); (DF.name.trim() ? $('#dfCity') : $('#dfName')).focus(); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'dfName') DF.name = e.target.value; else if (e.target.id === 'dfCity') DF.city = e.target.value; else if (e.target.id === 'dfInt') DF.int = e.target.value; else return; dfLink(); });
+// ---------- order reader: turns a spoken, typed or pasted list into order lines ----------
+// It never guesses. A line is "ok" only when product, exact size and quantity are all certain; anything else is handed back
+// as "need" (with the valid choices) or "unknown" (with the words as given), for the customer to settle on the review sheet.
+function voMake(P) {
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const SCREW = byId['core9-csk'].v, HINGE = byId.lhinge.v;
+  const W = (v, ...words) => words.forEach(w => { DICT[w] = v; }), DICT = {};
+  W({t:'prod', v:'csk'}, 'csk', 'countersunk', 'flathead', 'सीएसके', 'सीएसक', 'સીએસકે');
+  W({t:'prod', v:'pan'}, 'pan', 'panhead', 'पैन', 'पेन', 'પેન', 'પૅન');
+  W({t:'prod', v:'screw'}, 'screw', 'screws', 'स्क्रू', 'सक्रू', 'स्क्रु', 'इस्क्रू', 'સ્ક્રૂ', 'સ્ક્રુ', 'pech', 'pench', 'पेच', 'पेंच', 'પેચ');
+  W({t:'prod', v:'hinge'}, 'hinge', 'hinges', 'lhinge', 'हिंज', 'हिन्ज', 'हिंजेस', 'कब्जा', 'कब्जे', 'कबजा', 'kabja', 'kabza', 'kabje', 'kabze', 'મિજાગરા', 'મિજાગરું', 'મિજાગરો', 'મીજાગરા', 'mijagra', 'mijagara', 'હિંજ', 'હિન્જ');
+  W({t:'prod', v:'magnet'}, 'magnet', 'magnets', 'मैग्नेट', 'मैगनेट', 'मेग्नेट', 'चुंबक', 'chumbak', 'મેગ્નેટ', 'મૅગ્નેટ', 'ચુંબક');
+  W({t:'prod', v:'catcher'}, 'catcher', 'catchers', 'कैचर', 'केचर', 'कैचर्स', 'કેચર', 'કૅચર');
+  W({t:'prod', v:'stopper'}, 'stopper', 'stoppers', 'स्टॉपर', 'स्टोपर', 'સ્ટોપર');
+  W({t:'col', v:'white'}, 'white', 'सफेद', 'safed', 'व्हाइट', 'वाइट', 'સફેદ', 'વ્હાઇટ', 'વાઇટ');
+  W({t:'col', v:'ivory'}, 'ivory', 'आइवरी', 'आईवरी', 'આઇવરી', 'આઈવરી');
+  W({t:'col', v:'brown'}, 'brown', 'ब्राउन', 'भूरा', 'bhura', 'બ્રાઉન');
+  W({t:'unit', v:'box'}, 'box', 'boxes', 'बॉक्स', 'बाक्स', 'बोक्स', 'बक्सा', 'बक्से', 'डिब्बा', 'डिब्बे', 'डब्बा', 'डब्बे', 'dabba', 'dabbe', 'dibba', 'dibbe', 'dabbo', 'બોક્સ', 'બૉક્સ', 'ડબ્બા', 'ડબ્બો', 'ડબા', 'packet', 'packets', 'pkt', 'pkts', 'पैकेट', 'पाकेट', 'પેકેટ', 'પૅકેટ');
+  W({t:'unit', v:'pcs'}, 'piece', 'pieces', 'pcs', 'pc', 'nos', 'nag', 'nang', 'नग', 'नंग', 'पीस', 'पीसेस', 'પીસ', 'નંગ');
+  W({t:'unit', v:'dozen'}, 'dozen', 'darjan', 'दर्जन', 'ડઝન');
+  W({t:'inch'}, 'inch', 'inches', 'इंच', 'इन्च', 'ઇંચ', 'ઈંચ');
+  W({t:'mm'}, 'mm', 'एमएम', 'मिमी', 'મીમી', 'મિમી');
+  W({t:'no'}, 'no', 'number', 'num', 'नंबर', 'नम्बर', 'નંબર', 'gauge', 'गेज', 'ગેજ');
+  W({t:'x'}, 'x', 'by', 'into', 'cross', 'बाय', 'बाई', 'बाइ', 'गुणा', 'guna', 'બાય', 'બાઇ', 'બાઈ', 'ગુણ્યા');
+  W({t:'sep'}, 'and', 'aur', 'और', 'तथा', 'tatha', 'ane', 'અને', 'તથા', 'plus', 'phir', 'फिर', 'then', 'પછી');
+  W({t:'to'}, 'to', 'se', 'से', 'थी', 'thi', 'થી', 'jagah', 'जगह', 'જગ્યાએ', 'instead');
+  W({t:'cmd', v:'change'}, 'change', 'badlo', 'badal', 'बदलो', 'बदल', 'બદલો', 'બદલ');
+  W({t:'cmd', v:'remove'}, 'remove', 'delete', 'cancel', 'hatao', 'hata', 'हटाओ', 'हटा', 'निकालो', 'nikalo', 'कैंसल', 'કાઢો', 'કાઢી', 'રદ');
+  W({t:'point'}, 'point', 'पॉइंट', 'पाइंट', 'દશાંશ', 'પોઇન્ટ', 'dot');
+  W({t:'frac', v:.5, add:true}, 'saadhe', 'sadhe', 'साढे', 'સાડા', 'sada');
+  W({t:'frac', v:.25, add:true}, 'sava', 'sawa', 'सवा', 'સવા');
+  W({t:'frac', v:-.25, add:true}, 'paune', 'पौने', 'પોણા', 'pona');
+  W({t:'num', v:1.5, w:1}, 'dedh', 'डेढ', 'દોઢ', 'dodh');
+  W({t:'num', v:2.5, w:1}, 'dhai', 'adhai', 'ढाई', 'અઢી', 'adhi');
+  for (const w of ['ke', 'ka', 'ki', 'ko', 'के', 'का', 'की', 'को', 'na', 'ni', 'ના', 'ની', 'નો', 'નું', 'ने', 'ને', 'chahiye', 'चाहिए', 'चाहिये', 'joiye', 'જોઈએ', 'જોઇએ', 'please', 'plz', 'pls', 'send', 'bhejo', 'bhej', 'भेजो', 'भेज', 'moklo', 'મોકલો', 'order', 'ऑर्डर', 'ઓર્ડર', 'mujhe', 'मुझे', 'mane', 'મને', 'dena', 'देना', 'dedo', 'de', 'दे', 'aapo', 'આપો', 'head', 'हेड', 'હેડ', 'phillips', 'philips', 'फिलिप्स', 'ફિલિપ્સ', 'door', 'डोर', 'ડોર', 'size', 'साइज', 'સાઇઝ', 'wala', 'wale', 'wali', 'वाला', 'वाले', 'वाली', 'વાળા', 'વાળી', 'of', 'the', 'a', 'i', 'need', 'want', 'give', 'me', 'l', 'el', 'एल', 'એલ', 'type', 'ss', 'steel', 'stainless', 'hai', 'है', 'che', 'છે', 'it', 'make', 'karo', 'करो', 'કરો', 'kar', 'कर', 'in', 'colour', 'color', 'रंग', 'રંગ', 'ek', 'हां', 'ha', 'ok', 'okay', 'for', 'my', 'with', 'qty', 'quantity', 'each', 'hello', 'hi', 'namaste', 'bhai', 'भाई', 'ભાઈ', 'ji', 'जी', 'sir', 'sirf', 'only', 'thanks', 'thank', 'you', 'dhanyavad', 'core', 'core9', 'shah', 'enterprises', 'item', 'items', 'list', 'total', 'mein', 'में', 'માં', 'ma', 'bhi', 'भी', 'પણ'])
+    if (!DICT[w]) DICT[w] = {t:'stop'};
+  // number words. "risky" ones are ordinary words too (do = give, so, bar, be), so they count as numbers only right beside a unit, a size or a product
+  const NUM = {}, RISK = {};
+  const N = (v, ...words) => words.forEach(w => { NUM[w] = v; }), R = (v, ...words) => words.forEach(w => { RISK[w] = v; });
+  ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'].forEach((w, i) => N(i, w));
+  ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'].forEach((w, i) => N((i + 2) * 10, w)); N(40, 'fourty');
+  N(1, 'ek', 'एक', 'એક'); N(2, 'दो', 'બે'); R(2, 'do', 'be'); N(3, 'teen', 'tin', 'तीन', 'tran', 'ત્રણ'); N(4, 'char', 'chaar', 'चार', 'ચાર'); N(5, 'paanch', 'panch', 'pach', 'पांच', 'पाँच', 'પાંચ');
+  N(6, 'chhe', 'chhah', 'chah', 'chha', 'छह', 'छः', 'छे', 'છ'); N(7, 'saat', 'sat', 'सात', 'સાત'); N(8, 'aath', 'ath', 'आठ', 'આઠ'); N(9, 'nau', 'नौ', 'નવ'); R(9, 'nav'); N(10, 'das', 'dus', 'दस', 'દસ');
+  N(11, 'gyarah', 'gyara', 'ग्यारह', 'agiyar', 'agyar', 'અગિયાર'); N(12, 'barah', 'bara', 'बारह', 'બાર'); R(12, 'bar'); N(13, 'terah', 'tera', 'तेरह', 'તેર'); R(13, 'ter'); N(14, 'chaudah', 'chauda', 'चौदह', 'chaud', 'ચૌદ');
+  N(15, 'pandrah', 'pandra', 'पंद्रह', 'पन्द्रह', 'pandar', 'પંદર'); N(16, 'solah', 'sola', 'सोलह', 'સોળ'); R(16, 'sol'); N(17, 'satrah', 'satra', 'सत्रह', 'સત્તર'); N(18, 'atharah', 'athara', 'अठारह', 'adhar', 'અઢાર');
+  N(19, 'unnis', 'उन्नीस', 'ognis', 'ઓગણીસ'); N(20, 'bees', 'bis', 'बीस', 'vis', 'વીસ'); N(21, 'ikkis', 'इक्कीस'); N(22, 'bais', 'बाईस'); N(24, 'chaubis', 'चौबीस'); N(25, 'pachees', 'pachis', 'pacchis', 'पच्चीस', 'પચ્ચીસ', 'પચીસ');
+  N(30, 'tees', 'tis', 'तीस', 'tris', 'ત્રીસ'); N(32, 'battis', 'बत्तीस', 'batris', 'બત્રીસ'); N(35, 'paintees', 'paintis', 'पैंतीस', 'pantris', 'પાંત્રીસ'); N(38, 'adtees', 'adtis', 'अडतीस', 'adtris', 'આડત્રીસ');
+  N(40, 'chalis', 'chalees', 'चालीस', 'ચાલીસ'); N(45, 'paintalis', 'पैंतालीस', 'pistalis', 'પિસ્તાલીસ'); N(50, 'pachas', 'pachaas', 'पचास', 'પચાસ'); N(60, 'saath', 'साठ', 'saith', 'સાઠ');
+  N(75, 'pachhattar', 'pachattar', 'पचहत्तर', 'pachotter', 'પંચોતેર'); N(100, 'sau', 'सौ', 'સો'); R(100, 'so'); N(1000, 'hazar', 'hajar', 'हजार', 'હજાર', 'thousand'); N(100, 'hundred');
+  const TENS = new Set(['twenty', 'thirty', 'forty', 'fourty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']), ONES = new Set(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']);
+  const MULT = new Set(['hundred', 'sau', 'सौ', 'સો', 'so', 'hazar', 'hajar', 'हजार', 'હજાર', 'thousand']);
+  const INCH = [[.375, 9.5], [.5, 13], [.625, 16], [.75, 19], [1, 25], [1.25, 32], [1.5, 38], [1.75, 45], [2, 50], [2.5, 65], [3, 75], [4, 100], [5, 125], [6, 150]];
+  const MS = {2:'ii', 4:'iv', 5:'v'};
+  const digits = s => s.replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/[૦-૯]/g, d => '૦૧૨૩૪૫૬૭૮૯'.indexOf(d));
+
+  function tokens(text) {
+    let s = digits(String(text).normalize('NFC').toLowerCase()).replace(/\u093c/g, '').replace(/[\u200b-\u200d\ufeff]/g, '');
+    s = s.replace(/[“”„‟″]/g, '"').replace(/[’‘`´]/g, "'").replace(/½/g, ' 1/2 ').replace(/¼/g, ' 1/4 ').replace(/¾/g, ' 3/4 ');
+    s = s.replace(/core\s*-?\s*9/g, ' ').replace(/c\.?\s?s\.?\s?k\b\.?/g, ' csk ').replace(/सी\s?एस\s?के/g, ' csk ').replace(/સી\s?એસ\s?કે/g, ' csk ').replace(/counter\s+sunk/g, ' csk ').replace(/flat\s+head/g, ' csk ').replace(/pan\s*-?\s*head/g, ' pan ');
+    s = s.replace(/(^|[^a-z])l\s*-\s*hinge/g, '$1 hinge').replace(/(^|[^a-z])no\./g, '$1no ').replace(/#/g, ' no ');
+    s = s.replace(/(^|[^a-z0-9])m\s*-?\s*([245])(?![0-9.])/g, (m, p, d) => p + ' msize' + MS[d] + ' ').replace(/(एम|એમ)\s*-?\s*([245])(?![0-9.])/g, (m, p, d) => ' msize' + MS[d] + ' ');
+    s = s.split('\n').map(l => { const m = l.match(/^\s*(?:[-•*·]+\s*)?(\d{1,2})\s*[).]\s+(.*)$/); return m && /\d/.test(m[2]) ? m[2] : l.replace(/^\s*[-•*·]+\s*/, ''); }).join('\n');   // "1) csk 25x8 5 box": the 1) is a list number, not a quantity
+    s = s.replace(/(\d+)\s+(\d)\s*\/\s*(\d)(?=\s*(?:"|''|inch|इंच|इन्च|ઇંચ|ઈંચ))/g, (m, a, b, c) => ' ' + (+a + b / c) + ' ').replace(/(^|[^0-9.])(\d)\s*\/\s*(\d)(?=\s*(?:"|''|inch|इंच|इन्च|ઇંચ|ઈંચ))/g, (m, p, b, c) => p + ' ' + (b / c) + ' ');
+    s = s.replace(/(\d)\s*(?:"|'')/g, '$1 inch ').replace(/(\d)\s*[x×*\/]\s*(?=\d)/g, '$1 x ').replace(/[×*]/g, ' x ');
+    s = s.replace(/[\n,;|।+&]+/g, ' \u0001 ').replace(/\.(?!\d)/g, ' \u0001 ').replace(/[-–—=:()\[\]{}!?'"\/\\_]+/g, ' ');
+    s = s.replace(/(\d)([^\d.\s])/g, '$1 $2').replace(/([^\d.\s])(\d)/g, '$1 $2');
+    const raw = s.split(/\s+/).filter(Boolean), out = [];
+    for (let i = 0; i < raw.length; i++) {
+      const w = raw[i], nx = raw[i + 1], pv = out[out.length - 1];
+      if (w === '\u0001') { out.push({t:'sep'}); continue; }
+      if (/^\d+(\.\d+)?$/.test(w)) { out.push({t:'num', v:+w, src:w}); continue; }
+      if (/^msize(ii|iv|v)$/.test(w)) { const n = {ii:2, iv:4, v:5}[w.slice(5)]; out.push({t:'msize', v:'M' + n, src:'M' + n}); continue; }
+      if (w in RISK) {   // beside a unit, a size sign, another number word or a product: a number. Otherwise an ordinary word
+        const near = nx && (DICT[nx]?.t === 'unit' || DICT[nx]?.t === 'x' || DICT[nx]?.t === 'prod' || DICT[nx]?.t === 'inch' || MULT.has(nx)) || pv && (pv.t === 'x' || pv.t === 'no');
+        if (near) { out.push({t:'num', v:RISK[w], src:w, word:w}); continue; }
+        if (DICT[w]) { out.push({...DICT[w], src:w}); continue; }
+        out.push({t:'stop', src:w}); continue;
+      }
+      if (w in NUM && !(w === 'ek' && !nx)) { out.push({t:'num', v:NUM[w], src:w, word:w}); continue; }
+      if (DICT[w]) { out.push({...DICT[w], src:w}); continue; }
+      out.push({t:'word', src:w});
+    }
+    // join number words: twenty five, do sau, one hundred twenty, saadhe nau, nau point paanch
+    const j = [];
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i], b = out[i + 1], c = out[i + 2];
+      if (a.t === 'frac' && b?.t === 'num') { j.push({t:'num', v:b.v + a.v, src:a.src + ' ' + b.src}); i++; continue; }
+      if (a.t === 'num' && b?.t === 'point' && c?.t === 'num' && c.v < 10 && Number.isInteger(c.v)) { j.push({t:'num', v:+(a.v + '.' + c.v), src:a.src + ' ' + b.src + ' ' + c.src}); i += 2; continue; }
+      if (a.t === 'num' && a.word && TENS.has(a.word) && b?.t === 'num' && b.word && ONES.has(b.word)) { j.push({t:'num', v:a.v + b.v, src:a.src + ' ' + b.src}); i++; continue; }
+      if (a.t === 'num' && b?.t === 'num' && b.word && MULT.has(b.word) && a.v < 100 && !(a.word && MULT.has(a.word))) {
+        let v = a.v * b.v, src = a.src + ' ' + b.src, k = i + 2;
+        if (out[k]?.t === 'sep' && out[k].src === 'and' && out[k + 1]?.t === 'num' && out[k + 1].word) k++;
+        const t1 = out[k], t2 = out[k + 1];
+        if (t1?.t === 'num' && t1.word && !MULT.has(t1.word) && t1.v < b.v && Number.isInteger(t1.v)) { v += t1.v; src += ' ' + t1.src; k++; if (TENS.has(t1.word) && t2?.t === 'num' && t2.word && ONES.has(t2.word)) { v += t2.v; src += ' ' + t2.src; k++; } }
+        j.push({t:'num', v, src}); i = k - 1; continue;
+      }
+      j.push(a);
+    }
+    return j;
+  }
+
+  const screwSize = (len, gauge) => SCREW.find(v => v.len === len && v.gauge === gauge);
+  const inchToMm = x => (INCH.find(r => Math.abs(r[0] - x) < 1e-6) || [])[1];
+  const name = p => p.n.en;
+
+  // split the token stream into one group per order line. Commas and "and" split; so does the shape of the words, because speech arrives without commas
+  function groups(all) {
+    const tk = all.filter(x => x.t !== 'stop'), out = []; let g = null;
+    const fresh = () => { g = {prods:[], col:null, msize:null, chains:[], lens:[], gauge:null, qty:null, bares:[], words:[], src:[], cmd:null, to:false}; out.push(g); };
+    const fam = x => (x === 'csk' || x === 'pan' || x === 'screw') ? 'screw' : x, gfam = () => g.prods.length ? fam(g.prods[0]) : null;
+    const hasNum = () => g.qty || g.bares.length, hasSize = () => g.chains.length || g.lens.length || g.msize || g.gauge != null;
+    const split = on => { if (on && !g.cmd) fresh(); };
+    fresh();
+    for (let i = 0; i < tk.length; i++) {
+      const a = tk[i], b = tk[i + 1], c = tk[i + 2], d = tk[i + 3], e = tk[i + 4];
+      if (a.t === 'sep') { if (g.src.length) fresh(); continue; }
+      if (a.t === 'cmd') { if (g.src.length && !g.cmd && hasNum()) fresh(); g.cmd = a.v; g.src.push(a.src); continue; }   // "pan 32 x 8 hatao" and "remove pan 32 x 8" both work
+      if (a.t === 'to') { g.to = true; g.src.push(a.src); continue; }
+      if (a.t === 'prod') {
+        const heads = x => x === 'csk' || x === 'pan';
+        const refines = gfam() === 'screw' && fam(a.v) === 'screw' && !(heads(a.v) && g.prods.some(heads)) && !(b?.t === 'num' && c?.t === 'x');   // "100 screws 25 x 8 csk": csk names the same line
+        split(g.prods.length && (gfam() !== fam(a.v) || (heads(a.v) && g.prods.some(x => heads(x) && x !== a.v) && (hasSize() || hasNum())) || (hasSize() && hasNum() && !refines)));
+        g.prods.push(a.v); g.src.push(a.src); continue;
+      }
+      if (a.t === 'col') { split(g.col && hasNum()); g.col = a.v; g.src.push(a.src); continue; }
+      if (a.t === 'msize') { split(g.msize || (g.prods.length && !['magnet', 'catcher', 'stopper'].includes(gfam())) || (g.qty && g.prods.length)); g.msize = a.v; g.src.push(a.src); continue; }
+      if (a.t === 'no') {   // "number 8": the gauge
+        if (b?.t === 'num' && c?.t !== 'x') { g.gauge = b.v; g.src.push(a.src, b.src); i++; } else g.src.push(a.src);
+        continue;
+      }
+      if (a.t === 'num') {
+        if (b?.t === 'x' && c?.t === 'num') {   // a size: 25 x 8, or 3 x 10 x 6
+          const ch = [a.v, c.v], s = [a.src, 'x', c.src]; let k = i + 2;
+          if (d?.t === 'x' && e?.t === 'num') { ch.push(e.v); k = i + 4; s.push('x', e.src); }
+          split(g.chains.length || g.msize || (g.lens.length && gfam() !== 'hinge' && hasNum()));
+          g.chains.push(ch); g.src.push(...s); i = k; if (tk[i + 1]?.t === 'mm') i++; continue;
+        }
+        if (b?.t === 'inch' || b?.t === 'mm') { split(g.lens.length || (g.chains.length && hasNum())); g.lens.push({v:a.v, u:b.t}); g.src.push(a.src, b.src); i++; continue; }
+        if (b?.t === 'no') { g.gauge = a.v; g.src.push(a.src, b.src); i++; continue; }   // "8 number"
+        if (b?.t === 'unit') { split(g.qty); g.qty = {v:a.v, u:b.v}; g.src.push(a.src, b.src); i++; continue; }
+        if (b?.t === 'prod' && b.v === 'screw' && !g.qty && !g.bares.length) { split(g.prods.length && hasSize()); g.qty = {v:a.v, u:'pcs'}; g.src.push(a.src); continue; }   // "100 screws" is a count of screws, not of boxes
+        split(g.qty && (g.prods.length || hasSize()));
+        g.bares.push(a.v); g.src.push(a.src); continue;
+      }
+      if (a.t === 'unit') { if (!g.qty && g.bares.length === 1) g.qty = {v:g.bares.pop(), u:a.v}; g.src.push(a.src); continue; }
+      if (a.t === 'word') { g.words.push(a.src); g.src.push(a.src); continue; }
+      if (a.src) g.src.push(a.src);
+    }
+    const list = out.filter(x => x.src.length), bare = x => !x.prods.length && !x.chains.length && !x.lens.length && !x.msize && !x.col && x.gauge == null && !x.words.length && !x.cmd;
+    for (let i = 1; i < list.length; i++) {   // "csk 25 by 8, 5 boxes": a quantity standing alone after a comma belongs to the line before it, when that line has none
+      const p = list[i - 1], q = list[i];
+      if (bare(q) && q.qty && !q.bares.length && !p.qty && !p.bares.length && !bare(p) && !p.cmd) { p.qty = q.qty; p.src.push(...q.src); list.splice(i--, 1); }
+    }
+    return list;
+  }
+
+  const near = (len, gauge) => {   // valid sizes close to one that does not exist, for the customer to pick from
+    const same = SCREW.filter(v => v.gauge === gauge).sort((a, b) => Math.abs(a.len - len) - Math.abs(b.len - len)).slice(0, 4), other = SCREW.filter(v => v.len === len && v.gauge !== gauge).slice(0, 3);
+    const l = [...same, ...other]; return l.length ? l : SCREW.filter(v => Math.abs(v.len - len) <= 7).slice(0, 6);
+  };
+
+  function resolve(g, ctx) {
+    const it = {st:'need', pid:null, s:null, qty:null, opts:null, why:[], raw:g.src.join(' ').replace(/ x /g, ' × '), said:g.qty ? {...g.qty} : null};
+    const meaningful = g.prods.length || g.chains.length || g.msize || g.lens.length || g.gauge != null || g.col;
+    let fam = g.prods.includes('hinge') ? 'hinge' : g.prods.includes('magnet') ? 'magnet' : g.prods.includes('catcher') ? 'catcher' : g.prods.some(x => x === 'csk' || x === 'pan' || x === 'screw') ? 'screw' : g.prods.includes('stopper') ? 'stopper' : null;
+    let head = g.prods.includes('csk') && g.prods.includes('pan') ? null : g.prods.includes('csk') ? 'csk' : g.prods.includes('pan') ? 'pan' : null;
+    if (!fam && g.msize) fam = g.msize === 'M5' ? 'catcher' : 'magnet';
+    if (!fam && g.col && !g.chains.length) fam = 'stopper';
+    if (!fam && ctx && (g.chains.length || g.lens.length || g.gauge != null)) { fam = ctx.fam; head = ctx.head; it.inherited = true; }
+    if (!fam && g.chains.some(c => c.length === 3)) fam = 'hinge';
+    if (!fam && g.chains.length) fam = 'screw';
+    if (!fam) { it.st = 'unknown'; return it; }
+    it.fam = fam; it.head = head;
+    const bares = [...g.bares]; let qty = g.qty ? {...g.qty} : null;
+    const takeQty = sizeOpen => {   // a lone leftover number is the quantity; two candidates: ask, never pick
+      if (!qty && bares.length === 1) qty = {v:bares.pop(), u:null};
+      else if (bares.length && !(qty && qty.u && sizeOpen)) { it.why.push('qty'); qty = null; }
+    };
+
+    if (fam === 'screw') {
+      let len = null, gauge = g.gauge, bad = false;
+      const ch = g.chains[0];
+      if (g.chains.length > 1 || (ch && ch.length !== 2)) bad = true;
+      else if (ch) { if (screwSize(ch[0], ch[1]) || !screwSize(ch[1], ch[0])) { len = ch[0]; gauge = ch[1]; } else { len = ch[1]; gauge = ch[0]; } }
+      for (const l of g.lens) { const mm = l.u === 'inch' ? inchToMm(l.v) : l.v; if (len == null && mm != null) len = mm; else bad = true; }
+      if (len == null && gauge == null && bares.length >= 2 && screwSize(bares[0], bares[1])) { len = bares.shift(); gauge = bares.shift(); }   // "25 8" with no "by", only when it is a real size
+      else if (len != null && gauge == null && ((bares.length === 2 && !qty) || (bares.length === 1 && qty)) && screwSize(len, bares[0])) gauge = bares.shift();   // "1 inch 8 ... 5 box"
+      if (len == null && gauge == null && qty && qty.u && bares.length === 1) { const n = bares[0]; if (SCREW.some(x => x.len === n)) len = n; else if (SCREW.some(x => x.gauge === n)) gauge = n; bares.pop(); }   // "csk 25 5 box": 25 is half a size, the rest is asked
+      takeQty(len == null || gauge == null);
+      const v = !bad && len != null && gauge != null ? screwSize(len, gauge) : null;
+      const prods = head ? [byId['core9-' + head]] : [byId['core9-csk'], byId['core9-pan']];
+      if (v) { if (head) { it.pid = prods[0].id; it.s = v.s; } else { it.why.push('head'); it.opts = prods.map(p => ({pid:p.id, s:v.s})); } }
+      else if (!bad && len != null && gauge != null) { it.why.push('nosize'); it.asked = `${len} × ${gauge}`; it.opts = prods.flatMap(p => near(len, gauge).map(x => ({pid:p.id, s:x.s}))); }
+      else { it.why.push('size'); const pool = SCREW.filter(x => (len == null || x.len === len) && (gauge == null || x.gauge === gauge)); it.opts = prods.flatMap(p => (pool.length ? pool : SCREW).map(x => ({pid:p.id, s:x.s}))); if (!head) it.why.push('head'); }
+      if (qty) { if (qty.u === 'pcs' || qty.u === 'dozen' || qty.u2 === 'pcs') { it.why.push('loose'); it.loose = qty.v * (qty.u === 'dozen' ? 12 : 1); } else it.qty = qty.v; }
+    } else {
+      let pool;
+      if (fam === 'hinge') {
+        let h = null, w = null, ck = null, bad = false; const H = x => x === 3 || x === 75 ? 75 : x === 4 || x === 100 ? 100 : null;
+        for (const l of g.lens) { const x = (l.u === 'inch') === (l.v <= 4) ? H(l.v) : null; if (x && h == null) h = x; else bad = true; }
+        for (const c of g.chains) {
+          if (c.length === 3) { if (H(c[0]) && (h == null || h === H(c[0])) && w == null) { h = H(c[0]); w = c[1]; ck = c[2]; } else bad = true; }
+          else if (h == null && H(c[0]) && w == null) { h = H(c[0]); w = c[1]; }
+          else if (w == null) { w = c[0]; ck = c[1]; } else bad = true;
+        }
+        pool = HINGE.filter(v => (h == null || v.h === h) && (w == null || v.w === w) && (ck == null || v.ck === ck));
+        if (bad || !pool.length) { pool = HINGE; it.why.push('nosize'); it.asked = g.chains.map(c => c.join(' × ')).concat(g.lens.map(l => l.v + ' ' + l.u)).join(', '); }
+        pool = pool.map(v => ({pid:'lhinge', s:v.s}));
+      } else {
+        const ids = fam === 'magnet' ? ['magnet-white', 'magnet-ivory'] : fam === 'catcher' ? ['m5-ivory', 'm5-brown'] : ['magnet-white', 'magnet-ivory', 'm5-ivory', 'm5-brown'];
+        pool = ids.flatMap(id => byId[id].v.map(v => ({pid:id, s:v.s}))).filter(o => (!g.col || o.pid.endsWith(g.col)) && (!g.msize || o.s === g.msize));
+        if (!pool.length || g.chains.length) { pool = ids.flatMap(id => byId[id].v.map(v => ({pid:id, s:v.s}))); it.why.push('nosize'); it.asked = [g.msize, g.col].filter(Boolean).join(' '); }
+      }
+      takeQty();
+      if (pool.length === 1 && !it.why.includes('nosize')) { it.pid = pool[0].pid; it.s = pool[0].s; } else { it.opts = pool; if (!it.why.includes('nosize')) it.why.push('variant'); }
+      if (qty) { if (qty.u === 'box') it.why.push('piece'); else if (qty.u === 'dozen') it.qty = qty.v * 12; else it.qty = qty.v; }
+    }
+    if (it.qty != null && (!Number.isInteger(it.qty) || it.qty < 1 || it.qty > 9999)) { it.qty = null; if (!it.why.includes('qty')) it.why.push('qty'); }
+    if (it.qty == null && !it.why.some(x => x === 'qty' || x === 'loose' || x === 'piece')) it.why.push('qty');
+    if (!meaningful && !g.qty) it.st = 'unknown';
+    if (it.pid && it.s && it.qty && !it.why.length) it.st = 'ok';
+    return it;
+  }
+
+  // merge the same product and size said twice, keeping what was combined in view
+  function merge(list) {
+    const out = [];
+    for (const it of list) {
+      const m = it.st === 'ok' && out.find(o => o.st === 'ok' && o.pid === it.pid && o.s === it.s);
+      if (m) { m.parts = (m.parts || [m.qty]).concat(it.qty); m.qty += it.qty; m.raw += ' + ' + it.raw; } else out.push(it);
+    }
+    return out;
+  }
+
+  // text -> {items, notes}. "have" is the list already on the review sheet, so "change" and "remove" can act on it
+  function parse(text, have = []) {
+    const items = [], notes = []; let ctx = null;
+    const gs = groups(tokens(text));
+    for (let k = 0; k < gs.length; k++) {
+      const g = gs[k], nx = gs[k + 1];
+      if (!g.cmd && g.prods.length && !g.chains.length && !g.lens.length && !g.msize && !g.qty && !g.bares.length && g.gauge == null && nx && !nx.prods.length && !nx.cmd && (nx.chains.length || nx.lens.length || nx.msize)) {   // a heading such as "CSK:" above a list of sizes
+        const h = resolve(g, null); ctx = {fam:h.fam, head:h.head}; continue;
+      }
+      if (g.cmd) {
+        const spec = resolve({...g, cmd:null}, ctx), pool = have.concat(items);
+        if (g.cmd === 'remove') {
+          const hit = pool.filter(o => spec.pid && spec.s ? o.pid === spec.pid && o.s === spec.s : spec.fam && o.fam === spec.fam && (!spec.head || o.head === spec.head));
+          const exact = hit.length === 1 ? hit : [];
+          if (exact.length === 1) notes.push({do:'remove', item:exact[0], raw:spec.raw}); else notes.push({do:'unclear', raw:g.src.join(' ')});
+        } else {
+          const nums = [...g.bares, ...(g.qty ? [g.qty.v] : [])];
+          if (spec.pid && spec.s && spec.qty && pool.some(o => o.pid === spec.pid && o.s === spec.s)) notes.push({do:'set', item:pool.find(o => o.pid === spec.pid && o.s === spec.s), qty:spec.qty, raw:spec.raw});
+          else if (!g.prods.length && !g.chains.length && nums.length === 2 && g.to) { const hit = pool.filter(o => o.qty === nums[0]); if (hit.length === 1 && Number.isInteger(nums[1]) && nums[1] > 0) notes.push({do:'set', item:hit[0], qty:nums[1], raw:g.src.join(' ')}); else notes.push({do:'unclear', raw:g.src.join(' ')}); }
+          else notes.push({do:'unclear', raw:g.src.join(' ')});
+        }
+        continue;
+      }
+      const it = resolve(g, ctx);
+      if (it.st !== 'unknown') ctx = {fam:it.fam, head:it.head};
+      items.push(it);
+    }
+    return {items:merge(items), notes};
+  }
+  return {parse, tokens, groups, merge, name};
+}
+const VO = voMake(P);
+Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'Speak your order', vo_t_type:'Type or paste your order', vo_lang:'Speaking language', vo_tap:'Tap to speak', vo_tap_more:'Speak more items', vo_live:'Listening… tap when done',
+  vo_type:'Type or paste your order instead', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'Read my list', vo_rev:'Review your order', vo_ok:'Confirm and add to order', vo_fix:'Complete or remove the marked items first.',
+  vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
+  vo_head:'CSK or Pan head? Choose one.', vo_size:'Choose the size.', vo_nosize:x => x ? `${x} is not in our range. Choose from these.` : 'Choose from these.', vo_variant:'Choose the exact type.', vo_qty:'Enter the quantity.',
+  vo_loose:(n, b) => `Screws are sold in full boxes${b ? ` of ${b}` : ''}. You asked for ${n} pieces. Enter the number of boxes.`, vo_piece:'This is ordered by the piece. Enter the number of pieces.',
+  vo_e_mic:'The microphone is blocked. Allow it in your browser, or type your order below.', vo_e_net:'Voice needs an internet connection. What was heard is kept. You can also type your order.', vo_e_none:'Nothing was heard. Tap and speak again, or type your order.',
+  vo_e_nomic:'No microphone was found. Type your order below.', vo_e_lang:'This speaking language is not available on this phone. Choose another, or type your order.', vo_e_fail:'Voice did not start in this browser. Type or paste your order below.',
+  vo_priv:'Your voice is turned into text by your browser’s speech service. Core-9 does not record or keep audio.'});
+Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अपनी लिस्ट पेस्ट करें', vo_t:'अपना ऑर्डर बोलें', vo_t_type:'अपना ऑर्डर लिखें या पेस्ट करें', vo_lang:'बोलने की भाषा', vo_tap:'बोलने के लिए दबाएँ', vo_tap_more:'और आइटम बोलें', vo_live:'सुन रहे हैं… पूरा होने पर दबाएँ',
+  vo_type:'इसके बजाय लिखें या पेस्ट करें', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'मेरी लिस्ट पढ़ें', vo_rev:'अपना ऑर्डर जाँचें', vo_ok:'पक्का करें और ऑर्डर में जोड़ें', vo_fix:'पहले निशान वाले आइटम पूरे करें या हटाएँ।',
+  vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
+  vo_head:'CSK या पैन हेड? एक चुनें।', vo_size:'साइज़ चुनें।', vo_nosize:x => x ? `${x} हमारे पास नहीं है। इनमें से चुनें।` : 'इनमें से चुनें।', vo_variant:'सही प्रकार चुनें।', vo_qty:'मात्रा भरें।',
+  vo_loose:(n, b) => `स्क्रू पूरे बॉक्स में ही मिलते हैं${b ? ` (${b} पीस का बॉक्स)` : ''}। आपने ${n} पीस कहा। बॉक्स की संख्या भरें।`, vo_piece:'यह पीस के हिसाब से मिलता है। पीस की संख्या भरें।',
+  vo_e_mic:'माइक्रोफ़ोन बंद है। ब्राउज़र में अनुमति दें, या नीचे अपना ऑर्डर लिखें।', vo_e_net:'बोलकर ऑर्डर के लिए इंटरनेट चाहिए। जो सुना गया वह सुरक्षित है। आप ऑर्डर लिख भी सकते हैं।', vo_e_none:'कुछ सुनाई नहीं दिया। दबाकर दोबारा बोलें, या ऑर्डर लिखें।',
+  vo_e_nomic:'माइक्रोफ़ोन नहीं मिला। नीचे अपना ऑर्डर लिखें।', vo_e_lang:'यह बोलने की भाषा इस फ़ोन पर उपलब्ध नहीं है। दूसरी चुनें, या ऑर्डर लिखें।', vo_e_fail:'इस ब्राउज़र में आवाज़ शुरू नहीं हुई। नीचे अपना ऑर्डर लिखें या पेस्ट करें।',
+  vo_priv:'आपकी आवाज़ को आपके ब्राउज़र की स्पीच सेवा शब्दों में बदलती है। Core-9 आवाज़ रिकॉर्ड या सुरक्षित नहीं करता।'});
+Object.assign(T.gu, {vo_btn:'બોલીને ઓર્ડર', vo_btn_type:'તમારી યાદી પેસ્ટ કરો', vo_t:'તમારો ઓર્ડર બોલો', vo_t_type:'તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો', vo_lang:'બોલવાની ભાષા', vo_tap:'બોલવા માટે દબાવો', vo_tap_more:'વધુ આઇટમ બોલો', vo_live:'સાંભળીએ છીએ… પૂરું થાય ત્યારે દબાવો',
+  vo_type:'તેના બદલે લખો અથવા પેસ્ટ કરો', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'મારી યાદી વાંચો', vo_rev:'તમારો ઓર્ડર તપાસો', vo_ok:'પાકું કરો અને ઓર્ડરમાં ઉમેરો', vo_fix:'પહેલા નિશાનવાળી આઇટમ પૂરી કરો અથવા કાઢી નાખો.',
+  vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
+  vo_head:'CSK કે પેન હેડ? એક પસંદ કરો.', vo_size:'સાઇઝ પસંદ કરો.', vo_nosize:x => x ? `${x} અમારી પાસે નથી. આમાંથી પસંદ કરો.` : 'આમાંથી પસંદ કરો.', vo_variant:'ચોક્કસ પ્રકાર પસંદ કરો.', vo_qty:'જથ્થો ભરો.',
+  vo_loose:(n, b) => `સ્ક્રૂ આખા બોક્સમાં જ મળે છે${b ? ` (${b} પીસનું બોક્સ)` : ''}. તમે ${n} પીસ કહ્યા. બોક્સની સંખ્યા ભરો.`, vo_piece:'આ પીસ પ્રમાણે મળે છે. પીસની સંખ્યા ભરો.',
+  vo_e_mic:'માઇક્રોફોન બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે તમારો ઓર્ડર લખો.', vo_e_net:'બોલીને ઓર્ડર માટે ઇન્ટરનેટ જોઈએ. જે સાંભળ્યું તે સચવાયું છે. તમે ઓર્ડર લખી પણ શકો છો.', vo_e_none:'કંઈ સંભળાયું નહીં. દબાવીને ફરી બોલો, અથવા ઓર્ડર લખો.',
+  vo_e_nomic:'માઇક્રોફોન મળ્યો નહીં. નીચે તમારો ઓર્ડર લખો.', vo_e_lang:'આ બોલવાની ભાષા આ ફોન પર ઉપલબ્ધ નથી. બીજી પસંદ કરો, અથવા ઓર્ડર લખો.', vo_e_fail:'આ બ્રાઉઝરમાં અવાજ શરૂ થયો નહીં. નીચે તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો.',
+  vo_priv:'તમારા અવાજને તમારા બ્રાઉઝરની સ્પીચ સેવા શબ્દોમાં ફેરવે છે. Core-9 અવાજ રેકોર્ડ કરતું કે સાચવતું નથી.'});
+// ---------- Voice Order: speak, type or paste a whole order, check it line by line, then add it to the same cart ----------
+// The speaking language is the customer's own choice and has nothing to do with the language of the page. Nothing reaches the cart before "Confirm".
+const voSR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+const VS = {lang:null, items:[], listening:false, want:false, heard:'', live:'', err:'', typed:'', showType:false, rec:null, empty:0, t0:0};
+try { VS.lang = localStorage.getItem('se-vlang'); } catch (x) {}
+const voLangs = [['en', 'English', 'en-IN'], ['hi', 'हिंदी', 'hi-IN'], ['gu', 'ગુજરાતી', 'gu-IN']];
+function voLabel() { const b = document.getElementById('voOpen'); if (b) b.querySelector('span').textContent = t(voSR() ? 'vo_btn' : 'vo_btn_type'); if (VS.open) { voTop(); voRev(); } }
+function voOpen() {
+  if (!voLangs.some(x => x[0] === VS.lang)) VS.lang = L;
+  VS.open = true; VS.err = ''; VS.prevFocus = document.activeElement; VS.showType = VS.showType || !voSR();
+  const el = $('#vo'); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); VS.ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  voTop(); voRev(); setTimeout(() => el.querySelector('.x')?.focus({preventScroll:true}), 40);
+}
+function voClose() {
+  if (!VS.open) return; voStop(true); VS.open = false;
+  const el = $('#vo'); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); document.body.style.overflow = VS.ov || '';
+  VS.prevFocus?.focus?.({preventScroll:true});
+}
+function voTop() {
+  const sr = !!voSR();
+  $('#voPriv').hidden = !sr;
+  $('#voTop').innerHTML = `<h2 id="voT">${esc(t(sr ? 'vo_t' : 'vo_t_type'))}</h2>` + (sr ? `
+    <div class="volang"><span>${esc(t('vo_lang'))}</span><div class="vochips">${voLangs.map(([k, n]) => `<button type="button" data-vl="${k}" aria-pressed="${VS.lang === k}">${n}</button>`).join('')}</div></div>
+    <button type="button" class="vomic${VS.listening ? ' live' : ''}" id="voMic" aria-pressed="${VS.listening}"><span class="vodot"><svg width="26" height="26"><use href="#i-mic"/></svg></span><span>${esc(t(VS.listening ? 'vo_live' : VS.items.length ? 'vo_tap_more' : 'vo_tap'))}</span></button>
+    <p class="voheard" id="voHeard" aria-live="polite">${esc((VS.heard + ' ' + VS.live).trim())}</p>` : '') +
+    (VS.err ? `<p class="voerr" role="alert">${esc(t(VS.err))}</p>` : '') +
+    (sr && !VS.showType ? `<button type="button" class="volink" id="voTypeT">${esc(t('vo_type'))}</button>` : `<div class="votype"><textarea id="voTxt" rows="3" placeholder="${esc(t('vo_ph'))}" aria-label="${esc(t('vo_t_type'))}">${esc(VS.typed)}</textarea><button type="button" class="btn" id="voRead">${esc(t('vo_read'))}</button></div>`);
+}
+const voOK = it => it.st === 'ok';
+function voFix(it) {   // after the customer picks or types something: is this line now certain?
+  if (it.st === 'unknown') return;
+  if (it.pid && it.s) it.why = it.why.filter(w => !['head', 'size', 'nosize', 'variant'].includes(w));
+  if (Number.isInteger(it.qty) && it.qty >= 1 && it.qty <= 9999) it.why = it.why.filter(w => !['qty', 'loose', 'piece'].includes(w)); else { it.qty = null; if (!it.why.some(w => ['qty', 'loose', 'piece'].includes(w))) it.why.push('qty'); }
+  it.st = it.pid && it.s && it.qty && !it.why.length ? 'ok' : 'need';
+}
+function voRev() {
+  const box = $('#voRev'); if (!VS.items.length) { box.innerHTML = ''; return; }
+  const ok = VS.items.every(voOK), sub = VS.items.filter(voOK).reduce((a, it) => a + byId[it.pid].v.find(v => v.s === it.s).p * it.qty, 0), after = totals(cart).total + sub;
+  box.innerHTML = `<h3>${esc(t('vo_rev'))}<small>${esc(t('qo_items')(VS.items.length))}</small></h3>` + VS.items.map((it, i) => {
+    if (it.st === 'unknown') return `<div class="voi unk" data-vi="${i}"><span class="vos">?</span><div class="vob"><b>${esc(t('vo_unk'))}</b><small class="vor">“${esc(it.raw)}”</small><small class="vow">${esc(t('vo_unk_p'))}</small></div><button type="button" class="qx" data-vrm aria-label="${esc(t('remove'))}">✕</button></div>`;
+    const p = it.pid && byId[it.pid], v = p && p.v.find(x => x.s === it.s), inCart = p && v ? qtyOf(it.pid, it.s) : 0, pick = it.why.find(w => ['nosize', 'head', 'size', 'variant'].includes(w)), qw = it.why.find(w => ['loose', 'piece', 'qty'].includes(w));
+    const o0 = it.opts?.[0], pv = !v && o0 && it.opts.every(o => byId[o.pid].v.find(x => x.s === o.s).box === byId[o0.pid].v.find(x => x.s === o0.s).box) ? byId[o0.pid].v.find(x => x.s === o0.s) : v;
+    return `<div class="voi ${it.st}" data-vi="${i}"><span class="vos">${it.st === 'ok' ? '✓' : '!'}</span><div class="vob">
+      <b>${p && v ? esc(tr(p.n)) + ' · ' + esc(it.s) : esc(it.fam === 'screw' ? (it.head ? tr(byId['core9-' + it.head].n) : t('screws')) : it.fam === 'hinge' ? tr(byId.lhinge.n) : t('stoppers'))}</b>
+      ${p && v ? `<small>${esc(unit(p, v))} · ${inr(v.p)}</small>` : ''}
+      ${pick ? `<label class="vop"><span>${esc(pick === 'nosize' ? t('vo_nosize')(it.asked) : t('vo_' + pick))}</span><select data-vsel><option value="">${esc(t('vo_sel'))}</option>${it.opts.map((o, k) => `<option value="${k}">${esc(tr(byId[o.pid].n))} · ${esc(o.s)}</option>`).join('')}</select></label>` : ''}
+      ${qw ? `<small class="vow">${esc(qw === 'loose' ? t('vo_loose')(it.loose, pv?.box ? pv.box.toLocaleString('en-IN') : '') : t('vo_' + qw))}</small>` : ''}
+      ${it.parts ? `<small class="von">${esc(t('vo_twice')(it.parts.join(' + '), it.qty))}</small>` : ''}
+      ${inCart && it.qty ? `<small class="von">${esc(t('vo_in')(inCart, inCart + it.qty))}</small>` : ''}
+      <small class="vor">${esc(t('vo_heard')(it.raw))}</small></div>
+      <div class="voq"><div class="qty"><button type="button" data-vd="-1" aria-label="Less" ${it.qty > 1 ? '' : 'disabled'}>−</button><input class="voqi" type="number" min="1" inputmode="numeric" value="${it.qty ?? ''}" placeholder="?" aria-label="Quantity"><button type="button" data-vd="1" aria-label="More">+</button></div><span class="voa">${p && v && it.qty ? inr(v.p * it.qty) : ''}</span></div>
+      <button type="button" class="qx" data-vrm aria-label="${esc(t('remove'))}">✕</button></div>`;
+  }).join('') + `<div class="vof">${ok ? '' : `<p class="vofx">${esc(t('vo_fix'))}</p>`}<div class="qtot"><small>${esc(t('vo_sub'))}</small><b>${inr(sub)}</b></div>${after < MIN_ORDER ? `<p class="vomn">${esc(t('qb_more')(inr(MIN_ORDER - after), inr(MIN_ORDER)))}</p>` : ''}<button type="button" class="btn" id="voOk" ${ok ? '' : 'disabled'}>${esc(t('vo_ok'))}</button></div>`;
+}
+function voAdd(text) {   // read more words into the sheet; what is already there stays
+  if (!String(text).trim()) return;
+  const r = VO.parse(text, VS.items);
+  for (const n of r.notes) {
+    if (n.do === 'remove') VS.items = VS.items.filter(x => x !== n.item);
+    else if (n.do === 'set') { n.item.qty = n.qty; delete n.item.parts; voFix(n.item); }
+    else r.items.push({st:'unknown', raw:n.raw, why:[]});
+  }
+  VS.items = VO.merge(VS.items.concat(r.items)); voTop(); voRev();
+}
+function voStop(silent) {
+  VS.want = false; const rec = VS.rec; VS.rec = null; clearTimeout(VS.guard);
+  if (rec) { rec.onresult = rec.onerror = rec.onend = rec.onstart = null; try { rec.abort(); } catch (x) {} }
+  const text = (VS.heard + ' ' + VS.live).trim(); VS.heard = VS.live = ''; VS.listening = false;
+  if (!silent) { if (text) voAdd(text); else { if (!VS.err) VS.err = 'vo_e_none'; voTop(); } } else if (text) VS.items = VO.merge(VS.items.concat(VO.parse(text, VS.items).items));
+}
+function voListen() {   // one short session per phrase, started again until the customer taps "done": the dependable way to take a long order on phones
+  const SR = voSR(); if (!SR) { VS.err = 'vo_e_fail'; VS.showType = true; voTop(); return; }
+  let rec; try { rec = new SR(); } catch (x) { VS.err = 'vo_e_fail'; VS.showType = true; VS.listening = false; voTop(); return; }
+  VS.rec = rec; rec.lang = voLangs.find(x => x[0] === VS.lang)[2]; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  let started = false; const fail = code => { VS.err = code; VS.showType = true; voStop(); };
+  rec.onstart = () => { started = true; };
+  rec.onresult = e => { started = true; VS.live = Array.from(e.results).map(r => r[0].transcript).join(' '); const h = document.getElementById('voHeard'); if (h) h.textContent = (VS.heard + ' ' + VS.live).trim(); };
+  rec.onerror = e => { const c = e.error; if (c === 'no-speech' || c === 'aborted') return; fail(c === 'not-allowed' || c === 'service-not-allowed' ? 'vo_e_mic' : c === 'network' ? 'vo_e_net' : c === 'audio-capture' ? 'vo_e_nomic' : c === 'language-not-supported' ? 'vo_e_lang' : 'vo_e_fail'); };
+  rec.onend = () => {
+    if (VS.rec !== rec) return;
+    if (VS.live.trim()) { VS.heard = (VS.heard + ' ' + VS.live).trim() + ' , '; VS.empty = 0; } else VS.empty++;
+    VS.live = '';
+    if (VS.want && VS.empty < 2 && Date.now() - VS.t0 < 180000) { clearTimeout(VS.guard); voListen(); } else voStop();
+  };
+  clearTimeout(VS.guard); VS.guard = setTimeout(() => { if (VS.rec === rec && !started) fail('vo_e_fail'); }, 7000);
+  try { rec.start(); } catch (x) { fail('vo_e_fail'); }
+}
+$('#voOpen').addEventListener('click', voOpen);
+$('#vo').addEventListener('click', e => {
+  if (e.target === e.currentTarget || e.target.closest('[data-voclose]')) { voClose(); return; }
+  const lb = e.target.closest('[data-vl]'); if (lb) { VS.lang = lb.dataset.vl; try { localStorage.setItem('se-vlang', VS.lang); } catch (x) {} if (VS.listening) voStop(); else voTop(); return; }
+  if (e.target.closest('#voMic')) { if (VS.listening) voStop(); else { VS.err = ''; VS.heard = VS.live = ''; VS.empty = 0; VS.t0 = Date.now(); VS.want = true; VS.listening = true; voTop(); voListen(); } return; }
+  if (e.target.closest('#voTypeT')) { VS.showType = true; voTop(); $('#voTxt').focus(); return; }
+  if (e.target.closest('#voRead')) { const x = $('#voTxt').value; VS.typed = ''; VS.err = ''; voAdd(x); if (!x.trim()) $('#voTxt').focus(); return; }
+  const row = e.target.closest('[data-vi]'), it = row && VS.items[+row.dataset.vi]; if (!it) { if (e.target.closest('#voOk')) voConfirm(); return; }
+  if (e.target.closest('[data-vrm]')) { VS.items.splice(+row.dataset.vi, 1); voTop(); voRev(); return; }
+  const st = e.target.closest('[data-vd]'); if (st) { it.qty = Math.max(1, Math.min(9999, (it.qty || 0) + +st.dataset.vd)); delete it.parts; voFix(it); VS.items = VO.merge(VS.items); voRev(); }
+});
+$('#vo').addEventListener('change', e => {
+  const row = e.target.closest('[data-vi]'), it = row && VS.items[+row.dataset.vi]; if (!it) return;
+  if (e.target.matches('[data-vsel]')) { const o = it.opts[+e.target.value]; if (!o || e.target.value === '') return; it.pid = o.pid; it.s = o.s; voFix(it); VS.items = VO.merge(VS.items); voRev(); }
+  else if (e.target.classList.contains('voqi')) { const n = +e.target.value; it.qty = Number.isInteger(n) && n >= 1 && n <= 9999 ? n : null; delete it.parts; voFix(it); VS.items = VO.merge(VS.items); voRev(); }
+});
+$('#vo').addEventListener('input', e => { if (e.target.id === 'voTxt') VS.typed = e.target.value; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && VS.open) { e.stopPropagation(); voClose(); } }, true);
+function voConfirm() {   // only now does anything reach the cart, and the sheet is emptied in the same step so nothing can be added twice
+  if (!VS.items.length || !VS.items.every(voOK)) return;
+  const list = VS.items; VS.items = [];
+  for (const it of list) { const c = cart.find(x => x.id === it.pid && x.s === it.s); if (c) c.qty = Math.min(9999, c.qty + it.qty); else cart.push({id:it.pid, s:it.s, qty:it.qty}); }
+  saveCart(); renderCart(); voClose(); toast('✓ ' + t('vo_added'), t('view_cart'), openCart);
+}
 function lastOrder() { try { const o = JSON.parse(localStorage.getItem('se-last2')); return o && Array.isArray(o.it) && o.it.length ? o : null; } catch (e) { return null; } }
 function renderAgain() {
   const o = lastOrder(), items = o ? o.it.map(([id, sz, qn]) => ({p:byId[id], v:byId[id]?.v.find(x => x.s === sz), qn})).filter(x => x.v) : [];
@@ -1523,7 +1963,7 @@ function useFallback() {
 addEventListener('se3d-fail', useFallback);
 addEventListener('se3d', () => { $('#top').classList.remove('loading'); if (cur && byId[cur.id]) mount3d(); });
 setTimeout(() => { if (!window.SE3D) useFallback(); }, 12000);
-window.SHOP = {P, setImg, GD, tag:k => t(k)};
+window.SHOP = {P, setImg, GD, tag:k => t(k), voParse:(x, h) => VO.parse(x, h)};
 for (const [id, k] of [['collScrews', 'collScrews'], ['collHinges', 'collHinges'], ['collStoppers', 'collStoppers']]) { $('#' + id).dataset.k = k; $('#' + id).dataset.i = 0; }
 // ---------- shop owner: printable bill and order book ----------
 // Fill these in: they print on every bill.
