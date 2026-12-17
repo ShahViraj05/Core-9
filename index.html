@@ -1253,10 +1253,10 @@ function qoSum() {
   qfSync();
   document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
-// phone only: while Quick Order is on screen and something is picked, a slim bar keeps the count, total and minimum-order gap in sight. It steps aside when the full order summary itself is on screen
+// phone only: while Quick Order is on screen and something is picked, a slim bar keeps the count, total and minimum-order gap in sight. It steps aside only when the summary's own total and Review button are on screen, so switching product never makes it vanish
 const QF = {quick:false, sum:false};
 function qfSync() {
-  const el = document.getElementById('qfix'); if (!el) return; const tt = totals(cart), ok = tt.total >= MIN_ORDER, show = QF.quick && !QF.sum && cart.length > 0;
+  const el = document.getElementById('qfix'); if (!el) return; const tt = totals(cart), ok = tt.total >= MIN_ORDER, go = document.getElementById('qoGo'), gr = go && go.getBoundingClientRect(), show = QF.quick && cart.length > 0 && !(gr && gr.top < innerHeight - 76 && gr.bottom > 60);
   $('#qfN').textContent = `${t('qb_sizes')(cart.length)} · ${inr(tt.total)}`; $('#qfM').textContent = ok ? '' : t('qb_more')(inr(MIN_ORDER - tt.total), inr(MIN_ORDER)); $('#qfM').hidden = ok; el.querySelector('.qfp').hidden = ok; $('#qfGo').textContent = t('qo_review');
   el.classList.toggle('ok', ok); el.querySelector('.qfp div').style.width = Math.min(100, tt.total / MIN_ORDER * 100).toFixed(1) + '%';
   QF.show = show; if (show) { el.hidden = false; requestAnimationFrame(() => QF.show && el.classList.add('on')); } else { el.classList.remove('on'); if (!cart.length) el.hidden = true; }
@@ -1264,7 +1264,7 @@ function qfSync() {
 }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(es => { QF.quick = es[0].isIntersecting; qfSync(); }, {rootMargin:'-80px 0px -120px 0px'}).observe($('#quick'));
-  new IntersectionObserver(es => { QF.sum = es[0].isIntersecting; qfSync(); }, {rootMargin:'0px 0px -90px 0px'}).observe($('#qoS'));
+  addEventListener('scroll', () => { if (!QF.quick || QF.tick) return; QF.tick = 1; requestAnimationFrame(() => { QF.tick = 0; qfSync(); }); }, {passive:true});
 }
 $('#qfGo').addEventListener('click', openCart);
 function renderQO() {
