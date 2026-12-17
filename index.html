@@ -1906,7 +1906,7 @@ function addToCart(id, s, qty) {
 }
 $('#lines').addEventListener('click', e => {
   const q = e.target.closest('[data-cq]'); if (q) { const l = cart[+q.dataset.cq]; l.qty = Math.max(1, l.qty + +q.dataset.d); saveCart(); renderCart(); return; }
-  const r = e.target.closest('[data-rmi]'); if (r) { const [gone] = cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); toast(tr(byId[gone.id].n), t('undo'), () => { cart.push(gone); saveCart(); renderCart(); }); return; }
+  const r = e.target.closest('[data-rmi]'); if (r) { cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('[data-goshop]')) goShop();
 });
 $('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null) return; cart[+i].qty = Math.max(1, Math.floor(+e.target.value) || 1); saveCart(); renderCart(); });
