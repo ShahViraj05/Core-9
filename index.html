@@ -1368,6 +1368,13 @@ function voMake(P) {
   W({t:'unit', v:'box'}, 'box', 'boxes', 'बॉक्स', 'बाक्स', 'बोक्स', 'बक्सा', 'बक्से', 'डिब्बा', 'डिब्बे', 'डब्बा', 'डब्बे', 'dabba', 'dabbe', 'dibba', 'dibbe', 'dabbo', 'બોક્સ', 'બૉક્સ', 'ડબ્બા', 'ડબ્બો', 'ડબા', 'packet', 'packets', 'pkt', 'pkts', 'pack', 'packs', 'पैकेट', 'पाकेट', 'पैक', 'પેકેટ', 'પૅકેટ', 'પેક');
   W({t:'unit', v:'pcs'}, 'piece', 'pieces', 'pcs', 'pc', 'nos', 'nag', 'nang', 'नग', 'नंग', 'पीस', 'पीसेस', 'પીસ', 'નંગ');
   W({t:'unit', v:'dozen'}, 'dozen', 'darjan', 'दर्जन', 'ડઝન');
+  W({t:'unit', v:'bulk'}, 'carton', 'cartons', 'cartoon', 'कार्टन', 'कार्टून', 'કાર્ટન', 'કાર્ટૂન', 'peti', 'पेटी', 'પેટી', 'case', 'cases', 'kg', 'kgs', 'kilo', 'किलो', 'કિલો', 'gross', 'ग्रोस', 'bori', 'बोरी', 'bag', 'bags', 'थैला', 'थैली', 'bundle');   // not a box: the number of boxes is asked for, never assumed
+  W({t:'refuse', v:'post'}, 'mat', 'मत', 'रहने', 'rehne', 'rehnedo', 'રહેવા');   // "... mat bhejna", "... rehne do": that line is not wanted
+  W({t:'refuse', v:'pre'}, 'don', 'dont', 'donot');
+  // products Core-9 does not sell: a line that names one is reported, never matched to the nearest thing we do sell
+  W({t:'other'}, 'hydraulic', 'hydrolic', 'soft', 'softclose', 'auto', 'autoclose', 'concealed', 'brass', 'pital', 'piano', 'butt', 'glass', 'drywall', 'gypsum', 'self', 'drilling', 'selfdrilling', 'sds', 'black', 'zinc', 'iron', 'ms', 'telescopic', 'channel', 'slide', 'handle', 'knob', 'lock', 'tower', 'bolt', 'aldrop', 'nut', 'washer', 'rawl', 'plug', 'anchor', 'chipboard', 'machine', 'hex', 'allen', 'nail', 'kheel', 'fevicol', 'adhesive',
+    'हाइड्रोलिक', 'हाइड्रॉलिक', 'सॉफ्ट', 'साफ्ट', 'ऑटो', 'आटो', 'ब्रास', 'पीतल', 'ड्राईवॉल', 'ड्राइवॉल', 'ब्लैक', 'काला', 'काले', 'हैंडल', 'चैनल', 'ताला', 'लॉक', 'बोल्ट', 'नट', 'वॉशर', 'कील', 'टेलीस्कोपिक',
+    'હાઇડ્રોલિક', 'હાઈડ્રોલિક', 'સોફ્ટ', 'ઓટો', 'પિત્તળ', 'બ્રાસ', 'બ્લેક', 'કાળા', 'કાળો', 'હેન્ડલ', 'ચેનલ', 'તાળું', 'લોક', 'બોલ્ટ', 'નટ', 'વોશર', 'ખીલી', 'ટેલિસ્કોપિક');
   W({t:'inch'}, 'inch', 'inches', 'इंच', 'इन्च', 'ઇંચ', 'ઈંચ');
   W({t:'mm'}, 'mm', 'एमएम', 'मिमी', 'એમએમ', 'મીમી', 'મિમી');
   W({t:'no'}, 'no', 'number', 'num', 'नंबर', 'नम्बर', 'નંબર', 'gauge', 'गेज', 'ગેજ');
@@ -1429,7 +1436,7 @@ function voMake(P) {
     const GU = ['વાળાં', 'વાળા', 'વાળી', 'વાળો', 'વાળું', 'માંથી', 'માં', 'ના', 'ની', 'નો', 'નું', 'ને', 'થી'];
     const stem = w => { if (w in NUM || w in RISK || DICT[w] || /^msize/.test(w)) return w; for (const x of GU) if (w.length > x.length && w.endsWith(x)) { const b = w.slice(0, -x.length); if (b in NUM || b in RISK || DICT[b]) return b; } return w; };   // Gujarati joins "of", "in" and "-type" onto the word: આઠના, સીએસકેમાં, પેનવાળા
     const words = raw.map(stem), kind = w => w == null ? null : /^\d+(\.\d+)?$/.test(w) ? 'num' : w in NUM || w in RISK ? 'num' : DICT[w]?.t || null;
-    const VERB = new Set(['दे', 'निकाल', 'हटा', 'कर', 'रख', 'भेज', 'लिख', 'डाल', 'बता', 'ला', 'de', 'nikal', 'hata', 'kar', 'rakh', 'bhej', 'likh', 'daal', 'dal']);
+    const VERB = new Set(['रहने', 'rehne', 'दे', 'निकाल', 'हटा', 'कर', 'रख', 'भेज', 'लिख', 'डाल', 'बता', 'ला', 'de', 'nikal', 'hata', 'kar', 'rakh', 'bhej', 'likh', 'daal', 'dal']);
     for (let i = 0; i < words.length; i++) {
       if (i && raw[i - 1] !== words[i - 1] && out.length && out[out.length - 1].t !== 'stop') out.push({t:/(ના|ની|નો|નું)$/.test(raw[i - 1]) ? 'of' : 'stop', src:''});   // a word that carried "-na" (of): what follows starts afresh, so "aathna so nang" is 8 and then 100, never 800
       const w = words[i], nx = words[i + 1], pw = words[i - 1], pv = out[out.length - 1], src = raw[i], nk = kind(nx);
@@ -1467,6 +1474,12 @@ function voMake(P) {
       }
       j.push(a);
     }
+    // "nahi chahiye", "nathi joita", "not needed": the line is refused. A doubled "nahi nahi" stays a correction
+    const WANT = new Set(['chahiye', 'chahie', 'चाहिए', 'चाहिये', 'joiye', 'joita', 'જોઈએ', 'જોઇએ', 'જોઈતા', 'જોઇતા', 'જોઈતી', 'જોઈતું', 'જોઈતો', 'જોઈતાં', 'needed', 'need', 'required', 'want', 'wanted', 'send', 'bhejna', 'bhejo', 'भेजना', 'भेजो', 'lena', 'लेना', 'dena', 'देना', 'મોકલતા', 'મોકલશો', 'મોકલો']);
+    for (let i = 0; i < j.length; i++) {
+      const a = j[i]; if (a.t !== 'neg' || j[i - 1]?.t === 'neg' || j[i + 1]?.t === 'neg') continue;
+      const b = j[i + 1]; if (b && (b.t === 'stop' || b.t === 'word') && WANT.has(String(b.src).toLowerCase())) { a.t = 'refuse'; a.v = a.src === 'not' && /^(send|want)$/.test(b.src) ? 'pre' : 'post'; if (b.t === 'word') b.t = 'stop'; }
+    }
     return j;
   }
 
@@ -1490,7 +1503,13 @@ function voMake(P) {
       if (a.t === 'sep') { if (g.src.length) fresh(); continue; }
       if (a.t === 'cmd') { if (g.src.length && !g.cmd && hasNum()) fresh(); g.cmd = a.v; g.src.push(a.src); continue; }   // "pan 32 x 8 hatao" and "remove pan 32 x 8" both work
       if (a.t === 'to') { g.to = true; g.src.push(a.src); continue; }
-      if (a.t === 'neg') { if (hasNum() || hasSize()) { if (!g.neg) fresh(); } g.neg = true; g.src.push(a.src); continue; }   // "nahi nahi, teen": a correction. "gol wale nahi": not that product
+      if (a.t === 'refuse') {   // the line it belongs to is not added
+        const has = hasNum() || hasSize() || g.prods.length, prev = out[out.length - 2];
+        if (a.v === 'pre') { if (has) fresh(); g.refuse = true; } else if (has || !prev) g.refuse = true; else prev.refuse = true;
+        continue;
+      }
+      if (a.t === 'other') { g.other = true; g.src.push(a.src); continue; }
+      if (a.t === 'neg') { if (hasNum() || hasSize()) { if (!g.neg) { fresh(); g.tail = true; } } g.neg = true; g.negN = (g.negN || 0) + 1; g.src.push(a.src); continue; }   // "nahi nahi, teen": a correction. "gol wale nahi": not that product
       if (a.t === 'same') { split(hasNum() && (hasSize() || g.prods.length)); g.same = true; g.src.push(a.src); continue; }
       if (a.t === 'cmd2') { const sized = g.chains.length || g.lens.length, q = g.qty || (sized ? g.bares.length >= 1 : g.bares.length === 1 || g.bares.length >= 3); if (!q) g.cmd = 'remove'; g.src.push(a.src); continue; }   // "25 8 nikal do" cancels; "das dabbe nikalo" asks for ten boxes
       if (a.t === 'prod') {
@@ -1584,7 +1603,7 @@ function voMake(P) {
       if (v) { if (head) { it.pid = prods[0].id; it.s = v.s; } else { it.why.push('head'); it.opts = prods.map(p => ({pid:p.id, s:v.s})); } }
       else if (!bad && len != null && gauge != null) { it.why.push('nosize'); it.asked = `${len} × ${gauge}`; it.opts = prods.flatMap(p => near(len, gauge).map(x => ({pid:p.id, s:x.s}))); }
       else { it.why.push('size'); const pool = SCREW.filter(x => (len == null || x.len === len) && (gauge == null || x.gauge === gauge)); it.opts = prods.flatMap(p => (pool.length ? pool : SCREW).map(x => ({pid:p.id, s:x.s}))); if (!head) it.why.push('head'); }
-      if (qty) { if (qty.u === 'pcs' || qty.u === 'dozen' || qty.u2 === 'pcs') { it.why.push('loose'); it.loose = qty.v * (qty.u === 'dozen' ? 12 : 1); } else it.qty = qty.v; }
+      if (qty) { if (qty.u === 'pcs' || qty.u === 'dozen' || qty.u2 === 'pcs') { it.why.push('loose'); it.loose = qty.v * (qty.u === 'dozen' ? 12 : 1); } else if (qty.u === 'bulk') it.why.push('qty'); else it.qty = qty.v; }
     } else {
       let pool;
       if (fam === 'hinge') {
@@ -1608,7 +1627,7 @@ function voMake(P) {
       }
       takeQty();
       if (pool.length === 1 && !it.why.includes('nosize')) { it.pid = pool[0].pid; it.s = pool[0].s; } else { it.opts = pool; if (!it.why.includes('nosize')) it.why.push('variant'); }
-      if (qty) { if (qty.u === 'box') it.why.push('piece'); else if (qty.u === 'dozen') it.qty = qty.v * 12; else it.qty = qty.v; }
+      if (qty) { if (qty.u === 'box') it.why.push('piece'); else if (qty.u === 'bulk') it.why.push('qty'); else if (qty.u === 'dozen') it.qty = qty.v * 12; else it.qty = qty.v; }
     }
     if (it.qty != null && (!Number.isInteger(it.qty) || it.qty < 1 || it.qty > 9999)) { it.qty = null; if (!it.why.includes('qty')) it.why.push('qty'); }
     if (it.qty == null && !it.why.some(x => x === 'qty' || x === 'loose' || x === 'piece')) it.why.push('qty');
@@ -1636,6 +1655,9 @@ function voMake(P) {
     for (let k = 0; k < gs.length; k++) {
       const g = gs[k], nx = gs[k + 1];
       const nums = [...g.bares, ...(g.qty ? [g.qty.v] : [])], onlyProd = g.prods.length && !g.chains.length && !g.lens.length && !g.msize && !g.qty && !g.bares.length && g.gauge == null && !g.cmd && !g.same;
+      if (g.refuse) continue;   // "... nahi chahiye": nothing is added for it
+      if (g.other) { items.push({st:'unknown', na:true, raw:g.src.join(' ').replace(/ x /g, ' × '), why:[]}); continue; }   // not a Core-9 product
+      if (g.neg && !g.cmd && g.tail && g.negN === 1 && plain(g) && !nums.length && items.length && !(nx && plain(nx) && !nx.neg && nx.bares.length + (nx.qty ? 1 : 0) === 1)) { items.pop(); continue; }   // "... do dabba nahi" and nothing to put in its place
       if (g.neg && !g.cmd) {
         if (plain(g) && nums.length === 1 && items.length) {   // "..., nahi nahi, teen hi rakhna": the line just said gets this quantity instead
           const o = items[items.length - 1], n = nums[0];
@@ -1688,7 +1710,7 @@ function voMake(P) {
 const VO = voMake(P);
 Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'Speak your order', vo_t_type:'Type or paste your order', vo_lang:'Speaking language', vo_tap:'Tap to speak', vo_tap_more:'Speak more items', vo_live:'Listening… tap when done',
   vo_type:'Type or paste your order instead', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'Read my list', vo_rev:'Review your order', vo_ok:'Confirm and add to order', vo_fix:'Complete or remove the marked items first.',
-  vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
+  vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_na:'Not available', vo_na_p:'Core-9 does not have this item. Remove it, or say another item.', vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
   vo_head:'CSK or Pan head? Choose one.', vo_size:'Choose the size.', vo_nosize:x => x ? `${x} is not in our range. Choose from these.` : 'Choose from these.', vo_variant:'Choose the exact type.', vo_qty:'Enter the quantity.',
   vo_loose:(n, b) => `Screws are sold in full boxes${b ? ` of ${b}` : ''}. You asked for ${n} pieces. Enter the number of boxes.`, vo_piece:'This is ordered by the piece. Enter the number of pieces.',
   vo_e_mic:'The microphone is blocked. Allow it in your browser, or type your order below.', vo_e_net:'Voice needs an internet connection. What was heard is kept. You can also type your order.', vo_e_none:'Nothing was heard. Tap and speak again, or type your order.',
@@ -1696,7 +1718,7 @@ Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'
   vo_priv:'Your voice is turned into text by your browser’s speech service. Core-9 does not record or keep audio.'});
 Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अपनी लिस्ट पेस्ट करें', vo_t:'अपना ऑर्डर बोलें', vo_t_type:'अपना ऑर्डर लिखें या पेस्ट करें', vo_lang:'बोलने की भाषा', vo_tap:'बोलने के लिए दबाएँ', vo_tap_more:'और आइटम बोलें', vo_live:'सुन रहे हैं… पूरा होने पर दबाएँ',
   vo_type:'इसके बजाय लिखें या पेस्ट करें', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'मेरी लिस्ट पढ़ें', vo_rev:'अपना ऑर्डर जाँचें', vo_ok:'पक्का करें और ऑर्डर में जोड़ें', vo_fix:'पहले निशान वाले आइटम पूरे करें या हटाएँ।',
-  vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
+  vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_na:'उपलब्ध नहीं', vo_na_p:'यह आइटम Core-9 में नहीं है। इसे हटा दें, या दूसरा आइटम बोलें।', vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
   vo_head:'CSK या पैन हेड? एक चुनें।', vo_size:'साइज़ चुनें।', vo_nosize:x => x ? `${x} हमारे पास नहीं है। इनमें से चुनें।` : 'इनमें से चुनें।', vo_variant:'सही प्रकार चुनें।', vo_qty:'मात्रा भरें।',
   vo_loose:(n, b) => `स्क्रू पूरे बॉक्स में ही मिलते हैं${b ? ` (${b} पीस का बॉक्स)` : ''}। आपने ${n} पीस कहा। बॉक्स की संख्या भरें।`, vo_piece:'यह पीस के हिसाब से मिलता है। पीस की संख्या भरें।',
   vo_e_mic:'माइक्रोफ़ोन बंद है। ब्राउज़र में अनुमति दें, या नीचे अपना ऑर्डर लिखें।', vo_e_net:'बोलकर ऑर्डर के लिए इंटरनेट चाहिए। जो सुना गया वह सुरक्षित है। आप ऑर्डर लिख भी सकते हैं।', vo_e_none:'कुछ सुनाई नहीं दिया। दबाकर दोबारा बोलें, या ऑर्डर लिखें।',
@@ -1704,7 +1726,7 @@ Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अ�
   vo_priv:'आपकी आवाज़ को आपके ब्राउज़र की स्पीच सेवा शब्दों में बदलती है। Core-9 आवाज़ रिकॉर्ड या सुरक्षित नहीं करता।'});
 Object.assign(T.gu, {vo_btn:'બોલીને ઓર્ડર', vo_btn_type:'તમારી યાદી પેસ્ટ કરો', vo_t:'તમારો ઓર્ડર બોલો', vo_t_type:'તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો', vo_lang:'બોલવાની ભાષા', vo_tap:'બોલવા માટે દબાવો', vo_tap_more:'વધુ આઇટમ બોલો', vo_live:'સાંભળીએ છીએ… પૂરું થાય ત્યારે દબાવો',
   vo_type:'તેના બદલે લખો અથવા પેસ્ટ કરો', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'મારી યાદી વાંચો', vo_rev:'તમારો ઓર્ડર તપાસો', vo_ok:'પાકું કરો અને ઓર્ડરમાં ઉમેરો', vo_fix:'પહેલા નિશાનવાળી આઇટમ પૂરી કરો અથવા કાઢી નાખો.',
-  vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
+  vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_na:'ઉપલબ્ધ નથી', vo_na_p:'આ આઇટમ Core-9 માં નથી. તેને કાઢી નાખો, અથવા બીજી આઇટમ બોલો.', vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
   vo_head:'CSK કે પેન હેડ? એક પસંદ કરો.', vo_size:'સાઇઝ પસંદ કરો.', vo_nosize:x => x ? `${x} અમારી પાસે નથી. આમાંથી પસંદ કરો.` : 'આમાંથી પસંદ કરો.', vo_variant:'ચોક્કસ પ્રકાર પસંદ કરો.', vo_qty:'જથ્થો ભરો.',
   vo_loose:(n, b) => `સ્ક્રૂ આખા બોક્સમાં જ મળે છે${b ? ` (${b} પીસનું બોક્સ)` : ''}. તમે ${n} પીસ કહ્યા. બોક્સની સંખ્યા ભરો.`, vo_piece:'આ પીસ પ્રમાણે મળે છે. પીસની સંખ્યા ભરો.',
   vo_e_mic:'માઇક્રોફોન બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે તમારો ઓર્ડર લખો.', vo_e_net:'બોલીને ઓર્ડર માટે ઇન્ટરનેટ જોઈએ. જે સાંભળ્યું તે સચવાયું છે. તમે ઓર્ડર લખી પણ શકો છો.', vo_e_none:'કંઈ સંભળાયું નહીં. દબાવીને ફરી બોલો, અથવા ઓર્ડર લખો.',
@@ -1749,7 +1771,7 @@ function voRev() {
   const box = $('#voRev'); if (!VS.items.length) { box.innerHTML = ''; return; }
   const ok = VS.items.every(voOK), sub = VS.items.filter(voOK).reduce((a, it) => a + byId[it.pid].v.find(v => v.s === it.s).p * it.qty, 0), after = totals(cart).total + sub;
   box.innerHTML = `<h3>${esc(t('vo_rev'))}<small>${esc(t('qo_items')(VS.items.length))}</small></h3>` + VS.items.map((it, i) => {
-    if (it.st === 'unknown') return `<div class="voi unk" data-vi="${i}"><span class="vos">?</span><div class="vob"><b>${esc(t('vo_unk'))}</b><small class="vor">“${esc(it.raw)}”</small><small class="vow">${esc(t('vo_unk_p'))}</small></div><button type="button" class="qx" data-vrm aria-label="${esc(t('remove'))}">✕</button></div>`;
+    if (it.st === 'unknown') return `<div class="voi unk" data-vi="${i}"><span class="vos">?</span><div class="vob"><b>${esc(t(it.na ? 'vo_na' : 'vo_unk'))}</b><small class="vor">“${esc(it.raw)}”</small><small class="vow">${esc(t(it.na ? 'vo_na_p' : 'vo_unk_p'))}</small></div><button type="button" class="qx" data-vrm aria-label="${esc(t('remove'))}">✕</button></div>`;
     const p = it.pid && byId[it.pid], v = p && p.v.find(x => x.s === it.s), inCart = p && v ? qtyOf(it.pid, it.s) : 0, pick = it.why.find(w => ['nosize', 'head', 'size', 'variant'].includes(w)), qw = it.why.find(w => ['loose', 'piece', 'qty'].includes(w));
     const o0 = it.opts?.[0], pv = !v && o0 && it.opts.every(o => byId[o.pid].v.find(x => x.s === o.s).box === byId[o0.pid].v.find(x => x.s === o0.s).box) ? byId[o0.pid].v.find(x => x.s === o0.s) : v;
     return `<div class="voi ${it.st}" data-vi="${i}"><span class="vos">${it.st === 'ok' ? '✓' : '!'}</span><div class="vob">
