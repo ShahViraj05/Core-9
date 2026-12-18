@@ -1362,6 +1362,7 @@ function voMake(P) {
   W({t:'unit', v:'dozen'}, 'dozen', 'darjan', 'दर्जन', 'ડઝન');
   W({t:'unit', v:'bulk'}, 'carton', 'cartons', 'cartoon', 'कार्टन', 'कार्टून', 'કાર્ટન', 'કાર્ટૂન', 'peti', 'पेटी', 'પેટી', 'case', 'cases', 'kg', 'kgs', 'kilo', 'किलो', 'કિલો', 'gross', 'ग्रोस', 'bori', 'बोरी', 'bag', 'bags', 'थैला', 'थैली', 'bundle');   // not a box: the number of boxes is asked for, never assumed
   W({t:'refuse', v:'post'}, 'nako', 'नको', 'mat', 'मत', 'रहने', 'rehne', 'rehnedo', 'રહેવા');   // "... mat bhejna", "... rehne do": that line is not wanted
+  W({t:'minus'}, 'minus', 'माइनस', 'માઇનસ');
   W({t:'refuse', v:'pre'}, 'don', 'dont', 'donot');
   // products Core-9 does not sell: a line that names one is reported, never matched to the nearest thing we do sell
   W({t:'other'}, 'hydraulic', 'hydrolic', 'soft', 'softclose', 'auto', 'autoclose', 'concealed', 'brass', 'pital', 'piano', 'butt', 'glass', 'drywall', 'gypsum', 'self', 'drilling', 'selfdrilling', 'sds', 'black', 'zinc', 'iron', 'ms', 'telescopic', 'channel', 'slide', 'handle', 'knob', 'lock', 'tower', 'bolt', 'aldrop', 'nut', 'washer', 'rawl', 'plug', 'anchor', 'chipboard', 'machine', 'hex', 'allen', 'nail', 'kheel', 'fevicol', 'adhesive',
@@ -1416,6 +1417,7 @@ function voMake(P) {
 
   function tokens(text) {
     let s = digits(String(text).normalize('NFC').toLowerCase()).replace(/\u093c/g, '').replace(/[\u200b-\u200d\ufeff]/g, '');
+    s = s.replace(/(^|[\s,;:])[-−–](?=\d+\s*(?:box|boxes|pcs|pc|piece|pieces|packet|packets|pkt|nos|बॉक्स|डिब्ब|पैकेट|पीस|नग|બોક્સ|ડબ્બ|પેકેટ|નંગ|પીસ|$))/g, '$1 minus ');   // "-2 boxes" is not a quantity anyone can order
     s = s.replace(/[“”„‟″]/g, '"').replace(/[’‘`´]/g, "'").replace(/½/g, ' 1/2 ').replace(/¼/g, ' 1/4 ').replace(/¾/g, ' 3/4 ');
     s = s.replace(/core\s*-?\s*9/g, ' ').replace(/c\.?\s?s\.?\s?k\b\.?/g, ' csk ').replace(/सी\s?एस\s?के/g, ' csk ').replace(/સી\s?એસ\s?કે/g, ' csk ').replace(/counter\s+sunk/g, ' csk ').replace(/flat\s+head/g, ' csk ').replace(/pan\s*-?\s*head/g, ' pan ');
     s = s.replace(/(^|[^a-z])l\s*-\s*hinge/g, '$1 hinge').replace(/(^|[^a-z])no\./g, '$1no ').replace(/#/g, ' no ');
@@ -1471,6 +1473,12 @@ function voMake(P) {
     }
     // "nahi chahiye", "nathi joita", "not needed": the line is refused. A doubled "nahi nahi" stays a correction
     const WANT = new Set(['chahiye', 'chahie', 'चाहिए', 'चाहिये', 'joiye', 'joie', 'joita', 'joitu', 'joiti', 'joito', 'joitun', 'जोइए', 'જોઈએ', 'જોઇએ', 'જોઈતા', 'જોઇતા', 'જોઈતી', 'જોઈતું', 'જોઈતો', 'જોઈતાં', 'needed', 'need', 'required', 'want', 'wanted', 'send', 'bhejna', 'bhejo', 'भेजना', 'भेजो', 'lena', 'लेना', 'dena', 'देना', 'મોકલતા', 'મોકલશો', 'મોકલો']);
+    // "... for hinges", "hinge ke liye ...", "kabja mate ...": the product is what the screws are for, not something ordered
+    const LIYE = new Set(['liye', 'लिए', 'लिये', 'mate', 'માટે', 'vaste', 'वास्ते']);
+    for (let i = 0; i < j.length; i++) {
+      if (j[i].src === 'for' && j[i + 1]?.t === 'prod') j.splice(i--, 2);
+      else if (LIYE.has(j[i].src)) { let k = i; if (j[k - 1]?.t === 'of') k--; if (j[k - 1] && (j[k - 1].t === 'prod' || j[k - 1].t === 'word')) k--; j.splice(k, i - k + 1); i = k - 1; }
+    }
     for (let i = 0; i < j.length; i++) {
       const a = j[i]; if (a.t !== 'neg' || j[i - 1]?.t === 'neg' || j[i + 1]?.t === 'neg') continue;
       const b = j[i + 1]; if (b && (b.t === 'stop' || b.t === 'word') && WANT.has(String(b.src).toLowerCase())) { a.t = 'refuse'; a.v = a.src === 'not' && /^(send|want)$/.test(b.src) ? 'pre' : 'post'; if (b.t === 'word') b.t = 'stop'; }
@@ -1503,6 +1511,7 @@ function voMake(P) {
         if (a.v === 'pre') { if (has) fresh(); g.refuse = true; } else if (has || !prev) g.refuse = true; else prev.refuse = true;
         continue;
       }
+      if (a.t === 'minus') { g.badq = true; continue; }
       if (a.t === 'other') { if (!g.other && (hasNum() || hasSize())) fresh(); g.other = true; g.src.push(a.src); continue; }
       if (a.t === 'neg') { if (hasNum() || hasSize()) { if (!g.neg) { fresh(); g.tail = true; } } g.neg = true; g.negN = (g.negN || 0) + 1; g.src.push(a.src); continue; }   // "nahi nahi, teen": a correction. "gol wale nahi": not that product
       if (a.t === 'same') { split(hasNum() && (hasSize() || g.prods.length)); g.same = true; g.src.push(a.src); continue; }
@@ -1635,8 +1644,8 @@ function voMake(P) {
   function merge(list) {
     const out = [];
     for (const it of list) {
-      const m = it.st === 'ok' && out.find(o => o.st === 'ok' && o.pid === it.pid && o.s === it.s);
-      if (m) { m.parts = (m.parts || [m.qty]).concat(it.qty); m.qty += it.qty; m.raw += ' + ' + it.raw; if (m.qty > 9999) { m.qty = null; m.st = 'need'; if (!m.why.includes('qty')) m.why.push('qty'); } } else out.push(it);   // the same size said twice must still be an orderable quantity
+      const m = it.st === 'ok' && out.find(o => (o.st === 'ok' || o.over) && o.pid === it.pid && o.s === it.s);
+      if (m) { m.parts = (m.parts || [m.qty]).concat(it.qty); m.raw += ' + ' + it.raw; if (!m.over) m.qty += it.qty; if (m.over || m.qty > 9999) { m.over = true; m.qty = null; m.st = 'need'; if (!m.why.includes('qty')) m.why.push('qty'); } } else out.push(it);   // the same size said twice must still be an orderable quantity
     }
     return out;
   }
@@ -1659,7 +1668,14 @@ function voMake(P) {
     for (let k = 0; k < gs.length; k++) {
       const g = gs[k], nx = gs[k + 1];
       const nums = [...g.bares, ...(g.qty ? [g.qty.v] : [])], onlyProd = g.prods.length && !g.chains.length && !g.lens.length && !g.msize && !g.qty && !g.bares.length && g.gauge == null && !g.cmd && !g.same;
-      if (g.refuse) { if (g.src.length) notes.push({do:'refused', raw:g.src.join(' ').replace(/ x /g, ' × ')}); continue; }   // "... nahi chahiye": nothing is added for it
+      if (g.refuse) {   // the line is not added, and if it is already in this order it is taken out
+        if (!g.src.length) continue;
+        const raw = g.src.join(' ').replace(/ x /g, ' × '), spec = resolve({...g, refuse:false}, ctx), pool = have.concat(items);
+        const hit = spec.st === 'unknown' ? [] : spec.pid && spec.s ? pool.filter(o => o.pid === spec.pid && o.s === spec.s) : pool.filter(o => o.fam && o.fam === spec.fam && (!spec.head || o.head === spec.head) && !(g.chains.length || g.lens.length));
+        if (hit.length > 1 && !(spec.pid && spec.s)) { items.push({st:'unknown', raw, why:[]}); continue; }   // "CSK not wanted" with several CSK lines: the customer says which
+        for (const h of hit) { const at = items.indexOf(h); if (at >= 0) items.splice(at, 1); else notes.push({do:'remove', item:h, raw}); }
+        notes.push({do:'refused', raw}); continue;
+      }   // "... nahi chahiye": nothing is added for it
       if (g.other) { items.push({st:'unknown', na:true, raw:g.src.join(' ').replace(/ x /g, ' × '), why:[]}); continue; }   // not a Core-9 product
       if (g.neg && !g.cmd && g.tail && g.negN === 1 && plain(g) && !nums.length && items.length && !(nx && plain(nx) && !nx.neg && nx.bares.length + (nx.qty ? 1 : 0) === 1)) { notes.push({do:'refused', raw:items.pop().raw}); continue; }   // "... do dabba nahi" and nothing to put in its place
       if (g.neg && !g.cmd) {
@@ -1705,6 +1721,7 @@ function voMake(P) {
           o.qty = it.qty; o.why = o.why.filter(w => w !== 'qty'); o.each = true; if (o.pid && o.s && !o.why.length) o.st = 'ok';
         }
       }
+      if (g.badq && it.st !== 'unknown') { it.qty = null; if (!it.why.includes('qty')) it.why.push('qty'); it.st = 'need'; }
       if (g.words.length && it.st !== 'unknown') { it.why.push('word'); it.odd = g.words.slice(); it.st = 'need'; }   // a word we do not know sat in this line: the customer confirms the item, it is never assumed
       items.push(it);
     }
