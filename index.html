@@ -127,7 +127,6 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <p data-t="hero_sub">Behind every great finish.</p>
       <form class="hsearch" id="hs" role="search"><svg width="22" height="22"><use href="#i-search"/></svg><input id="hq" type="search" aria-label="Search products" placeholder="Search: 25×8, kitchen, kabja…"><button class="btn" data-t="srch_btn">Search</button></form>
       <div class="cta"><a class="btn gold" href="#collections" id="startBtn"><span data-t="start">Start shopping</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
-      <a class="hint" href="#finder"><span data-t="finder_title">Not sure what you need?</span> <b data-t="finder_link">Help me choose</b> →</a>
     </div>
     <div class="stage" id="heroStage"><span class="hl" data-t="hl_h">L - hinge</span><span class="hl" data-t="hl_s">Screws</span><span class="hl" data-t="hl_m">Door magnet</span></div>
   </div>
@@ -351,13 +350,6 @@ body.qfix-on .toast.on{bottom:92px}
 .sg .btn{min-height:48px;font-size:16px;padding:0 16px}
 @media(max-width:860px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.job{font-size:16px;min-height:112px;padding:16px 8px 12px}}
 </style>
-<section class="sec" id="finder" style="padding-top:0">
-  <div class="wrap">
-    <div class="sh"><h2 data-t="finder_title">Not sure what you need?</h2><p data-t="finder_sub">Choose your work. We show the right product.</p></div>
-    <div class="jobs" id="jobs"></div>
-    <div class="sugg" id="sugg" aria-live="polite"></div>
-  </div>
-</section>
 
 <style>
 #shop{background:var(--pearl);border-block:1px solid var(--line)}
@@ -1255,13 +1247,13 @@ const BUTT = {'3 inch':'32 × 8', '4 inch':'32 × 10', '5 inch':'38 × 10'};
 const PFIT = {};
 document.addEventListener('click', e => { const b = e.target.closest('[data-fit]'); if (b) addToCart('core9-csk', b.dataset.fit, 1); });
 function renderFinder() {
+  if (!$('#jobs')) return;
   $('#jobs').innerHTML = JOBS.map(([k]) => `<button class="job" data-job="${k}" aria-pressed="${jobSel === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${JICON[k]}"/></svg>${esc(t('j_' + k))}</button>`).join('');
   const job = JOBS.find(j => j[0] === jobSel), box = $('#sugg');
   box.classList.toggle('on', !!job);
   box.innerHTML = job ? `<h3>${esc(t('finder_pick'))}: ${esc(t('j_' + jobSel))}</h3><div class="srow">${job[1].map(id => { const p = byId[id]; return `<div class="sg"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div><div><b>${esc(tr(p.n))}</b><span>${esc(tr(p.d))}</span><button class="btn" data-open="${p.id}">${esc(t('select'))} · ${esc(t('from'))} ${inr(minP(p))}</button></div></div>`; }).join('')}</div>${fitHTML(jobSel)}` : '';
   box.querySelectorAll('img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
 }
-$('#jobs').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; jobSel = jobSel === b.dataset.job ? '' : b.dataset.job; renderFinder(); if (jobSel) $('#sugg').scrollIntoView({block:'nearest'}); });
 Object.assign(T.en, {boxof:n => `box of ${n}`, per100:r => `${r} per 100 pcs`, qo_sub:'Pick a product and set the quantities. Your order builds as you go.', qo_order:'Your order', qo_items:n => n === 1 ? '1 item' : `${n} items`, qo_empty:'Set a quantity and your order builds here.', qo_review:'Review order', qb_more:(x, m) => `${x} more to reach ${m}`, addr_note:'We will confirm delivery details on WhatsApp.',
   dl_p:'We are taking Core-9 to hardware shops across India. Tell us about your business and we will reply with dealer prices.', df_type:'Business type', df_r:'Hardware retailer', df_w:'Wholesaler', df_d:'Distributor', df_c:'Contractor', df_name:'Business name', df_name_ph:'Shop or company name', df_city:'City and state', df_city_ph:'e.g. Ahmedabad, Gujarat', df_int:'Product interest', df_all:'All products', df_send:'Send enquiry on WhatsApp'});
 Object.assign(T.hi, {boxof:n => `${n} पीस का बॉक्स`, per100:r => `${r} प्रति 100 पीस`, qo_sub:'प्रोडक्ट चुनें और मात्रा भरें। आपका ऑर्डर साथ-साथ बनता जाता है।', qo_order:'आपका ऑर्डर', qo_items:n => `${n} आइटम`, qo_empty:'मात्रा भरें, आपका ऑर्डर यहाँ बनता जाएगा।', qo_review:'ऑर्डर देखें', qb_more:(x, m) => `${m} के लिए ${x} और`, addr_note:'डिलीवरी की जानकारी हम WhatsApp पर पक्की करेंगे।',
