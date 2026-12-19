@@ -1360,12 +1360,12 @@ function voMake(P) {
   W({t:'unit', v:'box'}, 'box', 'boxes', 'बॉक्स', 'बाक्स', 'बोक्स', 'बक्सा', 'बक्से', 'डिब्बा', 'डिब्बे', 'डब्बा', 'डब्बे', 'dabba', 'dabbe', 'dibba', 'dibbe', 'dabbo', 'બોક્સ', 'બૉક્સ', 'ડબ્બા', 'ડબ્બો', 'ડબા', 'packet', 'packets', 'pkt', 'pkts', 'pack', 'packs', 'पैकेट', 'पाकेट', 'पैक', 'પેકેટ', 'પૅકેટ', 'પેક');
   W({t:'unit', v:'pcs'}, 'piece', 'pieces', 'pcs', 'pc', 'nos', 'nag', 'nang', 'नग', 'नंग', 'पीस', 'पीसेस', 'પીસ', 'નંગ');
   W({t:'unit', v:'dozen'}, 'dozen', 'darjan', 'दर्जन', 'ડઝન');
-  W({t:'unit', v:'bulk'}, 'carton', 'cartons', 'cartoon', 'कार्टन', 'कार्टून', 'કાર્ટન', 'કાર્ટૂન', 'peti', 'पेटी', 'પેટી', 'case', 'cases', 'kg', 'kgs', 'kilo', 'किलो', 'કિલો', 'gross', 'ग्रोस', 'bori', 'बोरी', 'bag', 'bags', 'थैला', 'थैली', 'bundle');   // not a box: the number of boxes is asked for, never assumed
+  W({t:'unit', v:'bulk'}, 'carton', 'cartons', 'cartoon', 'कार्टन', 'कार्टून', 'કાર્ટન', 'કાર્ટૂન', 'peti', 'पेटी', 'પેટી', 'case', 'cases', 'kg', 'kgs', 'kilo', 'किलो', 'કિલો', 'gross', 'ग्रोस', 'bori', 'बोरी', 'bag', 'bags', 'थैला', 'थैली', 'bundle', 'thaili', 'theli', 'thela', 'थेली', 'થેલી', 'થેલો', 'કોથળી', 'બોરી');   // not a box: the number of boxes is asked for, never assumed
   W({t:'refuse', v:'post'}, 'nako', 'नको', 'mat', 'मत', 'रहने', 'rehne', 'rehnedo', 'રહેવા');   // "... mat bhejna", "... rehne do": that line is not wanted
   W({t:'minus'}, 'minus', 'माइनस', 'માઇનસ');
   W({t:'refuse', v:'pre'}, 'don', 'dont', 'donot');
   // products Core-9 does not sell: a line that names one is reported, never matched to the nearest thing we do sell
-  W({t:'other'}, 'hydraulic', 'hydrolic', 'soft', 'softclose', 'auto', 'autoclose', 'concealed', 'brass', 'pital', 'piano', 'butt', 'glass', 'drywall', 'gypsum', 'self', 'drilling', 'selfdrilling', 'sds', 'black', 'zinc', 'iron', 'ms', 'telescopic', 'channel', 'slide', 'handle', 'knob', 'lock', 'tower', 'bolt', 'aldrop', 'nut', 'washer', 'rawl', 'plug', 'anchor', 'chipboard', 'machine', 'hex', 'allen', 'nail', 'kheel', 'fevicol', 'adhesive',
+  W({t:'other'}, 'hydraulic', 'hydrolic', 'hydrolik', 'hydraulik', 'haidrolik', 'european', 'euro', 'clip', 'clipon', 'spring', 'pivot', 'titanium', 'gold', 'golden', 'copper', 'aluminium', 'aluminum', 'plastic', 'wooden', 'soft', 'softclose', 'auto', 'autoclose', 'concealed', 'brass', 'pital', 'piano', 'butt', 'glass', 'drywall', 'gypsum', 'self', 'drilling', 'selfdrilling', 'sds', 'black', 'zinc', 'iron', 'ms', 'telescopic', 'channel', 'slide', 'handle', 'knob', 'lock', 'tower', 'bolt', 'aldrop', 'nut', 'washer', 'rawl', 'plug', 'anchor', 'chipboard', 'machine', 'hex', 'allen', 'nail', 'kheel', 'fevicol', 'adhesive',
     'हाइड्रोलिक', 'हाइड्रॉलिक', 'सॉफ्ट', 'साफ्ट', 'ऑटो', 'आटो', 'ब्रास', 'पीतल', 'ड्राईवॉल', 'ड्राइवॉल', 'ब्लैक', 'काला', 'काले', 'हैंडल', 'चैनल', 'ताला', 'लॉक', 'बोल्ट', 'नट', 'वॉशर', 'कील', 'टेलीस्कोपिक',
     'હાઇડ્રોલિક', 'હાઈડ્રોલિક', 'સોફ્ટ', 'ઓટો', 'પિત્તળ', 'બ્રાસ', 'બ્લેક', 'કાળા', 'કાળો', 'હેન્ડલ', 'ચેનલ', 'તાળું', 'લોક', 'બોલ્ટ', 'નટ', 'વોશર', 'ખીલી', 'ટેલિસ્કોપિક');
   W({t:'inch'}, 'inch', 'inches', 'इंच', 'इन्च', 'ઇંચ', 'ઈંચ');
@@ -1391,6 +1391,8 @@ function voMake(P) {
   W({t:'num', v:150, w:1}, 'દોઢસો'); W({t:'num', v:125, w:1}, 'સવાસો');
   W({t:'of'}, 'ke', 'ka', 'ki', 'के', 'का', 'की', 'ની', 'નો', 'નું', 'ni', 'nu');   // "25 8 ke 3": what follows "of" is the quantity
   for (const w of ['ko', 'को', 'ने', 'ને', 'chahiye', 'चाहिए', 'चाहिये', 'joiye', 'જોઈએ', 'જોઇએ', 'please', 'plz', 'pls', 'send', 'bhejo', 'bhej', 'भेजो', 'भेज', 'moklo', 'મોકલો', 'order', 'ऑर्डर', 'ઓર્ડર', 'mujhe', 'मुझे', 'mane', 'મને', 'dena', 'देना', 'dedo', 'de', 'दे', 'aapo', 'આપો', 'head', 'हेड', 'હેડ', 'phillips', 'philips', 'फिलिप्स', 'ફિલિપ્સ', 'door', 'डोर', 'ડોર', 'size', 'साइज', 'સાઇઝ', 'wala', 'wale', 'wali', 'वाला', 'वाले', 'वाली', 'વાળા', 'વાળી', 'of', 'the', 'a', 'i', 'need', 'want', 'give', 'me', 'l', 'el', 'एल', 'એલ', 'type', 'ss', 'steel', 'stainless', 'hai', 'है', 'che', 'છે', 'it', 'make', 'karo', 'करो', 'કરો', 'kar', 'कर', 'in', 'colour', 'color', 'रंग', 'રંગ', 'ek', 'हां', 'ha', 'ok', 'okay', 'for', 'my', 'with', 'qty', 'quantity', 'hello', 'hi', 'namaste', 'bhai', 'भाई', 'ભાઈ', 'ji', 'जी', 'sir', 'sirf', 'only', 'thanks', 'thank', 'you', 'dhanyavad', 'core', 'core9', 'shah', 'enterprises', 'item', 'items', 'list', 'total', 'mein', 'में', 'માં', 'ma', 'bhi', 'भी', 'પણ', 'seth', 'सेठ', 'शेठ', 'શેઠ', 'लिख', 'लिखो', 'लो', 'ले', 'लेना', 'લખી', 'લખો', 'લો', 'likh', 'lo', 'देना', 'दे', 'देदो', 'आपजो', 'આપજો', 'આપી', 'દેજો', 'દો', 'भेजना', 'મોકલજો', 'rakhna', 'rakho', 'rakhjo', 'रखना', 'रखो', 'રાખજો', 'રાખો', 'ही', 'જ', 'पूरा', 'पूरे', 'आखा', 'આખો', 'આખા', 'pura', 'उसकी', 'उसके', 'उसका', 'એની', 'એનું', 'बीजा', 'બીજા', 'bija', 'डालो', 'डाल', 'जोडो', 'ઉમેરજો', 'ઉમેરો', 'add', 'more', 'नाखो', 'નાખો', 'nakho', 'माथा', 'માથા', 'માથાવાળા', 'matha', 'vala', 'vale', 'vali', 'वाले', 'જોઈતા', 'જોઈતું', 'joita', 'है', 'हैं', 'ek_'])
+    if (!DICT[w]) DICT[w] = {t:'stop'};
+  for (const w of ['chahie', 'joie', 'joita', 'joitu', 'joiti', 'joito', 'joitun', 'जोइए', 'જોઇએ', 'જોઈતા', 'જોઇતા', 'જોઈતી', 'જોઈતું', 'જોઈતો', 'જોઈતાં', 'needed', 'need', 'required', 'want', 'wanted', 'send', 'bhejna', 'bhejo', 'भेजना', 'भेजो', 'lena', 'लेना', 'dena', 'देना', 'moklo', 'mokalta', 'mokalsho', 'moklasho', 'mokalso', 'મોકલો', 'મોકલતા', 'મોકલશો', 'aapo', 'apo', 'આપો', 'આપશો'])
     if (!DICT[w]) DICT[w] = {t:'stop'};
   for (const w of ['um', 'uh', 'umm', 'hmm', 'ok', 'okay', 'haan', 'han', 'हां', 'हाँ', 'હા', 'ji', 'जी', 'જી', 'bhai', 'bhaiya', 'भाई', 'भैया', 'ભાઈ', 'seth', 'सेठ', 'શેઠ', 'acha', 'accha', 'अच्छा', 'aur', 'hello', 'hi', 'thanks'])
     if (!DICT[w]) DICT[w] = {t:'stop'};
@@ -1476,8 +1478,8 @@ function voMake(P) {
     // "... for hinges", "hinge ke liye ...", "kabja mate ...": the product is what the screws are for, not something ordered
     const LIYE = new Set(['liye', 'लिए', 'लिये', 'mate', 'માટે', 'vaste', 'वास्ते']);
     for (let i = 0; i < j.length; i++) {
-      if (j[i].src === 'for' && j[i + 1]?.t === 'prod') j.splice(i--, 2);
-      else if (LIYE.has(j[i].src)) { let k = i; if (j[k - 1]?.t === 'of') k--; if (j[k - 1] && (j[k - 1].t === 'prod' || j[k - 1].t === 'word')) k--; j.splice(k, i - k + 1); i = k - 1; }
+      if (j[i].src === 'for' && ['prod', 'other', 'word'].includes(j[i + 1]?.t)) j.splice(i--, 2);
+      else if (LIYE.has(j[i].src)) { let k = i; if (j[k - 1]?.t === 'of') k--; if (j[k - 1] && ['prod', 'other', 'word'].includes(j[k - 1].t)) k--; j.splice(k, i - k + 1); i = k - 1; }
     }
     for (let i = 0; i < j.length; i++) {
       const a = j[i]; if (a.t !== 'neg' || j[i - 1]?.t === 'neg' || j[i + 1]?.t === 'neg') continue;
@@ -1659,6 +1661,16 @@ function voMake(P) {
     else { const q = o.fam !== 'screw' && u === 'dozen' ? n * 12 : n; if (q <= 9999) o.qty = q; else o.why.push('qty'); }
     o.said = {v:n, u:u || null}; o.st = o.pid && o.s && o.qty && !o.why.length ? 'ok' : 'need';
   }
+  // which lines of the order does "X not needed" / "remove X" point at? Only lines that agree with everything the customer said:
+  // product, head, colour, M size and every number. A line that names something we do not sell, or holds a word we do not know, points at nothing
+  function targets(g, spec, pool) {
+    if (g.other || g.words.length || spec.st === 'unknown') return [];
+    if (spec.pid && spec.s) return pool.filter(o => o.pid === spec.pid && o.s === spec.s);
+    if (!spec.opts || !spec.opts.length) return [];
+    const nums = [...g.bares, ...g.chains.flat(), ...g.lens.filter(l => l.u !== 'inch').map(l => l.v)].concat(g.gauge != null ? [g.gauge] : []);
+    if (spec.fam === 'screw' && g.lens.some(l => l.u === 'inch')) return [];
+    return pool.filter(o => o.pid && o.s && spec.opts.some(x => x.pid === o.pid && x.s === o.s) && (spec.fam !== 'screw' || nums.every(n => String(o.s).split(' × ').map(Number).includes(n))));
+  }
   // text -> {items, notes}. "have" is the list already on the review sheet, so "change" and "remove" can act on it
   function parse(text, have = []) {
     const items = [], notes = []; let ctx = null, fixNext = false;
@@ -1671,7 +1683,7 @@ function voMake(P) {
       if (g.refuse) {   // the line is not added, and if it is already in this order it is taken out
         if (!g.src.length) continue;
         const raw = g.src.join(' ').replace(/ x /g, ' × '), spec = resolve({...g, refuse:false}, ctx), pool = have.concat(items);
-        const hit = spec.st === 'unknown' ? [] : spec.pid && spec.s ? pool.filter(o => o.pid === spec.pid && o.s === spec.s) : pool.filter(o => o.fam && o.fam === spec.fam && (!spec.head || o.head === spec.head) && !(g.chains.length || g.lens.length));
+        const hit = targets(g, spec, pool);
         if (hit.length > 1 && !(spec.pid && spec.s)) { items.push({st:'unknown', raw, why:[]}); continue; }   // "CSK not wanted" with several CSK lines: the customer says which
         for (const h of hit) { const at = items.indexOf(h); if (at >= 0) items.splice(at, 1); else notes.push({do:'remove', item:h, raw}); }
         notes.push({do:'refused', raw}); continue;
@@ -1702,9 +1714,9 @@ function voMake(P) {
       if (g.cmd) {
         const spec = resolve({...g, cmd:null}, ctx), pool = have.concat(items); if (spec.st !== 'unknown') note(spec);
         if (g.cmd === 'remove') {
-          const hit = pool.filter(o => spec.pid && spec.s ? o.pid === spec.pid && o.s === spec.s : spec.fam && o.fam === spec.fam && (!spec.head || o.head === spec.head));
+          const hit = targets(g, spec, pool);
           if (hit.length === 1) { const at = items.indexOf(hit[0]); if (at >= 0) items.splice(at, 1); else notes.push({do:'remove', item:hit[0], raw:spec.raw}); }
-          else if (!(spec.pid && spec.s && !hit.length)) notes.push({do:'unclear', raw:g.src.join(' ')});   // a clear line that is simply not on the sheet needs no action
+          else if (!((spec.pid && spec.s || g.other) && !hit.length)) notes.push({do:'unclear', raw:g.src.join(' ')});   // a clear line that is simply not on the sheet needs no action
         } else {
           const hit = spec.pid && spec.s && spec.qty ? pool.find(o => o.pid === spec.pid && o.s === spec.s) : null;
           if (hit) { if (items.includes(hit)) { hit.qty = spec.qty; delete hit.parts; } else notes.push({do:'set', item:hit, qty:spec.qty, raw:spec.raw}); }
