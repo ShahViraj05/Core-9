@@ -1914,7 +1914,7 @@ function placeShop() {
   else if ($('#collections').nextElementSibling !== shop) $('#collections').after(shop);
 }
 addEventListener('resize', () => placeShop());
-$('#top').after($('.facts').parentElement, $('#collections'), $('#shop'), $('#story'), $('#quick'));
+$('#top').after($('.facts').parentElement, $('#collections'), $('#shop'), $('#quick'), $('#story'));
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; st.cat = b.dataset.c; st.size = ''; st.fin = ''; st.q = ''; $('#q').value = ''; render(); });
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-fin]'); if (!b) return; st.fin = b.dataset.fin; render(); });
 $('#q').addEventListener('input', e => { st.q = e.target.value; render(); });
