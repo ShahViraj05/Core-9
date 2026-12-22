@@ -271,6 +271,7 @@ body.qfix-on .toast.on{bottom:92px}
 .dform label,.dform .lb{display:grid;gap:6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b8b5b1}
 .dform input,.dform select{height:48px;border-radius:10px;border:0;background:#fff;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;padding:0 12px;width:100%;text-transform:none;letter-spacing:0}
 .dpills{display:flex;flex-wrap:wrap;gap:8px}.dpills button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:none;color:#e3e0dc;font-weight:700;font-size:14.5px}
+@media(max-width:560px){.dpills{display:grid;grid-template-columns:1fr 1fr}.dpills button{min-height:46px;padding:0 8px}}
 .dpills button[aria-pressed=true]{background:#e6c983;border-color:#e6c983;color:#1b1a18}
 .dform .btn.off{opacity:.5}.dform .btn{justify-self:start}
 @media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:15px}.qr .qty button{width:38px}.qr .qty input{width:40px}}
@@ -838,6 +839,7 @@ details.more summary{font-size:15.5px;font-weight:700;padding:12px 0}details.mor
 {
 // Store settings: the shop's WhatsApp number with country code, digits only, e.g. '919XXXXXXXXX'
 const OWNER_WHATSAPP = '19086365693';
+const MAXQ = 9999;   // the most of one item in one order, the same in Quick Order, Voice Order and the cart
 const FREE_SHIP = 0, SHIP = 0, MIN_ORDER = 1999;   // wholesale: delivery is always free, orders start at 1,999
 const GD = {4:2.84,5:3.18,6:3.51,7:3.84,8:4.17,10:4.83,12:5.49,14:6.30};
 
@@ -1001,10 +1003,10 @@ const orderItems = () => buyNow || cart;
 const PICKUP_AT = 'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W)';
 const fmtDate = d => d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
 const localDay = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const dateOk = () => !!cust.date && cust.date >= localDay();   // a day that has passed is never swapped for today: the customer picks a new one
 function whenText() {
-  if (cust.when === 'date' && cust.date && cust.date < localDay()) cust.date = localDay();
   if (cust.when === 'tomorrow') { const d = new Date(); d.setDate(d.getDate() + 1); return fmtDate(d); }
-  if (cust.when === 'date' && cust.date) { const [y, m, d] = cust.date.split('-').map(Number); return fmtDate(new Date(y, m - 1, d)); }
+  if (cust.when === 'date' && dateOk()) { const [y, m, d] = cust.date.split('-').map(Number); return fmtDate(new Date(y, m - 1, d)); }
   return 'As soon as possible';
 }
 function openDetails(items) {
@@ -1024,7 +1026,7 @@ function renderDetails() {
     <div><span class="lbl">${esc(t('how_get'))}</span><div class="seg2"><button type="button" data-mode="D" aria-pressed="${cust.mode !== 'P'}"><svg width="24" height="24"><use href="#i-truck"/></svg>${esc(t('delivery_opt'))}</button><button type="button" data-mode="P" aria-pressed="${cust.mode === 'P'}"><svg width="24" height="24"><use href="#i-shop"/></svg>${esc(t('pickup_opt'))}</button></div></div>
     ${cust.mode === 'P' ? `<div class="note">${esc(t('pickup_at'))}: ${PICKUP_AT}</div>` : `<label>${esc(t('address_opt'))}<textarea id="fAddr" rows="2" autocomplete="street-address">${esc(cust.addr || '')}</textarea><small style="font-weight:500;color:var(--mute);font-size:14px;text-transform:none;letter-spacing:0">${esc(t('addr_note'))}</small></label>`}
     <div><span class="lbl">${esc(t('when'))}</span><div class="seg2 three"><button type="button" data-when="soon" aria-pressed="${cust.when === 'soon'}">${esc(t('asap'))}</button><button type="button" data-when="tomorrow" aria-pressed="${cust.when === 'tomorrow'}">${esc(t('tomorrow'))}</button><button type="button" data-when="date" aria-pressed="${cust.when === 'date'}">${esc(t('pick_date'))}</button></div>
-    ${cust.when === 'date' ? `<div class="det" style="padding:8px 0 0"><input type="date" id="fDate" min="${localDay()}" value="${esc(cust.date || '')}" aria-label="${esc(t('pick_date'))}"></div>` : ''}</div>
+    ${cust.when === 'date' ? `<div class="det" style="padding:8px 0 0"><input type="date" id="fDate" min="${localDay()}" value="${esc(dateOk() ? cust.date : '')}" aria-label="${esc(t('pick_date'))}"></div>` : ''}</div>
     <div class="err" id="fErr" role="alert"></div>
     <p class="muted" style="margin:0;font-size:15px">${esc(t('saved_next'))} <button type="button" id="clearMe" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline">${esc(t('clear_me'))}</button></p>
   </form>`;
@@ -1037,7 +1039,7 @@ const cleanMob = v => String(v || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{1
 const saveCust = () => { try { localStorage.setItem('se-cust', JSON.stringify(cust)); } catch (x) {} };
 function updateSend() {
   const a = $('#sendWa'); if (!a) return;
-  const ok = !!cust.name && mobOk(cleanMob(cust.mobile)) && (cust.when !== 'date' || !!cust.date);
+  const ok = !!cust.name && mobOk(cleanMob(cust.mobile)) && (cust.when !== 'date' || dateOk());
   a.href = ok ? waLink(orderText(orderItems(), pendingId)) : '#';
   a.dataset.ok = ok ? '1' : '';
   a.style.opacity = ok ? 1 : .6;
@@ -1305,7 +1307,7 @@ $('#quick').addEventListener('click', e => {
   const st = e.target.closest('[data-qd]'); if (st) { const r = st.closest('.qr'); setQty(r.dataset.id, r.dataset.s, qtyOf(r.dataset.id, r.dataset.s) + +st.dataset.qd); return; }
   const rm = e.target.closest('[data-qrm]'); if (rm) { cart.splice(+rm.dataset.qrm, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('#qoGo')) { openCart(); return; }
-  if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; for (const [id, sz, q] of last.it) { if (!byId[id]?.v.some(x => x.s === sz)) continue; const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty += q : cart.push({id, s:sz, qty:q}); } saveCart(); openCart(); }
+  if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; for (const [id, sz, q] of last.it) { if (!byId[id]?.v.some(x => x.s === sz)) continue; const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty = Math.min(MAXQ, c.qty + q) : cart.push({id, s:sz, qty:Math.min(MAXQ, q)}); } saveCart(); openCart(); }
 });
 $('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'); setQty(r.dataset.id, r.dataset.s, e.target.value); });
 $('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
@@ -1739,7 +1741,7 @@ function voMake(P) {
 const VO = voMake(P);
 Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'Speak your order', vo_t_type:'Type or paste your order', vo_lang:'Speaking language', vo_tap:'Tap to speak', vo_tap_more:'Speak more items', vo_live:'Listening… tap when done',
   vo_type:'Type or paste your order instead', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'Read my list', vo_rev:'Review your order', vo_ok:'Confirm and add to order', vo_fix:'Complete or remove the marked items first.',
-  vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_word:w => `Not understood: “${w}”. Is this the right item?`, vo_yes:'Yes, this item', vo_skip:x => `Not added, as you asked: “${x}”`, vo_na:'Not available', vo_na_p:'Core-9 does not have this item. Remove it, or say another item.', vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
+  vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_word:w => `Not understood: “${w}”. Is this the right item?`, vo_yes:'Yes, this item', vo_skip:x => `Not added, as you asked: “${x}”`, vo_cap:(h, n) => n > 0 ? `Your cart already has ${h} of this. You can add up to ${n} more.` : `Your cart already has ${h} of this, the most for one order.`, vo_na:'Not available', vo_na_p:'Core-9 does not have this item. Remove it, or say another item.', vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
   vo_head:'CSK or Pan head? Choose one.', vo_size:'Choose the size.', vo_nosize:x => x ? `${x} is not in our range. Choose from these.` : 'Choose from these.', vo_variant:'Choose the exact type.', vo_qty:'Enter the quantity.',
   vo_loose:(n, b) => `Screws are sold in full boxes${b ? ` of ${b}` : ''}. You asked for ${n} pieces. Enter the number of boxes.`, vo_piece:'This is ordered by the piece. Enter the number of pieces.',
   vo_e_mic:'The microphone is blocked. Allow it in your browser, or type your order below.', vo_e_net:'Voice needs an internet connection. What was heard is kept. You can also type your order.', vo_e_none:'Nothing was heard. Tap and speak again, or type your order.',
@@ -1747,7 +1749,7 @@ Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'
   vo_priv:'Your voice is turned into text by your browser’s speech service. Core-9 does not record or keep audio.'});
 Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अपनी लिस्ट पेस्ट करें', vo_t:'अपना ऑर्डर बोलें', vo_t_type:'अपना ऑर्डर लिखें या पेस्ट करें', vo_lang:'बोलने की भाषा', vo_tap:'बोलने के लिए दबाएँ', vo_tap_more:'और आइटम बोलें', vo_live:'सुन रहे हैं… पूरा होने पर दबाएँ',
   vo_type:'इसके बजाय लिखें या पेस्ट करें', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'मेरी लिस्ट पढ़ें', vo_rev:'अपना ऑर्डर जाँचें', vo_ok:'पक्का करें और ऑर्डर में जोड़ें', vo_fix:'पहले निशान वाले आइटम पूरे करें या हटाएँ।',
-  vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_word:w => `समझ नहीं आया: “${w}”। क्या यह सही आइटम है?`, vo_yes:'हाँ, यही आइटम', vo_skip:x => `आपके कहने पर नहीं जोड़ा: “${x}”`, vo_na:'उपलब्ध नहीं', vo_na_p:'यह आइटम Core-9 में नहीं है। इसे हटा दें, या दूसरा आइटम बोलें।', vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
+  vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_word:w => `समझ नहीं आया: “${w}”। क्या यह सही आइटम है?`, vo_yes:'हाँ, यही आइटम', vo_skip:x => `आपके कहने पर नहीं जोड़ा: “${x}”`, vo_cap:(h, n) => n > 0 ? `कार्ट में यह पहले से ${h} है। आप ${n} और जोड़ सकते हैं।` : `कार्ट में यह पहले से ${h} है, एक ऑर्डर में इससे ज़्यादा नहीं।`, vo_na:'उपलब्ध नहीं', vo_na_p:'यह आइटम Core-9 में नहीं है। इसे हटा दें, या दूसरा आइटम बोलें।', vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
   vo_head:'CSK या पैन हेड? एक चुनें।', vo_size:'साइज़ चुनें।', vo_nosize:x => x ? `${x} हमारे पास नहीं है। इनमें से चुनें।` : 'इनमें से चुनें।', vo_variant:'सही प्रकार चुनें।', vo_qty:'मात्रा भरें।',
   vo_loose:(n, b) => `स्क्रू पूरे बॉक्स में ही मिलते हैं${b ? ` (${b} पीस का बॉक्स)` : ''}। आपने ${n} पीस कहा। बॉक्स की संख्या भरें।`, vo_piece:'यह पीस के हिसाब से मिलता है। पीस की संख्या भरें।',
   vo_e_mic:'माइक्रोफ़ोन बंद है। ब्राउज़र में अनुमति दें, या नीचे अपना ऑर्डर लिखें।', vo_e_net:'बोलकर ऑर्डर के लिए इंटरनेट चाहिए। जो सुना गया वह सुरक्षित है। आप ऑर्डर लिख भी सकते हैं।', vo_e_none:'कुछ सुनाई नहीं दिया। दबाकर दोबारा बोलें, या ऑर्डर लिखें।',
@@ -1755,7 +1757,7 @@ Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अ�
   vo_priv:'आपकी आवाज़ को आपके ब्राउज़र की स्पीच सेवा शब्दों में बदलती है। Core-9 आवाज़ रिकॉर्ड या सुरक्षित नहीं करता।'});
 Object.assign(T.gu, {vo_btn:'બોલીને ઓર્ડર', vo_btn_type:'તમારી યાદી પેસ્ટ કરો', vo_t:'તમારો ઓર્ડર બોલો', vo_t_type:'તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો', vo_lang:'બોલવાની ભાષા', vo_tap:'બોલવા માટે દબાવો', vo_tap_more:'વધુ આઇટમ બોલો', vo_live:'સાંભળીએ છીએ… પૂરું થાય ત્યારે દબાવો',
   vo_type:'તેના બદલે લખો અથવા પેસ્ટ કરો', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'મારી યાદી વાંચો', vo_rev:'તમારો ઓર્ડર તપાસો', vo_ok:'પાકું કરો અને ઓર્ડરમાં ઉમેરો', vo_fix:'પહેલા નિશાનવાળી આઇટમ પૂરી કરો અથવા કાઢી નાખો.',
-  vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_word:w => `સમજાયું નહીં: “${w}”. શું આ સાચી આઇટમ છે?`, vo_yes:'હા, આ જ આઇટમ', vo_skip:x => `તમારા કહેવા મુજબ ઉમેર્યું નથી: “${x}”`, vo_na:'ઉપલબ્ધ નથી', vo_na_p:'આ આઇટમ Core-9 માં નથી. તેને કાઢી નાખો, અથવા બીજી આઇટમ બોલો.', vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
+  vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_word:w => `સમજાયું નહીં: “${w}”. શું આ સાચી આઇટમ છે?`, vo_yes:'હા, આ જ આઇટમ', vo_skip:x => `તમારા કહેવા મુજબ ઉમેર્યું નથી: “${x}”`, vo_cap:(h, n) => n > 0 ? `કાર્ટમાં આ પહેલેથી ${h} છે. તમે ${n} વધુ ઉમેરી શકો છો.` : `કાર્ટમાં આ પહેલેથી ${h} છે, એક ઓર્ડરમાં આથી વધુ નહીં.`, vo_na:'ઉપલબ્ધ નથી', vo_na_p:'આ આઇટમ Core-9 માં નથી. તેને કાઢી નાખો, અથવા બીજી આઇટમ બોલો.', vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
   vo_head:'CSK કે પેન હેડ? એક પસંદ કરો.', vo_size:'સાઇઝ પસંદ કરો.', vo_nosize:x => x ? `${x} અમારી પાસે નથી. આમાંથી પસંદ કરો.` : 'આમાંથી પસંદ કરો.', vo_variant:'ચોક્કસ પ્રકાર પસંદ કરો.', vo_qty:'જથ્થો ભરો.',
   vo_loose:(n, b) => `સ્ક્રૂ આખા બોક્સમાં જ મળે છે${b ? ` (${b} પીસનું બોક્સ)` : ''}. તમે ${n} પીસ કહ્યા. બોક્સની સંખ્યા ભરો.`, vo_piece:'આ પીસ પ્રમાણે મળે છે. પીસની સંખ્યા ભરો.',
   vo_e_mic:'માઇક્રોફોન બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે તમારો ઓર્ડર લખો.', vo_e_net:'બોલીને ઓર્ડર માટે ઇન્ટરનેટ જોઈએ. જે સાંભળ્યું તે સચવાયું છે. તમે ઓર્ડર લખી પણ શકો છો.', vo_e_none:'કંઈ સંભળાયું નહીં. દબાવીને ફરી બોલો, અથવા ઓર્ડર લખો.',
@@ -1798,6 +1800,7 @@ function voFix(it) {   // after the customer picks or types something: is this l
 }
 function voRev() {
   const box = $('#voRev'), skip = VS.skip.map(x => `<p class="vosk">${esc(t('vo_skip')(x))}</p>`).join(''); if (!VS.items.length) { box.innerHTML = skip; return; }
+  for (const it of VS.items) { if (it.st === 'unknown') continue; const c = cart.find(x => x.id === it.pid && x.s === it.s); if (c && it.qty && c.qty + it.qty > MAXQ) { it.cap = c.qty; it.st = 'need'; } else if (it.cap != null) { delete it.cap; it.st = it.pid && it.s && it.qty && !it.why.length ? 'ok' : 'need'; } }
   const ok = VS.items.every(voOK), sub = VS.items.filter(voOK).reduce((a, it) => a + byId[it.pid].v.find(v => v.s === it.s).p * it.qty, 0), after = totals(cart).total + sub;
   box.innerHTML = `<h3>${esc(t('vo_rev'))}<small>${esc(t('qo_items')(VS.items.length))}</small></h3>` + VS.items.map((it, i) => {
     if (it.st === 'unknown') return `<div class="voi unk" data-vi="${i}"><span class="vos">?</span><div class="vob"><b>${esc(t(it.na ? 'vo_na' : 'vo_unk'))}</b><small class="vor">“${esc(it.raw)}”</small><small class="vow">${esc(t(it.na ? 'vo_na_p' : 'vo_unk_p'))}</small></div><button type="button" class="qx" data-vrm aria-label="${esc(t('remove'))}">✕</button></div>`;
@@ -1808,6 +1811,7 @@ function voRev() {
       ${p && v ? `<small>${esc(unit(p, v))} · ${inr(v.p)}</small>` : ''}
       ${pick ? `<label class="vop"><span>${esc(pick === 'nosize' ? t('vo_nosize')(it.asked) : t('vo_' + pick))}</span><select data-vsel><option value="">${esc(t('vo_sel'))}</option>${it.opts.map((o, k) => `<option value="${k}">${esc(tr(byId[o.pid].n))} · ${esc(o.s)}</option>`).join('')}</select></label>` : ''}
       ${qw ? `<small class="vow">${esc(qw === 'loose' ? t('vo_loose')(it.loose, pv?.box ? pv.box.toLocaleString('en-IN') : '') : t('vo_' + qw))}</small>` : ''}
+      ${it.cap != null ? `<small class="vow">${esc(t('vo_cap')(it.cap, MAXQ - it.cap))}</small>` : ''}
       ${it.why.includes('word') ? `<small class="vow">${esc(t('vo_word')(it.odd.join(' ')))}</small><button type="button" class="volink voy" data-vyes>${esc(t('vo_yes'))}</button>` : ''}
       ${it.parts ? `<small class="von">${esc(t('vo_twice')(it.parts.join(' + '), it.qty))}</small>` : ''}
       ${inCart && it.qty ? `<small class="von">${esc(t('vo_in')(inCart, inCart + it.qty))}</small>` : ''}
@@ -2025,16 +2029,16 @@ $('#sum').addEventListener('click', e => {
 });
 function addToCart(id, s, qty) {
   const l = cart.find(x => x.id === id && x.s === s);
-  l ? l.qty += qty : cart.push({id, s, qty});
+  l ? l.qty = Math.min(MAXQ, l.qty + qty) : cart.push({id, s, qty:Math.min(MAXQ, qty)});
   saveCart(); renderCart();
   toast(`✓ ${t('added')}`, t('view_cart'), openCart);
 }
 $('#lines').addEventListener('click', e => {
-  const q = e.target.closest('[data-cq]'); if (q) { const l = cart[+q.dataset.cq]; l.qty = Math.max(1, l.qty + +q.dataset.d); saveCart(); renderCart(); return; }
+  const q = e.target.closest('[data-cq]'); if (q) { const l = cart[+q.dataset.cq]; l.qty = Math.min(MAXQ, Math.max(1, l.qty + +q.dataset.d)); saveCart(); renderCart(); return; }
   const r = e.target.closest('[data-rmi]'); if (r) { cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('[data-goshop]')) goShop();
 });
-$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null) return; cart[+i].qty = Math.max(1, Math.floor(+e.target.value) || 1); saveCart(); renderCart(); });
+$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null) return; cart[+i].qty = Math.min(MAXQ, Math.max(1, Math.floor(+e.target.value) || 1)); saveCart(); renderCart(); });
 $('#cartOpen').addEventListener('click', () => openCart());
 function openCart() { closeAll(); dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
 
@@ -2135,8 +2139,8 @@ function billHTML(o, b, pdf) {
       <div><small>BILL TO</small><b>${esc(o.n || '—')}</b><span>Mobile: +91 ${esc(m.slice(0, 5))} ${esc(m.slice(5))}</span>${o.s ? `<span>${esc(o.s)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</div>
       <div><small>ORDER</small><b>${o.d === 'P' ? 'Pickup from shop' : 'Home delivery'}</b><span>When: ${esc(o.w || 'As soon as possible')}</span><span>Ordered on WhatsApp${o.l && o.l !== 'en' ? ' · ' + ({hi:'Hindi', gu:'Gujarati'})[o.l] : ''}</span></div>
     </div>
-    <table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Disc.</th><th class="n">Amount</th></tr></thead><tbody>
-    ${b.items.map((x, k) => `<tr><td>${k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Price today: ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n">${x.d ? x.d * 100 + '%' : '—'}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}
+    <table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+    ${b.items.map((x, k) => `<tr><td>${k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Price today: ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}
     </tbody></table>
     <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(Math.floor(b.total + 1e-9))}${Math.round(b.total * 100) % 100 ? ' and ' + words(Math.round(b.total * 100) % 100) + ' Paise' : ''} only</div>
       <table class="tbl"><tr><td>Subtotal</td><td>${inr(b.sub)}</td></tr><tr><td>Delivery</td><td>${b.ship ? inr(b.ship) : 'Free'}</td></tr><tr class="gt"><td>Total</td><td>${inr(b.total)}</td></tr></table></div>
