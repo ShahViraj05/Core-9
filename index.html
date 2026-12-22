@@ -771,7 +771,7 @@ footer h3{color:#fff}footer p,footer li,footer .muted{color:#a09c97}footer b,foo
 #slBody h2,#shBody h2{margin:0 0 10px}#shBody h2{margin-right:46px}
 .slr{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .slb b{display:block;font-size:16.5px}.slb small{display:block;color:#5d5a56;font-size:14px}.slb .slpx b{display:inline;font-size:14px}
-.slb .vow{color:#8a5f1c;font-weight:700}.slb .slerr{color:#b3261e}.slr.bad .slq{border-color:#b3261e}.slb .vow:empty{display:none}.slgo[disabled],.sh2 .btn[disabled]{opacity:.45}
+.slb .vow{color:#8a5f1c;font-weight:700}.slb .slerr{color:#b3261e}.slr.bad .slq{border-color:#b3261e}.qerr{display:block;color:#b3261e;font-size:14.5px;font-weight:700;margin-top:6px}.qerr:empty{display:none}.qr.bad .qty,.line.bad .qty,.acts.bad .qty{border-color:#b3261e}.qr .qerr{color:#ffb4a9}.pmiss{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b9b3;color:#8c1d18;font-weight:700;font-size:16px}.btn[disabled]{opacity:.45;cursor:not-allowed}.slb .vow:empty{display:none}.slgo[disabled],.sh2 .btn[disabled]{opacity:.45}
 .slq{height:46px}.slq button{width:40px;height:44px;border:0;background:none;font-size:22px;color:var(--ink)}.slq input{width:54px;height:44px;border:0;text-align:center;font:700 17px/1 inherit;font-family:inherit;background:none;color:var(--ink)}
 .slf{border-top:1px solid var(--line);padding-bottom:6px}
 .slhas{margin:8px 0 0;font-size:14.5px;font-weight:700;color:#8a5f1c}
@@ -880,6 +880,7 @@ details.more summary{font-size:15.5px;font-weight:700;padding:12px 0}details.mor
 // Store settings: the shop's WhatsApp number with country code, digits only, e.g. '919XXXXXXXXX'
 const OWNER_WHATSAPP = '19086365693';
 const MAXQ = 9999;   // the most of one item in one order, the same in Quick Order, Voice Order and the cart
+const qv = (x, min) => { const m = /^\s*(\d{1,4})\s*$/.exec(String(x).replace(/,/g, '')); const n = m ? +m[1] : -1; return n >= (min || 0) && n <= MAXQ ? n : null; };   // a whole number up to 9,999, or nothing: a quantity is never rounded, capped or flipped for the customer
 const FREE_SHIP = 0, SHIP = 0, MIN_ORDER = 1999;   // wholesale: delivery is always free, orders start at 1,999
 const GD = {4:2.84,5:3.18,6:3.51,7:3.84,8:4.17,10:4.83,12:5.49,14:6.30};
 
@@ -1309,13 +1310,14 @@ function minBar(total) {
   const ok = false;
   return `<div class="mbar${ok ? ' ok' : ''}"><div class="mtrack"><div style="width:${Math.min(100, total / MIN_ORDER * 100).toFixed(1)}%"></div></div><span class="mmsg">${esc(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - total)))}</span></div>`;
 }
+function qoBad() { const bad = !!document.querySelector('#qoR .qr.bad'); for (const id of ['qoGo', 'qfGo']) { const b = document.getElementById(id); if (b) b.disabled = bad || (id === 'qoGo' && !cart.length); } }   // an entry that is not valid has to be corrected before the order can be reviewed
 function qoSum() {
   const el = document.getElementById('qoS'); if (!el) return; const tt = totals(cart);
   el.innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
     (cart.length ? `<div class="qlist">` + cart.map((l, i) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s); return `<div class="ql"><div><b>${esc(tr(p.n))} · ${esc(l.s)}</b><small>${l.qty} × ${esc(unit(p, v))} · ${inr(v.p)}</small></div><span class="am">${inr(v.p * l.qty)}</span><button class="qx" data-qrm="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`; }).join('') + `</div>` : `<p class="qempty">${esc(t('qo_empty'))}</p>`) +
     minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p><button class="btn" id="qoGo" ${cart.length ? '' : 'disabled'}>${esc(t('qo_review'))}</button>`;
-  qfSync();
-  document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
+  qfSync(); qoBad();
+  document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp && !r.classList.contains('bad')) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
 // phone only: while Quick Order is on screen and something is picked, a slim bar keeps the count, total and minimum-order gap in sight. It steps aside only when the summary's own total and Review button are on screen, so switching product never makes it vanish
 const QF = {quick:false, sum:false};
@@ -1338,18 +1340,22 @@ function renderQO() {
   if (groups.length && !groups.includes(QO.g[tab[0]])) QO.g[tab[0]] = (p0.pose && p0.v.find(x => x.len === p0.pose.len && x.gauge === p0.pose.gauge)?.g) || groups[0];
   const g = QO.g[tab[0]];
   $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length;
-  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}</small>${v.box ? `<small>${esc(t('per100')(inr(v.rate)))}</small>` : ''}</div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
+  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}</small>${v.box ? `<small>${esc(t('per100')(inr(v.rate)))}</small>` : ''}<small class="qerr" role="alert"></small></div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
   qoSum();
 }
 $('#quick').addEventListener('click', e => {
   const tb = e.target.closest('[data-qt]'); if (tb) { QO.tab = tb.dataset.qt; renderQO(); return; }
   const gb = e.target.closest('[data-qg]'); if (gb) { QO.g[QO.tab] = gb.dataset.qg; renderQO(); return; }
-  const st = e.target.closest('[data-qd]'); if (st) { const r = st.closest('.qr'); setQty(r.dataset.id, r.dataset.s, qtyOf(r.dataset.id, r.dataset.s) + +st.dataset.qd); return; }
+  const st = e.target.closest('[data-qd]'); if (st) { const r = st.closest('.qr'); r.classList.remove('bad'); r.querySelector('.qerr').textContent = ''; setQty(r.dataset.id, r.dataset.s, qtyOf(r.dataset.id, r.dataset.s) + +st.dataset.qd); return; }
   const rm = e.target.closest('[data-qrm]'); if (rm) { cart.splice(+rm.dataset.qrm, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('#qoGo')) { openCart(); return; }
-  if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; for (const [id, sz, q] of last.it) { if (!byId[id]?.v.some(x => x.s === sz)) continue; const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty = Math.min(MAXQ, c.qty + q) : cart.push({id, s:sz, qty:Math.min(MAXQ, q)}); } saveCart(); openCart(); }
+  if (e.target.closest('#againBtn')) { const last = lastOrder(); if (!last) return; const its = last.it.filter(([id, sz]) => byId[id]?.v.some(x => x.s === sz));
+    if (its.some(([id, sz, q]) => qv(q, 1) === null || qtyOf(id, sz) + q > MAXQ)) { slAgain(); return; }   // past the limit: the customer sees how many more fit and adjusts; nothing is trimmed quietly
+    for (const [id, sz, q] of its) { const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty += q : cart.push({id, s:sz, qty:q}); } saveCart(); openCart(); }
 });
-$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'); setQty(r.dataset.id, r.dataset.s, e.target.value); });
+$('#quick').addEventListener('input', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), v = e.target.value.trim(), n = v === '' ? (e.target.validity && e.target.validity.badInput ? null : 0) : qv(v, 0);
+  r.classList.toggle('bad', n === null); r.querySelector('.qerr').textContent = n === null ? t('sl_badq') : ''; if (n !== null) setQty(r.dataset.id, r.dataset.s, n); else qoBad(); });   // the order follows the box as it is typed; an entry that is not valid changes nothing and must be corrected
+$('#quick').addEventListener('focusout', e => { const i = e.target; if (!i.classList || !i.classList.contains('qi')) return; const r = i.closest('.qr'); if (!r.classList.contains('bad') && i.value.trim() === '') i.value = qtyOf(r.dataset.id, r.dataset.s); });
 $('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
 // ---------- dealer enquiry: four fields, sent on WhatsApp ----------
 Object.assign(T.en, {bulk:'Partner with us', dl_e:'Business partnerships', dl_t:'Partner with Core-9', dl_p:'Grow your business with Core-9. We welcome retailers, wholesalers, distributors and contractors across India.', df_r:'Retailer', df_send_c:'Enquire about project supply', df_note:'Our team will contact you with partnership details.', df_note_c:'Our team will contact you with project supply details.'});
@@ -1921,9 +1927,9 @@ function voConfirm() {   // only now does anything reach the cart, and the sheet
   saveCart(); renderCart(); voClose(); toast('✓ ' + t('vo_added'), t('view_cart'), openCart);
 }
 // ---------- share order list: the list travels inside the link, nothing is stored anywhere ----------
-Object.assign(T.en, {sh_btn:'Share List', sh_t:'Share your list', sh_sub:'Share your material requirements with anyone.', sh_name:'List name (optional)', sh_name_ph:'e.g. Kitchen renovation', sh_p0:'Without prices', sh_p1:'With prices', sh_prev:'List preview', sh_default:'Material list', sh_more:n => `+ ${n} more`, sh_total:'Estimated total', sh_today:d => `Prices as of ${d}. Subject to change.`, sh_wa:'Share on WhatsApp', sh_copy:'Copy link', sh_pdf:'Save PDF', sh_pdf_wait:'Preparing PDF…', sh_pdf_ok:'PDF saved', sh_pdf_bad:'Could not make the PDF. Please try again.', sh_copied:'Link copied', sh_manual:'Press and hold to copy this link', sl_eb:'Shared Material List', sl_made:d => `Created ${d}`, sl_sub:'Check the quantities before adding to your cart.', sl_add:'Add to my cart', sl_added:'Added to your cart', sl_view:'View Cart →', sl_cont:'Continue shopping', sl_before:'You already added this list to your cart on this phone.', sl_badq:'Enter a whole number from 1 to 9,999.', x_pcs:n => `× ${n.toLocaleString('en-IN')} pcs`, sl_has:n => n === 1 ? 'Your cart already has 1 item. These will be added to it.' : `Your cart already has ${n} items. These will be added to them.`, sl_share:'Share again', sl_explore:'Explore the full Core-9 range →', sl_create:'Create your own material list →', sl_gone:n => n === 1 ? '1 item in this list is no longer available and was left out.' : `${n} items in this list are no longer available and were left out.`, sl_bad_t:'This list could not be opened', sl_bad_p:'The link may be incomplete. Ask the sender to share it again.', sl_quick:'Go to Quick Order', sl_empty:'No items left in this list.', n_items:n => n === 1 ? '1 item' : `${n} items`, n_boxes:n => n === 1 ? '1 box' : `${n.toLocaleString('en-IN')} boxes`, n_pcs:n => n === 1 ? '1 piece' : `${n.toLocaleString('en-IN')} pieces`});
-Object.assign(T.hi, {sh_btn:'लिस्ट शेयर करें', sh_t:'अपनी लिस्ट शेयर करें', sh_sub:'अपनी सामान की लिस्ट किसी के भी साथ शेयर करें।', sh_name:'लिस्ट का नाम (ज़रूरी नहीं)', sh_name_ph:'जैसे किचन का काम', sh_p0:'बिना दाम', sh_p1:'दाम के साथ', sh_prev:'लिस्ट की झलक', sh_default:'सामान की लिस्ट', sh_more:n => `+ ${n} और`, sh_total:'अनुमानित कुल', sh_today:d => `${d} के दाम। बदल सकते हैं।`, sh_wa:'WhatsApp पर शेयर करें', sh_copy:'लिंक कॉपी करें', sh_pdf:'PDF सेव करें', sh_pdf_wait:'PDF बन रहा है…', sh_pdf_ok:'PDF सेव हो गया', sh_pdf_bad:'PDF नहीं बन सका। फिर से कोशिश करें।', sh_copied:'लिंक कॉपी हो गया', sh_manual:'कॉपी करने के लिए इस लिंक को दबाकर रखें', sl_eb:'शेयर की गई सामान की लिस्ट', sl_made:d => `${d} को बनी`, sl_sub:'कार्ट में डालने से पहले मात्रा देख लें।', sl_add:'मेरे कार्ट में डालें', sl_added:'आपके कार्ट में डाल दिया', sl_view:'कार्ट देखें →', sl_cont:'ख़रीदारी जारी रखें', sl_before:'यह लिस्ट आप इस फ़ोन पर पहले ही कार्ट में डाल चुके हैं।', sl_badq:'1 से 9,999 तक की पूरी संख्या लिखें।', x_pcs:n => `× ${n.toLocaleString('en-IN')} पीस`, sl_has:n => `आपके कार्ट में पहले से ${n} आइटम हैं। ये उनमें जुड़ जाएँगे।`, sl_share:'आगे शेयर करें', sl_explore:'Core-9 की पूरी रेंज देखें →', sl_create:'अपनी सामान की लिस्ट बनाएँ →', sl_gone:n => `इस लिस्ट के ${n} आइटम अब उपलब्ध नहीं हैं, इसलिए छोड़ दिए गए।`, sl_bad_t:'यह लिस्ट खुल नहीं सकी', sl_bad_p:'लिंक अधूरा हो सकता है। भेजने वाले से दोबारा शेयर करने को कहें।', sl_quick:'क्विक ऑर्डर पर जाएँ', sl_empty:'इस लिस्ट में कोई आइटम नहीं बचा।', n_items:n => `${n} आइटम`, n_boxes:n => `${n.toLocaleString('en-IN')} बॉक्स`, n_pcs:n => `${n.toLocaleString('en-IN')} पीस`});
-Object.assign(T.gu, {sh_btn:'લિસ્ટ શેર કરો', sh_t:'તમારી લિસ્ટ શેર કરો', sh_sub:'તમારી સામાનની લિસ્ટ કોઈની પણ સાથે શેર કરો.', sh_name:'લિસ્ટનું નામ (જરૂરી નથી)', sh_name_ph:'દા.ત. કિચનનું કામ', sh_p0:'ભાવ વગર', sh_p1:'ભાવ સાથે', sh_prev:'લિસ્ટની ઝલક', sh_default:'સામાનની લિસ્ટ', sh_more:n => `+ ${n} વધુ`, sh_total:'અંદાજિત કુલ', sh_today:d => `${d} ના ભાવ. બદલાઈ શકે છે.`, sh_wa:'WhatsApp પર શેર કરો', sh_copy:'લિંક કોપી કરો', sh_pdf:'PDF સેવ કરો', sh_pdf_wait:'PDF બની રહી છે…', sh_pdf_ok:'PDF સેવ થઈ ગઈ', sh_pdf_bad:'PDF બની શકી નહીં. ફરી પ્રયત્ન કરો.', sh_copied:'લિંક કોપી થઈ ગઈ', sh_manual:'કોપી કરવા આ લિંક દબાવી રાખો', sl_eb:'શેર કરેલી સામાનની લિસ્ટ', sl_made:d => `${d} ના રોજ બની`, sl_sub:'કાર્ટમાં ઉમેરતા પહેલાં જથ્થો જોઈ લો.', sl_add:'મારા કાર્ટમાં ઉમેરો', sl_added:'તમારા કાર્ટમાં ઉમેર્યું', sl_view:'કાર્ટ જુઓ →', sl_cont:'ખરીદી ચાલુ રાખો', sl_before:'આ લિસ્ટ તમે આ ફોન પર પહેલેથી કાર્ટમાં ઉમેરી ચૂક્યા છો.', sl_badq:'1 થી 9,999 સુધીની પૂર્ણ સંખ્યા લખો.', x_pcs:n => `× ${n.toLocaleString('en-IN')} પીસ`, sl_has:n => `તમારા કાર્ટમાં પહેલેથી ${n} આઇટમ છે. આ તેમાં ઉમેરાશે.`, sl_share:'આગળ શેર કરો', sl_explore:'Core-9 ની આખી રેન્જ જુઓ →', sl_create:'તમારી પોતાની સામાનની લિસ્ટ બનાવો →', sl_gone:n => `આ લિસ્ટની ${n} આઇટમ હવે ઉપલબ્ધ નથી, તેથી છોડી દીધી.`, sl_bad_t:'આ લિસ્ટ ખૂલી શકી નહીં', sl_bad_p:'લિંક અધૂરી હોઈ શકે. મોકલનારને ફરી શેર કરવા કહો.', sl_quick:'ક્વિક ઓર્ડર પર જાઓ', sl_empty:'આ લિસ્ટમાં કોઈ આઇટમ બાકી નથી.', n_items:n => `${n} આઇટમ`, n_boxes:n => `${n.toLocaleString('en-IN')} બોક્સ`, n_pcs:n => `${n.toLocaleString('en-IN')} નંગ`});
+Object.assign(T.en, {sh_btn:'Share List', sh_t:'Share your list', sh_sub:'Share your material requirements with anyone.', sh_name:'List name (optional)', sh_name_ph:'e.g. Kitchen renovation', sh_p0:'Without prices', sh_p1:'With prices', sh_prev:'List preview', sh_default:'Material list', sh_more:n => `+ ${n} more`, sh_total:'Estimated total', sh_today:d => `Prices as of ${d}. Subject to change.`, sh_wa:'Share on WhatsApp', sh_copy:'Copy link', sh_pdf:'Save PDF', sh_pdf_wait:'Preparing PDF…', sh_pdf_ok:'PDF saved', sh_pdf_bad:'Could not make the PDF. Please try again.', sh_copied:'Link copied', sh_manual:'Press and hold to copy this link', sl_eb:'Shared Material List', sl_made:d => `Created ${d}`, sl_sub:'Check the quantities before adding to your cart.', sl_add:'Add to my cart', sl_added:'Added to your cart', sl_view:'View Cart →', sl_cont:'Continue shopping', sl_before:'You already added this list to your cart on this phone.', sl_badq:'Enter a whole number from 1 to 9,999.', p_miss:s => `Size ${s} is not available. Please choose a size.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} pcs`, sl_has:n => n === 1 ? 'Your cart already has 1 item. These will be added to it.' : `Your cart already has ${n} items. These will be added to them.`, sl_share:'Share again', sl_explore:'Explore the full Core-9 range →', sl_create:'Create your own material list →', sl_gone:n => n === 1 ? '1 item in this list is no longer available and was left out.' : `${n} items in this list are no longer available and were left out.`, sl_bad_t:'This list could not be opened', sl_bad_p:'The link may be incomplete. Ask the sender to share it again.', sl_quick:'Go to Quick Order', sl_empty:'No items left in this list.', n_items:n => n === 1 ? '1 item' : `${n} items`, n_boxes:n => n === 1 ? '1 box' : `${n.toLocaleString('en-IN')} boxes`, n_pcs:n => n === 1 ? '1 piece' : `${n.toLocaleString('en-IN')} pieces`});
+Object.assign(T.hi, {sh_btn:'लिस्ट शेयर करें', sh_t:'अपनी लिस्ट शेयर करें', sh_sub:'अपनी सामान की लिस्ट किसी के भी साथ शेयर करें।', sh_name:'लिस्ट का नाम (ज़रूरी नहीं)', sh_name_ph:'जैसे किचन का काम', sh_p0:'बिना दाम', sh_p1:'दाम के साथ', sh_prev:'लिस्ट की झलक', sh_default:'सामान की लिस्ट', sh_more:n => `+ ${n} और`, sh_total:'अनुमानित कुल', sh_today:d => `${d} के दाम। बदल सकते हैं।`, sh_wa:'WhatsApp पर शेयर करें', sh_copy:'लिंक कॉपी करें', sh_pdf:'PDF सेव करें', sh_pdf_wait:'PDF बन रहा है…', sh_pdf_ok:'PDF सेव हो गया', sh_pdf_bad:'PDF नहीं बन सका। फिर से कोशिश करें।', sh_copied:'लिंक कॉपी हो गया', sh_manual:'कॉपी करने के लिए इस लिंक को दबाकर रखें', sl_eb:'शेयर की गई सामान की लिस्ट', sl_made:d => `${d} को बनी`, sl_sub:'कार्ट में डालने से पहले मात्रा देख लें।', sl_add:'मेरे कार्ट में डालें', sl_added:'आपके कार्ट में डाल दिया', sl_view:'कार्ट देखें →', sl_cont:'ख़रीदारी जारी रखें', sl_before:'यह लिस्ट आप इस फ़ोन पर पहले ही कार्ट में डाल चुके हैं।', sl_badq:'1 से 9,999 तक की पूरी संख्या लिखें।', p_miss:s => `साइज़ ${s} उपलब्ध नहीं है। कृपया कोई साइज़ चुनें।`, x_pcs:n => `× ${n.toLocaleString('en-IN')} पीस`, sl_has:n => `आपके कार्ट में पहले से ${n} आइटम हैं। ये उनमें जुड़ जाएँगे।`, sl_share:'आगे शेयर करें', sl_explore:'Core-9 की पूरी रेंज देखें →', sl_create:'अपनी सामान की लिस्ट बनाएँ →', sl_gone:n => `इस लिस्ट के ${n} आइटम अब उपलब्ध नहीं हैं, इसलिए छोड़ दिए गए।`, sl_bad_t:'यह लिस्ट खुल नहीं सकी', sl_bad_p:'लिंक अधूरा हो सकता है। भेजने वाले से दोबारा शेयर करने को कहें।', sl_quick:'क्विक ऑर्डर पर जाएँ', sl_empty:'इस लिस्ट में कोई आइटम नहीं बचा।', n_items:n => `${n} आइटम`, n_boxes:n => `${n.toLocaleString('en-IN')} बॉक्स`, n_pcs:n => `${n.toLocaleString('en-IN')} पीस`});
+Object.assign(T.gu, {sh_btn:'લિસ્ટ શેર કરો', sh_t:'તમારી લિસ્ટ શેર કરો', sh_sub:'તમારી સામાનની લિસ્ટ કોઈની પણ સાથે શેર કરો.', sh_name:'લિસ્ટનું નામ (જરૂરી નથી)', sh_name_ph:'દા.ત. કિચનનું કામ', sh_p0:'ભાવ વગર', sh_p1:'ભાવ સાથે', sh_prev:'લિસ્ટની ઝલક', sh_default:'સામાનની લિસ્ટ', sh_more:n => `+ ${n} વધુ`, sh_total:'અંદાજિત કુલ', sh_today:d => `${d} ના ભાવ. બદલાઈ શકે છે.`, sh_wa:'WhatsApp પર શેર કરો', sh_copy:'લિંક કોપી કરો', sh_pdf:'PDF સેવ કરો', sh_pdf_wait:'PDF બની રહી છે…', sh_pdf_ok:'PDF સેવ થઈ ગઈ', sh_pdf_bad:'PDF બની શકી નહીં. ફરી પ્રયત્ન કરો.', sh_copied:'લિંક કોપી થઈ ગઈ', sh_manual:'કોપી કરવા આ લિંક દબાવી રાખો', sl_eb:'શેર કરેલી સામાનની લિસ્ટ', sl_made:d => `${d} ના રોજ બની`, sl_sub:'કાર્ટમાં ઉમેરતા પહેલાં જથ્થો જોઈ લો.', sl_add:'મારા કાર્ટમાં ઉમેરો', sl_added:'તમારા કાર્ટમાં ઉમેર્યું', sl_view:'કાર્ટ જુઓ →', sl_cont:'ખરીદી ચાલુ રાખો', sl_before:'આ લિસ્ટ તમે આ ફોન પર પહેલેથી કાર્ટમાં ઉમેરી ચૂક્યા છો.', sl_badq:'1 થી 9,999 સુધીની પૂર્ણ સંખ્યા લખો.', p_miss:s => `સાઇઝ ${s} ઉપલબ્ધ નથી. કૃપા કરીને સાઇઝ પસંદ કરો.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} પીસ`, sl_has:n => `તમારા કાર્ટમાં પહેલેથી ${n} આઇટમ છે. આ તેમાં ઉમેરાશે.`, sl_share:'આગળ શેર કરો', sl_explore:'Core-9 ની આખી રેન્જ જુઓ →', sl_create:'તમારી પોતાની સામાનની લિસ્ટ બનાવો →', sl_gone:n => `આ લિસ્ટની ${n} આઇટમ હવે ઉપલબ્ધ નથી, તેથી છોડી દીધી.`, sl_bad_t:'આ લિસ્ટ ખૂલી શકી નહીં', sl_bad_p:'લિંક અધૂરી હોઈ શકે. મોકલનારને ફરી શેર કરવા કહો.', sl_quick:'ક્વિક ઓર્ડર પર જાઓ', sl_empty:'આ લિસ્ટમાં કોઈ આઇટમ બાકી નથી.', n_items:n => `${n} આઇટમ`, n_boxes:n => `${n.toLocaleString('en-IN')} બોક્સ`, n_pcs:n => `${n.toLocaleString('en-IN')} નંગ`});
 
 const SLC = {'core9-csk':'c', 'core9-pan':'p', 'lhinge':'h', 'magnet-white':'w', 'magnet-ivory':'i', 'm5-ivory':'v', 'm5-brown':'b'}, SLP = Object.fromEntries(Object.entries(SLC).map(([k, v]) => [v, k]));
 const slKey = s => String(s).toLowerCase().replace(/×/g, 'x').replace(/\./g, 'p').replace(/[^a-z0-9]/g, '');
@@ -2042,8 +2048,8 @@ function slRender() {
   const rows = d.items.map((l, k) => { const p = byId[l.id], v = slVar(l), c = cart.find(x => x.id === l.id && x.s === l.s), cap = !l.bad && c && c.qty + l.qty > MAXQ; if (cap) over = true;
     return `<div class="slr${l.bad ? ' bad' : ''}" data-k="${k}"><div class="slb"><b>${esc(tr(p.n))}</b><small>${esc(l.s)} · ${esc(unit(p, v))}</small>${d.prices ? `<small class="slpx">${l.bad ? '' : `${inr(v.p)} × ${l.qty} = <b>${inr(v.p * l.qty)}</b>`}</small>` : ''}<small class="vow slcap">${cap ? esc(t('vo_cap')(c.qty, MAXQ - c.qty)) : ''}</small><small class="vow slerr">${l.bad ? esc(t('sl_badq')) : ''}</small></div>
       <div class="qty slq"><button type="button" data-sld="-1" aria-label="−">−</button><input inputmode="numeric" data-sli value="${esc(l.bad ? l.raw : l.qty)}" aria-label="${esc(t('qo_qty'))}"><button type="button" data-sld="1" aria-label="+">+</button></div><button type="button" class="qx" data-slrm aria-label="${esc(t('remove'))}">×</button></div>`; }).join('');
-  box.innerHTML = `<div class="slh"><b class="shbrand">CORE-9<small>by Shah Enterprises</small></b>${lang}</div><span class="sleb">${esc(t('sl_eb'))}</span><h2 id="slT">${esc(d.name || t('sh_default'))}</h2>
-    <p class="shsub">${d.date ? esc(t('sl_made')(slDate(d.date))) + (SL.added ? '' : ' · ') : ''}${SL.added ? '' : esc(any ? t('sl_sub') : t('sl_empty'))}</p>
+  box.innerHTML = `<div class="slh"><b class="shbrand">CORE-9<small>by Shah Enterprises</small></b>${lang}</div><span class="sleb">${esc(t(d.again ? 'again_t' : 'sl_eb'))}</span><h2 id="slT">${esc(d.again ? slDate(d.date) : d.name || t('sh_default'))}</h2>
+    <p class="shsub">${d.date && !d.again ? esc(t('sl_made')(slDate(d.date))) + (SL.added ? '' : ' · ') : ''}${SL.added ? '' : esc(any ? t('sl_sub') : t('sl_empty'))}</p>
     ${SL.added ? `<div class="slok"><b>✓ ${esc(t('sl_added'))}</b><small>${esc(slCountText(SL.addedItems, slF()))}</small></div>
     <button type="button" class="btn gold slgo" id="slView">${esc(t('sl_view'))}</button><button type="button" class="slcont" id="slCont">${esc(t('sl_cont'))}</button>
     <div class="sh2"><button type="button" class="btn ghost" id="slShare">${esc(t('sl_share'))}</button><button type="button" class="btn ghost" id="slPdf">${esc(t('sh_pdf'))}</button></div>` : `
@@ -2053,7 +2059,7 @@ function slRender() {
     ${any && cart.length ? `<p class="slhas">${esc(t('sl_has')(cart.length))}</p>` : ''}
     ${any ? `<button type="button" class="btn gold slgo" id="slAdd"${over || bad ? ' disabled' : ''}>${esc(t('sl_add'))}</button>
     <div class="sh2"><button type="button" class="btn ghost" id="slShare"${bad ? ' disabled' : ''}>${esc(t('sl_share'))}</button><button type="button" class="btn ghost" id="slPdf"${bad ? ' disabled' : ''}>${esc(t('sh_pdf'))}</button></div>` : `<a class="btn gold slgo" href="#quick" data-slx="quick">${esc(t('sl_quick'))}</a>`}`}
-    ${SL.added ? `<a class="slx" href="#quick" data-slx="quick">${esc(t('sl_create'))}</a>` : `<a class="slx" href="#collections" data-slx="collections">${esc(t('sl_explore'))}</a>`}`;
+    ${SL.added && !d.again ? `<a class="slx" href="#quick" data-slx="quick">${esc(t('sl_create'))}</a>` : `<a class="slx" href="#collections" data-slx="collections">${esc(t('sl_explore'))}</a>`}`;
 }
 function slSync(row, l) {
   const d = SL.data, p = byId[l.id], v = slVar(l), c = cart.find(x => x.id === l.id && x.s === l.s), cap = !l.bad && c && c.qty + l.qty > MAXQ, set = (sel, html) => { const e = row.querySelector(sel); if (e) e.innerHTML = html; };
@@ -2065,6 +2071,11 @@ function slSync(row, l) {
 }
 function slShow() { SL.open = true; const el = $('#sl'); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); SL.ov = document.body.style.overflow; document.body.style.overflow = 'hidden'; slRender(); }
 function slOpen(h) { SL.data = slDecode(h); SL.added = false; SL.addedItems = []; SL.hash = h; SL.seen = slSeen(h); slShow(); const x = $('#sl .x'); if (x) x.focus(); }
+function slAgain() {   // the last order in the same review sheet: today's prices, quantities can be changed, the cart is added to
+  const o = lastOrder(); if (!o) return; const items = [], dt = new Date(o.t || Date.now()), day = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`; let gone = 0;
+  for (const [id, sz, q] of o.it) { const p = byId[id], v = p && p.v.find(x => x.s === sz); if (!v) { gone++; continue; } const n = qv(q, 1); items.push(n === null ? {id, s:sz, qty:1, bad:true, raw:String(q).slice(0, 8)} : {id, s:sz, qty:n}); }
+  SL.data = {again:true, prices:true, date:day, name:'', items, gone}; SL.added = false; SL.addedItems = []; SL.hash = ''; SL.seen = false; slShow(); const x = $('#sl .x'); if (x) x.focus();
+}
 function slHide() { if (!SL.open) return; SL.open = false; const el = $('#sl'); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); document.body.style.overflow = SL.ov || ''; }
 function slClose(to) {   // leaving the list also clears it from the address, so a refresh does not bring it back
   slHide(); SL.data = null; if (location.hash.startsWith('#list/')) history.replaceState(null, '', location.pathname + location.search);
@@ -2075,7 +2086,7 @@ function slAdd() {   // added once to whatever is already in the cart; nothing t
   if (d.items.some(l => { const c = cart.find(x => x.id === l.id && x.s === l.s); return c && c.qty + l.qty > MAXQ; })) { slRender(); return; }
   SL.added = true; SL.addedItems = d.items.map(l => ({...l}));
   for (const l of d.items) { const c = cart.find(x => x.id === l.id && x.s === l.s); if (c) c.qty = Math.min(MAXQ, c.qty + l.qty); else cart.push({id:l.id, s:l.s, qty:l.qty}); }
-  saveCart(); renderCart(); slMark(SL.hash); slRender(); const b = $('#slView'); if (b) b.focus();
+  saveCart(); renderCart(); if (!d.again) slMark(SL.hash); slRender(); const b = $('#slView'); if (b) b.focus();
 }
 function shLang() { if (SH.open) shRender(); if (SL.open) slRender(); }
 document.addEventListener('click', e => {
@@ -2154,7 +2165,7 @@ document.addEventListener('click', e => {
 // ---------- product view ----------
 let cur = null;
 function sizePicker(p) {
-  const pills = arr => arr.map(x => `<button class="pl" data-s="${esc(x.s)}" aria-pressed="${x.s === cur.s}">${esc(p.grouped ? x.lab || x.len + ' mm' : x.s)}</button>`).join('');
+  const pills = arr => arr.map(x => `<button class="pl" data-s="${esc(x.s)}" aria-pressed="${!cur.miss && x.s === cur.s}">${esc(p.grouped ? x.lab || x.len + ' mm' : x.s)}</button>`).join('');
   if (!p.grouped) return `<div><span class="lbl">${esc(t(p.c === 'screws' ? 'size' : 'choose'))}</span><div class="pills">${pills(p.v)}</div></div>`;
   const g = p.v.find(x => x.s === cur.s).g;
   return `<div><span class="lbl">${esc(t(p.gk || 'thick'))}</span><div class="pills">${[...new Set(p.v.map(x => x.g))].map(x => `<button class="pl" data-g="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join('')}</div></div>
@@ -2165,13 +2176,15 @@ function infoHTML() {
   const specs = {...p.x}; if (v.box) { specs['Box quantity'] = `${v.box.toLocaleString('en-IN')} pcs`; specs['Rate'] = `${inr(v.rate)} per 100 pcs`; } if (v.gauge) specs['Size'] = `${v.len} mm long, ${GD[v.gauge].toFixed(1)} mm thick`;
   return `<span class="sub">Core-9 · ${esc(tr(p.sub))}</span>
     <h2 id="mt">${esc(tr(p.n))}</h2>
-    <div><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p, v))}</span>${v.box ? `<div class="unit">${esc(t('per100')(inr(v.rate)))}</div>` : ''}</div>
+    ${cur.miss ? `<p class="pmiss" role="alert">${esc(t('p_miss')(cur.miss))}</p>` : ''}
+    <div${cur.miss ? ' hidden' : ''}><span class="price">${inr(v.p)}</span> <span class="unit">/ ${esc(unit(p, v))}</span>${v.box ? `<div class="unit">${esc(t('per100')(inr(v.rate)))}</div>` : ''}</div>
     ${sizePicker(p)}
     <div class="acts">
       <div class="qty"><button data-q="-1" aria-label="Less">−</button><input id="pQty" type="number" min="1" value="${cur.qty}" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>
-      <button class="btn" id="pAdd"><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>
-      <button class="btn wa" id="pOrder"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('order_wa'))}</button>
+      <button class="btn" id="pAdd"${cur.miss ? ' disabled' : ''}><svg width="22" height="22"><use href="#i-cart"/></svg>${esc(t('add'))}</button>
+      <button class="btn wa" id="pOrder"${cur.miss ? ' disabled' : ''}><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('order_wa'))}</button>
     </div>
+    <small class="qerr" id="pErr" role="alert">${esc(cur.err || '')}</small>
     <p class="desc">${esc(tr(p.d))}</p>
     ${MAT[p.id] ? `<p class="mat">${esc(t('material'))}: <b>${esc(tr(MAT[p.id]))}</b></p>` : ''}
     ${(() => { const fz0 = PFIT[p.id], fz = fz0 && typeof fz0 === 'object' ? fz0[cur.s] : fz0, sp = byId['core9-csk'], sv = fz && sp.v.find(x => x.s === fz); return sv ? `<div class="pfit"><div><small>${esc(t('fit_t'))}</small><b>${esc(tr(sp.n))} · ${esc(sv.s)}</b><span>${inr(sv.p)} / ${esc(unit(sp, sv))}</span></div><button class="btn ghost" data-fit="${esc(sv.s)}"><svg width="20" height="20"><use href="#i-cart"/></svg>${esc(t('add'))}</button></div>` : ''; })()}
@@ -2191,7 +2204,7 @@ function openProduct(id) {
   const qn = norm(st.q).replace(/\s+/g, '');
   const hit = (wantSize && p.v.find(x => x.s === wantSize)) || (HIT && p.v.find(HIT)) || p.v.find(x => x.s === st.size) || (qn && p.v.find(x => (x.alias || '').split(' ').includes(qn)));
   const pop = p.pose && p.v.find(x => x.len === p.pose.len && x.gauge === p.pose.gauge);
-  cur = {id, s:(hit || pop || p.v[0]).s, qty:1};
+  cur = {id, s:(hit || pop || p.v[0]).s, qty:1, miss:wantSize && !p.v.some(x => x.s === wantSize) ? String(wantSize).slice(0, 24) : ''};   // a link to a size we do not make opens the product with a warning and nothing chosen
   $('#mbox').innerHTML = `<button class="x" data-close aria-label="Close">×</button><div class="pd">
     <div class="viewer" id="viewer"><div class="vbox" id="vbox"></div>
       <div class="photo"><img src="${p.photo || ''}" alt="Core-9 box"></div>
@@ -2210,24 +2223,30 @@ function mount3d() {
   else if (!$('#vbox img')) $('#vbox').innerHTML = `<img src="${IMG[p.id]?.[0] || FALLBACK(p.c)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
 }
 function refreshInfo(sizeChanged) {
+  if (cur.bad) { cur.bad = false; cur.err = ''; }
   $('#info').innerHTML = infoHTML(); $('#vnote').textContent = vnote();
   if (sizeChanged && window.SE3D) { const p = byId[cur.id]; window.SE3D.update(p, p.v.find(x => x.s === cur.s)); }
 }
 $('#mbox').addEventListener('click', e => {
   if (!cur) return;
-  const s = e.target.closest('[data-s]'); if (s) { cur.s = s.dataset.s; refreshInfo(true); return; }
+  const s = e.target.closest('[data-s]'); if (s) { cur.s = s.dataset.s; cur.miss = ''; cur.err = ''; refreshInfo(true); return; }
   const g = e.target.closest('[data-g]'); if (g) { cur.s = byId[cur.id].v.find(x => x.g === g.dataset.g).s; refreshInfo(true); return; }
-  const q = e.target.closest('[data-q]'); if (q) { cur.qty = Math.max(1, cur.qty + +q.dataset.q); refreshInfo(); return; }
+  const q = e.target.closest('[data-q]'); if (q) { cur.qty = Math.min(MAXQ, Math.max(1, (cur.bad ? 1 : cur.qty) + +q.dataset.q)); cur.bad = false; cur.err = ''; refreshInfo(); return; }
   const vw = e.target.closest('[data-view]'); if (vw) { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === vw)); $('#viewer').classList.toggle('showphoto', vw.dataset.view === 'photo'); return; }
   const sp = e.target.closest('#spin'); if (sp) { const on = sp.getAttribute('aria-pressed') !== 'true'; sp.setAttribute('aria-pressed', on); window.SE3D?.spin(on); return; }
   if (e.target.closest('#resetV')) { window.SE3D?.reset(); return; }
-  if (e.target.closest('#pAdd')) { addToCart(cur.id, cur.s, cur.qty); closeAll(); }
-  if (e.target.closest('#pOrder')) { const items = [{id:cur.id, s:cur.s, qty:cur.qty}], tt = totals(items, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } closeAll(); openDetails(items); }
+  if (e.target.closest('#pAdd')) { if (cur.bad || cur.miss) return; const c = qtyOf(cur.id, cur.s); if (c + cur.qty > MAXQ) { cur.err = t('vo_cap')(c, MAXQ - c); $('#pErr').textContent = cur.err; return; } addToCart(cur.id, cur.s, cur.qty); closeAll(); }
+  if (e.target.closest('#pOrder')) { if (cur.bad || cur.miss) return; const items = [{id:cur.id, s:cur.s, qty:cur.qty}], tt = totals(items, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } closeAll(); openDetails(items); }
 });
 $('#mbox').addEventListener('input', e => { if (e.target.id === 'ang') { $('#angOut').textContent = e.target.value + '°'; window.SE3D?.angle(+e.target.value); } });
-$('#mbox').addEventListener('change', e => { if (e.target.id === 'pQty' && cur) { cur.qty = Math.max(1, Math.floor(+e.target.value) || 1); refreshInfo(); } });
+$('#mbox').addEventListener('input', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); cur.bad = n === null; if (n !== null) cur.qty = n; cur.err = cur.bad ? t('sl_badq') : '';   // checked as it is typed and nothing is redrawn, so the next tap always lands
+  $('#pErr').textContent = cur.err; e.target.closest('.acts').classList.toggle('bad', cur.bad); $('#pAdd').disabled = $('#pOrder').disabled = cur.bad || !!cur.miss; });
 
 // ---------- cart ----------
+const sumRows = tt => `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
+    <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
+    ${minBar(tt.total)}
+    <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>`;
 function renderCart() {
   qoSum();
   if (dmode === 'details') { $('#cartCount').textContent = totals(cart).n; renderDetails(); return; }
@@ -2238,13 +2257,10 @@ function renderCart() {
     const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty);
     return `<div class="line"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div>
       <div><b>${esc(tr(p.n))}</b><span class="m">${esc(l.s)} · ${inr(v.p)} / ${esc(unit(p, v))}</span>
-      <div class="lrow"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><input data-ci="${i}" type="number" min="1" value="${l.qty}" aria-label="Quantity"><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><span class="lt">${inr(v.p * l.qty * (1 - d))}</span></div>
+      <div class="lrow"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><input data-ci="${i}" type="number" min="1" value="${l.qty}" aria-label="Quantity"><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><span class="lt">${inr(v.p * l.qty * (1 - d))}</span></div><small class="qerr" role="alert"></small>
       <button class="rm" data-rmi="${i}">${esc(t('remove'))}</button></div></div>`;
   }).join('') : `<div class="empty" style="margin-top:20px"><h3 style="font-size:24px;margin-bottom:14px">${esc(t('empty'))}</h3><button class="btn" data-close data-goshop>${esc(t('see'))}</button></div>`;
-  $('#sum').innerHTML = cart.length ? `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
-    <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
-    ${minBar(tt.total)}
-    <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>
+  $('#sum').innerHTML = cart.length ? `<div id="sumT">${sumRows(tt)}</div>
     <button class="btn wa${tt.total < MIN_ORDER ? ' low' : ''}" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>
     <button type="button" class="btn ghost shbtn" id="shOpen">${esc(t('sh_btn'))}</button>` : '';
   document.querySelectorAll('#lines img[data-k]').forEach(im => { if (!IMG[im.dataset.k]?.[0]) { im.src = FALLBACK(byId[im.dataset.k].c); im.classList.add('ok'); } });
@@ -2255,7 +2271,8 @@ $('#sum').addEventListener('click', e => {
 });
 function addToCart(id, s, qty) {
   const l = cart.find(x => x.id === id && x.s === s);
-  l ? l.qty = Math.min(MAXQ, l.qty + qty) : cart.push({id, s, qty:Math.min(MAXQ, qty)});
+  if ((l ? l.qty : 0) + qty > MAXQ) { toast(t('vo_cap')(l ? l.qty : 0, MAXQ - (l ? l.qty : 0))); return false; }   // past the limit: say how many more fit, add nothing
+  l ? l.qty += qty : cart.push({id, s, qty});
   saveCart(); renderCart();
   toast(`✓ ${t('added')}`, t('view_cart'), openCart);
 }
@@ -2264,7 +2281,10 @@ $('#lines').addEventListener('click', e => {
   const r = e.target.closest('[data-rmi]'); if (r) { cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('[data-goshop]')) goShop();
 });
-$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null) return; cart[+i].qty = Math.min(MAXQ, Math.max(1, Math.floor(+e.target.value) || 1)); saveCart(); renderCart(); });
+$('#lines').addEventListener('input', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const l = cart[+i], row = e.target.closest('.line'), n = qv(e.target.value, 1);
+  row.classList.toggle('bad', n === null); row.querySelector('.qerr').textContent = n === null ? t('sl_badq') : '';
+  if (n !== null && l) { l.qty = n; saveCart(); const v = byId[l.id].v.find(x => x.s === l.s), tt = totals(cart); row.querySelector('.lt').textContent = inr(v.p * n); $('#sumT').innerHTML = sumRows(tt); $('#cartCount').textContent = tt.n; $('#placeOrder').classList.toggle('low', tt.total < MIN_ORDER); qoSum(); }
+  const bad = !!document.querySelector('#lines .line.bad'); $('#placeOrder').disabled = bad; const sh = $('#shOpen'); if (sh) sh.disabled = bad; });   // nothing below the list is redrawn while typing, so Place order works on the first tap
 $('#cartOpen').addEventListener('click', () => openCart());
 function openCart() { closeAll(); dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
 
