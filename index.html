@@ -1359,7 +1359,8 @@ $('#quick').addEventListener('click', e => {
 function qiVal(i) { const v = i.value.trim(); return v === '' ? (i.validity && i.validity.badInput ? null : 0) : qv(v, 0); }
 $('#quick').addEventListener('input', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target);   // while typing: only checked, never saved
   r.classList.toggle('bad', n === null); r.querySelector('.qerr').textContent = n === null ? t('sl_badq') : ''; qoBad(); });
-$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target); if (n !== null) setQty(r.dataset.id, r.dataset.s, n); });   // finished and valid: saved. Not valid: the earlier quantity stays
+$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target); if (e.target.value.trim() === '' && n !== null) { e.target.value = qtyOf(r.dataset.id, r.dataset.s); qoBad(); return; }   // left blank: the saved quantity comes back. Removing takes a 0, the minus button or the ✕
+  if (n !== null) setQty(r.dataset.id, r.dataset.s, n); });   // finished and valid: saved. Not valid: the earlier quantity stays
 $('#quick').addEventListener('focusout', e => { const i = e.target; if (!i.classList || !i.classList.contains('qi')) return; const r = i.closest('.qr'); if (!r.classList.contains('bad') && i.value.trim() === '') i.value = qtyOf(r.dataset.id, r.dataset.s); });
 $('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
 // ---------- dealer enquiry: four fields, sent on WhatsApp ----------
