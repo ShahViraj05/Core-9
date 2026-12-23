@@ -105,7 +105,8 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 .hero h1{max-width:9em}
 .hero h1 span{background:linear-gradient(100deg,#8a5f1c,#c79a4a 45%,#8a5f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:clamp(19px,1.7vw,21px);color:var(--mute);margin:18px 0 30px;max-width:26em}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hbrowse{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:#eadfc4;font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(230,201,131,.55)}@media(max-width:860px){.hbrowse{font-size:15px;padding:0 4px}}
 .cta .btn{min-height:62px;padding:0 30px;font-size:19px}
 .stage{position:relative;height:100%;min-height:440px}
 .hl{display:none;position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;color:rgba(230,201,131,.82);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s;will-change:transform}.hl.on{opacity:1}@media(max-width:860px){.hl{font-size:8.5px;letter-spacing:.1em}}
@@ -126,7 +127,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
       <h1 id="h1"><span>Perfection</span> at the core.</h1>
       <p data-t="hero_sub">Behind every great finish.</p>
       <form class="hsearch" id="hs" role="search"><svg width="22" height="22"><use href="#i-search"/></svg><input id="hq" type="search" aria-label="Search products" placeholder="Search: 25×8, kitchen, kabja…"><button class="btn" data-t="srch_btn">Search</button></form>
-      <div class="cta"><a class="btn gold" href="#collections" id="startBtn"><span data-t="start">Start shopping</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+      <div class="cta"><a class="btn gold" href="#quick" id="startBtn"><span data-t="start">Quick Order</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="hbrowse" href="#collections" data-t="browse">Browse products →</a></div>
     </div>
     <div class="stage" id="heroStage"><span class="hl" data-t="hl_h">L - hinge</span><span class="hl" data-t="hl_s">Screws</span><span class="hl" data-t="hl_m">Door magnet</span></div>
   </div>
@@ -252,7 +253,7 @@ body.qfix-on .toast.on{bottom:92px}
 .qrows{margin-top:12px;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
 .qr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px 8px 16px;border-top:1px solid var(--line)}.qr:first-child{border-top:0}.qr.has{background:#fbf6ea}
 .qr b{display:block;font-size:16.5px;font-weight:800}.qr small{display:block;color:var(--mute);font-size:13px;font-weight:600}
-.qr .pz{font-weight:800;font-variant-numeric:tabular-nums;text-align:end;font-size:16px}
+.qr .pz{font-weight:800;font-variant-numeric:tabular-nums;text-align:end;font-size:19px;line-height:1.15;color:var(--ink)}.qr .pz small{font-size:12.5px;font-weight:700;color:#6b6762}.qr .qpk{font-size:14px;color:#55524e}.qr .q100{font-size:12.5px;color:#8a8782}
 .qr .qty button{width:40px;height:40px;font-size:20px}.qr .qty button[disabled]{opacity:.35}.qr .qty input{width:46px;font-size:17px}
 .qsum{background:#fff;color:var(--ink);border-radius:16px;padding:16px 16px 18px;position:sticky;top:78px}
 .qsum h3{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;margin-bottom:4px}.qsum h3 small{font-size:13px;color:var(--mute);font-weight:700}
@@ -274,7 +275,7 @@ body.qfix-on .toast.on{bottom:92px}
 @media(max-width:560px){.dpills{display:grid;grid-template-columns:1fr 1fr}.dpills button{min-height:46px;padding:0 8px}}
 .dpills button[aria-pressed=true]{background:#e6c983;border-color:#e6c983;color:#1b1a18}
 .dform .btn.off{opacity:.5}.dform .btn{justify-self:start}
-@media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:15px}.qr .qty button{width:38px}.qr .qty input{width:40px}}
+@media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:18px}#qoP{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#qoP button{min-height:48px;padding:0 8px;white-space:normal;line-height:1.15}#qoG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#qoG[hidden]{display:none}#qoG button{min-height:44px;padding:0 4px}.qr .qty button{width:38px}.qr .qty input{width:40px}}
 .qbar[hidden]{display:none}
 .qbar{position:static;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:18px;background:#151413;border:1px solid #44413d;z-index:3}
 .qbar .qs{font-size:17px;font-weight:600;color:#dfe2e6}.qbar .qs b{font-size:24px;color:#fff;margin-inline-start:8px}
@@ -771,7 +772,7 @@ footer h3{color:#fff}footer p,footer li,footer .muted{color:#a09c97}footer b,foo
 #slBody h2,#shBody h2{margin:0 0 10px}#shBody h2{margin-right:46px}
 .slr{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .slb b{display:block;font-size:16.5px}.slb small{display:block;color:#5d5a56;font-size:14px}.slb .slpx b{display:inline;font-size:14px}
-.slb .vow{color:#8a5f1c;font-weight:700}.slb .slerr{color:#b3261e}.slr.bad .slq{border-color:#b3261e}.qerr{display:block;color:#b3261e;font-size:14.5px;font-weight:700;margin-top:6px}.qerr:empty{display:none}.qr.bad .qty,.line.bad .qty,.acts.bad .qty{border-color:#b3261e}.qr .qerr{color:#ffb4a9}.pmiss{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b9b3;color:#8c1d18;font-weight:700;font-size:16px}.btn[disabled]{opacity:.45;cursor:not-allowed}.slb .vow:empty{display:none}.slgo[disabled],.sh2 .btn[disabled]{opacity:.45}
+.slb .vow{color:#8a5f1c;font-weight:700}.slb .slerr{color:#b3261e}.slr.bad .slq{border-color:#b3261e}.qerr{display:block;color:#b3261e;font-size:14.5px;font-weight:700;margin-top:6px}.qerr:empty{display:none}.qr.bad .qty,.line.bad .qty,.acts.bad .qty{border-color:#b3261e}.pmiss{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b9b3;color:#8c1d18;font-weight:700;font-size:16px}.btn[disabled]{opacity:.45;cursor:not-allowed}.slb .vow:empty{display:none}.slgo[disabled],.sh2 .btn[disabled]{opacity:.45}
 .slq{height:46px}.slq button{width:40px;height:44px;border:0;background:none;font-size:22px;color:var(--ink)}.slq input{width:54px;height:44px;border:0;text-align:center;font:700 17px/1 inherit;font-family:inherit;background:none;color:var(--ink)}
 .slf{border-top:1px solid var(--line);padding-bottom:6px}
 .slhas{margin:8px 0 0;font-size:14.5px;font-weight:700;color:#8a5f1c}
@@ -1235,9 +1236,9 @@ Object.assign(T.gu, {"qo_title": "ક્વિક ઓર્ડર", "qo_sub": "�
 Object.assign(T.en, {qo_prod:'Product', qo_put:'Add to list', qo_list:'Your list', qo_sub:'Choose product, size and quantity. Build your list, then add it all to the cart.'});
 Object.assign(T.hi, {qo_prod:'प्रोडक्ट', qo_put:'सूची में जोड़ें', qo_list:'आपकी सूची', qo_sub:'प्रोडक्ट, साइज़ और मात्रा चुनें। सूची बनाएँ, फिर सब एक साथ कार्ट में डालें।'});
 Object.assign(T.gu, {qo_prod:'પ્રોડક્ટ', qo_put:'યાદીમાં ઉમેરો', qo_list:'તમારી યાદી', qo_sub:'પ્રોડક્ટ, સાઇઝ અને જથ્થો પસંદ કરો. યાદી બનાવો, પછી બધું એકસાથે કાર્ટમાં ઉમેરો.'});
-Object.assign(T.en, {start:'Start shopping', tap:'Tap to see all', coll_title:'What do you need?', each:'each', total:'Total'});
-Object.assign(T.hi, {start:'खरीदारी शुरू करें', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', each:'प्रति', total:'कुल'});
-Object.assign(T.gu, {start:'ખરીદી શરૂ કરો', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', each:'દીઠ', total:'કુલ'});
+Object.assign(T.en, {start:'Quick Order', browse:'Browse products →', qt_csk:'CSK Screws', qt_pan:'Pan Head Screws', qt_h:'L Hinges', qt_m:'Magnets & Catchers', pcs_box:n => `${n} pcs per box`, per_box:'/ box', tap:'Tap to see all', coll_title:'What do you need?', each:'each', total:'Total'});
+Object.assign(T.hi, {start:'क्विक ऑर्डर', browse:'प्रोडक्ट देखें →', qt_csk:'CSK स्क्रू', qt_pan:'पैन हेड स्क्रू', qt_h:'L हिंज', qt_m:'मैग्नेट और कैचर', pcs_box:n => `प्रति बॉक्स ${n} पीस`, per_box:'/ बॉक्स', tap:'सब देखने के लिए दबाएँ', coll_title:'आपको क्या चाहिए?', each:'प्रति', total:'कुल'});
+Object.assign(T.gu, {start:'ક્વિક ઓર્ડર', browse:'પ્રોડક્ટ જુઓ →', qt_csk:'CSK સ્ક્રૂ', qt_pan:'પેન હેડ સ્ક્રૂ', qt_h:'L હિંજ', qt_m:'મેગ્નેટ અને કેચર', pcs_box:n => `બોક્સ દીઠ ${n} પીસ`, per_box:'/ બોક્સ', tap:'બધું જોવા દબાવો', coll_title:'તમારે શું જોઈએ છે?', each:'દીઠ', total:'કુલ'});
 Object.assign(T.en, {"why_t": "9 core reasons", "why_e": "Why professionals choose Core-9", "r1t": "True to size", "r1d": "What the box says is what you get.", "r2t": "Full count, every box", "r2d": "100 means 100.", "r3t": "Engineered to hold", "r3d": "Drives in straight. The head does not strip.", "r4t": "Corrosion protected", "r4d": "The right material for each job, stated on every product.", "r5t": "Precision fit", "r5d": "Movement checked before packing.", "r6t": "Consistent finish", "r6d": "Every piece looks the same as the last.", "r7t": "Sealed and protected", "r7d": "Reaches you clean and undamaged.", "r8t": "One price for all", "r8d": "The same for every customer.", "r9t": "A family name behind it", "r9d": "Supplying Mumbai’s hardware shops for over 35 years."});
 Object.assign(T.hi, {"why_t": "9 मुख्य कारण", "why_e": "कारीगर Core-9 क्यों चुनते हैं", "r1t": "हर बार सही नाप", "r1d": "डिब्बे पर जो लिखा है, वही मिलता है।", "r2t": "हर डिब्बे में पूरी गिनती", "r2d": "100 मतलब 100।", "r3t": "मज़बूत पकड़ के लिए बना", "r3d": "सीधा कसता है। हेड घिसता नहीं।", "r4t": "जंग से बचाव", "r4d": "हर काम के लिए सही मटीरियल, हर प्रोडक्ट पर लिखा हुआ।", "r5t": "सटीक फिटिंग", "r5d": "पैकिंग से पहले चाल जाँची जाती है।", "r6t": "एक जैसी फिनिश", "r6d": "हर पीस पिछले जैसा ही दिखता है।", "r7t": "सीलबंद और सुरक्षित", "r7d": "आप तक साफ़ और सही हालत में पहुँचता है।", "r8t": "सबके लिए एक दाम", "r8d": "हर ग्राहक के लिए एक ही।", "r9t": "पीछे एक परिवार का नाम", "r9d": "35 साल से ज़्यादा समय से मुंबई की हार्डवेयर दुकानों को सप्लाई।"});
 Object.assign(T.gu, {"why_t": "9 મુખ્ય કારણો", "why_e": "કારીગરો Core-9 કેમ પસંદ કરે છે", "r1t": "દર વખતે સાચું માપ", "r1d": "બોક્સ પર જે લખ્યું છે, તે જ મળે છે.", "r2t": "દરેક બોક્સમાં પૂરી ગણતરી", "r2d": "100 એટલે 100.", "r3t": "મજબૂત પકડ માટે બનેલું", "r3d": "સીધું બેસે છે. હેડ ઘસાતું નથી.", "r4t": "કાટ સામે રક્ષણ", "r4d": "દરેક કામ માટે યોગ્ય મટીરિયલ, દરેક પ્રોડક્ટ પર લખેલું.", "r5t": "ચોક્કસ ફિટિંગ", "r5d": "પેકિંગ પહેલાં ચાલ તપાસાય છે.", "r6t": "એકસરખી ફિનિશ", "r6d": "દરેક પીસ આગળના જેવો જ દેખાય છે.", "r7t": "સીલબંધ અને સુરક્ષિત", "r7d": "તમારા સુધી સાફ અને સલામત પહોંચે છે.", "r8t": "બધા માટે એક ભાવ", "r8d": "દરેક ગ્રાહક માટે એક જ.", "r9t": "પાછળ એક પરિવારનું નામ", "r9d": "35 વર્ષથી વધુ સમયથી મુંબઈની હાર્ડવેર દુકાનોને સપ્લાય."});
@@ -1310,12 +1311,14 @@ function minBar(total) {
   const ok = false;
   return `<div class="mbar${ok ? ' ok' : ''}"><div class="mtrack"><div style="width:${Math.min(100, total / MIN_ORDER * 100).toFixed(1)}%"></div></div><span class="mmsg">${esc(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - total)))}</span></div>`;
 }
-function qoBad() { const bad = !!document.querySelector('#qoR .qr.bad'); for (const id of ['qoGo', 'qfGo']) { const b = document.getElementById(id); if (b) b.disabled = bad || (id === 'qoGo' && !cart.length); } }   // an entry that is not valid has to be corrected before the order can be reviewed
+function qoBad() { const bad = !!document.querySelector('#qoR .qr.bad'); for (const id of ['qoGo', 'qfGo']) { const b = document.getElementById(id); if (b) b.disabled = bad || (id === 'qoGo' && !cart.length && ![...document.querySelectorAll('#qoR .qi')].some(i => qiVal(i) > 0)); } }   // an entry that is not valid has to be corrected before the order can be reviewed
 function qoSum() {
   const el = document.getElementById('qoS'); if (!el) return; const tt = totals(cart);
-  el.innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
+  if (!document.getElementById('qoGo')) el.innerHTML = '<div id="qoSB"></div><button class="btn" id="qoGo"></button>';   // the Review button is made once and kept, so a tap on it is never lost to a redraw
+  document.getElementById('qoSB').innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
     (cart.length ? `<div class="qlist">` + cart.map((l, i) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s); return `<div class="ql"><div><b>${esc(tr(p.n))} · ${esc(l.s)}</b><small>${l.qty} × ${esc(unit(p, v))} · ${inr(v.p)}</small></div><span class="am">${inr(v.p * l.qty)}</span><button class="qx" data-qrm="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`; }).join('') + `</div>` : `<p class="qempty">${esc(t('qo_empty'))}</p>`) +
-    minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p><button class="btn" id="qoGo" ${cart.length ? '' : 'disabled'}>${esc(t('qo_review'))}</button>`;
+    minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p>`;
+  document.getElementById('qoGo').textContent = t('qo_review');
   qfSync(); qoBad();
   document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp && !r.classList.contains('bad')) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
@@ -1335,12 +1338,12 @@ if ('IntersectionObserver' in window) {
 $('#qfGo').addEventListener('click', openCart);
 function renderQO() {
   const tab = QTABS.find(x => x[0] === QO.tab) || QTABS[0], prods = tab[1].map(id => byId[id]), p0 = prods[0], multi = prods.length > 1;
-  $('#qoP').innerHTML = QTABS.map(([k, ids]) => `<button data-qt="${k}" aria-pressed="${k === tab[0]}">${esc(ids.length > 1 ? t('stoppers') : tr(byId[k].n))}</button>`).join('');
+  $('#qoP').innerHTML = QTABS.map(([k, ids]) => `<button data-qt="${k}" aria-pressed="${k === tab[0]}">${esc(t({'core9-csk':'qt_csk', 'core9-pan':'qt_pan', lhinge:'qt_h', stoppers:'qt_m'}[k]))}</button>`).join('');
   const groups = !multi && p0.grouped ? [...new Set(p0.v.map(v => v.g))] : [];
   if (groups.length && !groups.includes(QO.g[tab[0]])) QO.g[tab[0]] = (p0.pose && p0.v.find(x => x.len === p0.pose.len && x.gauge === p0.pose.gauge)?.g) || groups[0];
   const g = QO.g[tab[0]];
   $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length;
-  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b><small>${esc(unit(p, v))}</small>${v.box ? `<small>${esc(t('per100')(inr(v.rate)))}</small>` : ''}<small class="qerr" role="alert"></small></div><span class="pz">${inr(v.p)}</span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
+  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b>${v.box ? `<small class="qpk">${esc(t('pcs_box')(v.box.toLocaleString('en-IN')))}</small><small class="q100">${esc(t('per100')(inr(v.rate)))}</small>` : ''}<small class="qerr" role="alert"></small></div><span class="pz">${inr(v.p)}<small>${v.box ? esc(t('per_box')) : '/ ' + esc(UNITS[p.u][LI()])}</small></span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
   qoSum();
 }
 $('#quick').addEventListener('click', e => {
@@ -1353,8 +1356,10 @@ $('#quick').addEventListener('click', e => {
     if (its.some(([id, sz, q]) => qv(q, 1) === null || qtyOf(id, sz) + q > MAXQ)) { slAgain(); return; }   // past the limit: the customer sees how many more fit and adjusts; nothing is trimmed quietly
     for (const [id, sz, q] of its) { const c = cart.find(x => x.id === id && x.s === sz); c ? c.qty += q : cart.push({id, s:sz, qty:q}); } saveCart(); openCart(); }
 });
-$('#quick').addEventListener('input', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), v = e.target.value.trim(), n = v === '' ? (e.target.validity && e.target.validity.badInput ? null : 0) : qv(v, 0);
-  r.classList.toggle('bad', n === null); r.querySelector('.qerr').textContent = n === null ? t('sl_badq') : ''; if (n !== null) setQty(r.dataset.id, r.dataset.s, n); else qoBad(); });   // the order follows the box as it is typed; an entry that is not valid changes nothing and must be corrected
+function qiVal(i) { const v = i.value.trim(); return v === '' ? (i.validity && i.validity.badInput ? null : 0) : qv(v, 0); }
+$('#quick').addEventListener('input', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target);   // while typing: only checked, never saved
+  r.classList.toggle('bad', n === null); r.querySelector('.qerr').textContent = n === null ? t('sl_badq') : ''; qoBad(); });
+$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target); if (n !== null) setQty(r.dataset.id, r.dataset.s, n); });   // finished and valid: saved. Not valid: the earlier quantity stays
 $('#quick').addEventListener('focusout', e => { const i = e.target; if (!i.classList || !i.classList.contains('qi')) return; const r = i.closest('.qr'); if (!r.classList.contains('bad') && i.value.trim() === '') i.value = qtyOf(r.dataset.id, r.dataset.s); });
 $('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
 // ---------- dealer enquiry: four fields, sent on WhatsApp ----------
@@ -2223,7 +2228,7 @@ function mount3d() {
   else if (!$('#vbox img')) $('#vbox').innerHTML = `<img src="${IMG[p.id]?.[0] || FALLBACK(p.c)}" alt="" style="width:100%;height:100%;object-fit:contain">`;
 }
 function refreshInfo(sizeChanged) {
-  if (cur.bad) { cur.bad = false; cur.err = ''; }
+  const pq = document.getElementById('pQty'), pn = pq ? qv(pq.value, 1) : null; if (pn !== null && !cur.bad) cur.qty = pn; if (cur.bad) { cur.bad = false; cur.err = ''; }
   $('#info').innerHTML = infoHTML(); $('#vnote').textContent = vnote();
   if (sizeChanged && window.SE3D) { const p = byId[cur.id]; window.SE3D.update(p, p.v.find(x => x.s === cur.s)); }
 }
@@ -2235,12 +2240,13 @@ $('#mbox').addEventListener('click', e => {
   const vw = e.target.closest('[data-view]'); if (vw) { document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === vw)); $('#viewer').classList.toggle('showphoto', vw.dataset.view === 'photo'); return; }
   const sp = e.target.closest('#spin'); if (sp) { const on = sp.getAttribute('aria-pressed') !== 'true'; sp.setAttribute('aria-pressed', on); window.SE3D?.spin(on); return; }
   if (e.target.closest('#resetV')) { window.SE3D?.reset(); return; }
-  if (e.target.closest('#pAdd')) { if (cur.bad || cur.miss) return; const c = qtyOf(cur.id, cur.s); if (c + cur.qty > MAXQ) { cur.err = t('vo_cap')(c, MAXQ - c); $('#pErr').textContent = cur.err; return; } addToCart(cur.id, cur.s, cur.qty); closeAll(); }
-  if (e.target.closest('#pOrder')) { if (cur.bad || cur.miss) return; const items = [{id:cur.id, s:cur.s, qty:cur.qty}], tt = totals(items, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } closeAll(); openDetails(items); }
+  if (e.target.closest('#pAdd')) { if (cur.bad || cur.miss) return; const pn = qv($('#pQty').value, 1); if (pn === null) return; cur.qty = pn; const c = qtyOf(cur.id, cur.s); if (c + cur.qty > MAXQ) { cur.err = t('vo_cap')(c, MAXQ - c); $('#pErr').textContent = cur.err; return; } addToCart(cur.id, cur.s, cur.qty); closeAll(); }
+  if (e.target.closest('#pOrder')) { if (cur.bad || cur.miss) return; const pn = qv($('#pQty').value, 1); if (pn === null) return; cur.qty = pn; const items = [{id:cur.id, s:cur.s, qty:cur.qty}], tt = totals(items, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } closeAll(); openDetails(items); }
 });
 $('#mbox').addEventListener('input', e => { if (e.target.id === 'ang') { $('#angOut').textContent = e.target.value + '°'; window.SE3D?.angle(+e.target.value); } });
-$('#mbox').addEventListener('input', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); cur.bad = n === null; if (n !== null) cur.qty = n; cur.err = cur.bad ? t('sl_badq') : '';   // checked as it is typed and nothing is redrawn, so the next tap always lands
+$('#mbox').addEventListener('input', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); cur.bad = n === null; cur.err = cur.bad ? t('sl_badq') : '';   // while typing: only checked
   $('#pErr').textContent = cur.err; e.target.closest('.acts').classList.toggle('bad', cur.bad); $('#pAdd').disabled = $('#pOrder').disabled = cur.bad || !!cur.miss; });
+$('#mbox').addEventListener('change', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); if (n !== null) cur.qty = n; });
 
 // ---------- cart ----------
 const sumRows = tt => `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
@@ -2281,10 +2287,11 @@ $('#lines').addEventListener('click', e => {
   const r = e.target.closest('[data-rmi]'); if (r) { cart.splice(+r.dataset.rmi, 1); saveCart(); renderCart(); return; }
   if (e.target.closest('[data-goshop]')) goShop();
 });
-$('#lines').addEventListener('input', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const l = cart[+i], row = e.target.closest('.line'), n = qv(e.target.value, 1);
+$('#lines').addEventListener('input', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const row = e.target.closest('.line'), n = qv(e.target.value, 1);   // while typing: only checked, never saved
   row.classList.toggle('bad', n === null); row.querySelector('.qerr').textContent = n === null ? t('sl_badq') : '';
-  if (n !== null && l) { l.qty = n; saveCart(); const v = byId[l.id].v.find(x => x.s === l.s), tt = totals(cart); row.querySelector('.lt').textContent = inr(v.p * n); $('#sumT').innerHTML = sumRows(tt); $('#cartCount').textContent = tt.n; $('#placeOrder').classList.toggle('low', tt.total < MIN_ORDER); qoSum(); }
-  const bad = !!document.querySelector('#lines .line.bad'); $('#placeOrder').disabled = bad; const sh = $('#shOpen'); if (sh) sh.disabled = bad; });   // nothing below the list is redrawn while typing, so Place order works on the first tap
+  const bad = !!document.querySelector('#lines .line.bad'); $('#placeOrder').disabled = bad; const sh = $('#shOpen'); if (sh) sh.disabled = bad; });
+$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const l = cart[+i], row = e.target.closest('.line'), n = qv(e.target.value, 1); if (n === null || !l) return;   // finished and valid: saved, and only the numbers are refreshed so Place order works on the first tap
+  l.qty = n; saveCart(); const v = byId[l.id].v.find(x => x.s === l.s), tt = totals(cart); row.querySelector('.lt').textContent = inr(v.p * n); $('#sumT').innerHTML = sumRows(tt); $('#cartCount').textContent = tt.n; $('#placeOrder').classList.toggle('low', tt.total < MIN_ORDER); qoSum(); });
 $('#cartOpen').addEventListener('click', () => openCart());
 function openCart() { closeAll(); dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
 
