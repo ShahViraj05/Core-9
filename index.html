@@ -87,7 +87,7 @@ nav.main a{text-decoration:none;font-size:17px;font-weight:600;padding:10px 14px
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="Core-9 by Shah Enterprises, home"><span><b>C<i class="nut"><svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;" aria-hidden="true"><defs><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#201f1d"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#hn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg></i>RE-9<sup>TM</sup></b><small>by Shah Enterprises</small></span></a>
-    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#shop" data-cat="stoppers" data-t="stoppers">Door stoppers</a><a href="#quick" data-t="qo_title">Quick Order</a><a href="#partner" data-t="bulk">Partner with us</a></nav>
+    <nav class="main" aria-label="Main"><a href="#shop" data-cat="screws" data-t="screws">Screws</a><a href="#shop" data-cat="hinges" data-t="hinges">Hinges</a><a href="#shop" data-cat="stoppers" data-t="stoppers">Magnets &amp; Catchers</a><a href="#quick" data-t="qo_title">Quick Order</a><a href="#partner" data-t="bulk">Partner with us</a></nav>
     <div class="lang lang1" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false" lang="hi">हिं</button><button data-l="gu" aria-pressed="false" lang="gu">ગુ</button></div>
     <a class="chat" id="chatLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22"><use href="#i-wa"/></svg><span data-t="chat">Chat</span></a>
     <button class="cartbtn" id="cartOpen" aria-label="Open cart"><svg width="22" height="22"><use href="#i-cart"/></svg><span data-t="cart">Cart</span><i id="cartCount">0</i></button>
@@ -275,7 +275,15 @@ body.qfix-on .toast.on{bottom:92px}
 @media(max-width:560px){.dpills{display:grid;grid-template-columns:1fr 1fr}.dpills button{min-height:46px;padding:0 8px}}
 .dpills button[aria-pressed=true]{background:#e6c983;border-color:#e6c983;color:#1b1a18}
 .dform .btn.off{opacity:.5}.dform .btn{justify-self:start}
-@media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:18px}#qoP{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#qoP button{min-height:48px;padding:0 8px;white-space:normal;line-height:1.15}#qoG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#qoG[hidden]{display:none}#qoG button{min-height:44px;padding:0 4px}.qr .qty button{width:38px}.qr .qty input{width:40px}}
+@media(min-width:861px){#qoG{flex-wrap:wrap;overflow:visible}#qoG[data-k="lhinge"]{display:grid;grid-template-columns:repeat(3,max-content)}#qoG[data-k="lhinge"][hidden]{display:none}}
+@media(max-width:860px){.qo2{grid-template-columns:1fr}.qsum{position:static}.qr{padding:8px 8px 8px 12px;gap:8px}.qr b{font-size:15.5px}.qr .pz{font-size:18px}#qoP{display:grid;grid-template-columns:1fr 1fr;overflow:visible}#qoP button{min-height:48px;padding:0 8px;white-space:normal;line-height:1.15}#qoG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#qoG[hidden]{display:none}#qoG button{min-height:44px;padding:0 4px}#qoG[data-k="lhinge"]{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column}#qoG[data-k="lhinge"] button{min-height:46px;padding:0 10px;font-size:15px}.qr .qty button{width:40px;height:44px}.qr .qty input{width:58px}.vobtn{min-height:44px}.qx{width:44px;height:44px}.rm{padding:0 8px;min-width:44px}.shr{min-height:44px}#resetV{min-height:44px}}
+.lang1 button,.chat,.cartbtn{position:relative}.lang1 button::after,.chat::after,.cartbtn::after{content:'';position:absolute;inset:-7px -1px}.lang1 button:first-child::after{left:-8px}.lang1 button:last-child::after{right:-3px}.chat::after{inset:-5px -4px}.cartbtn::after{inset:-4px 0 -4px -3px}
+.angle input{height:44px;margin-block:-4px}
+.qty input{align-self:stretch}.qr .qty input{width:58px}.line .rm{padding:0 10px}
+@media(max-width:520px){.qr{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:9px 10px 9px 14px}.qr .pz{text-align:start}.qr .pz small{display:inline-block;margin-inline-start:5px}.qr.pk>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}.qr.pk .qerr{flex-basis:100%}.qr:not(.pk)>div:first-child{grid-column:1;grid-row:1}.qr:not(.pk) .pz{grid-column:1;grid-row:2}.qr:not(.pk) .qty{grid-column:2;grid-row:1/3;align-self:center}.qr.lg>div:first-child{grid-column:1/-1}.qr.lg .pz,.qr.lg .qty{grid-row:2}}
+@media(max-width:380px){.qr:not(.pk)>div:first-child{grid-column:1/-1}.qr:not(.pk) .pz{grid-row:2}.qr:not(.pk) .qty{grid-row:2}.ql{grid-template-columns:minmax(0,1fr) auto}.ql .am{grid-column:1;grid-row:2;text-align:start}.ql .qx{grid-column:2;grid-row:1/3;align-self:center}}
+@media(max-width:350px){.wrap.hd{padding-inline:8px;gap:6px}.wrap.hd .logo b{font-size:15px}.wrap.hd .logo small{font-size:10px}.wrap.hd .cartbtn{padding:0 6px;gap:4px}.wrap.hd .cartbtn i{padding:0 3px}}
+@media(max-width:860px){.qsum .qx{width:44px;height:44px}.pinfo .shr,#pShare{min-height:44px}.line .rm{padding:0 10px}}
 .qbar[hidden]{display:none}
 .qbar{position:static;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:18px;background:#151413;border:1px solid #44413d;z-index:3}
 .qbar .qs{font-size:17px;font-weight:600;color:#dfe2e6}.qbar .qs b{font-size:24px;color:#fff;margin-inline-start:8px}
@@ -293,7 +301,7 @@ body.qfix-on .toast.on{bottom:92px}
 <section class="sec qo" id="quick">
   <div class="wrap">
     <div id="again"></div>
-    <div class="sh"><div><span class="eyebrow">Core-9</span><div class="qoh"><h2 data-t="qo_title">Quick Order</h2><button type="button" class="vobtn" id="voOpen"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Voice Order</span></button></div></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
+    <div class="sh"><div><span class="eyebrow">Core-9</span><div class="qoh"><h2 data-t="qo_title">Quick Order</h2><button type="button" class="vobtn" id="voOpen"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Speak or Paste</span></button></div></div><p data-t="qo_sub">Know your sizes? Fill the quantities and add everything in one tap.</p></div>
     <div class="qo2"><div><div class="qtabs" id="qoP"></div><div class="qtabs sm" id="qoG"></div><div class="qrows" id="qoR"></div></div><aside class="qsum" id="qoS" aria-live="polite"></aside></div>
   </div>
 </section>
@@ -326,7 +334,7 @@ body.qfix-on .toast.on{bottom:92px}
     <div class="cols">
       <button class="coll" data-cat="screws"><div class="im"><span class="ld"></span><img id="collScrews" alt=""><span class="badge gold" data-cb="screws"></span></div><div class="tx"><div><h3 data-t="screws">Screws</h3><span data-t="coll_s">CSK and pan head, stainless steel</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
       <button class="coll" data-cat="hinges"><div class="im"><span class="ld"></span><img id="collHinges" alt=""><span class="badge gold" data-cb="hinges"></span></div><div class="tx"><div><h3 data-t="hinges">Hinges</h3><span data-t="coll_h">L hinges, 3 inch and 4 inch</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-      <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""><span class="badge gold" data-cb="stoppers"></span></div><div class="tx"><div><h3 data-t="stoppers">Door stoppers</h3><span data-t="coll_d">Door magnets M2, M4 and M5 catcher</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+      <button class="coll" data-cat="stoppers"><div class="im"><span class="ld"></span><img id="collStoppers" alt=""><span class="badge gold" data-cb="stoppers"></span></div><div class="tx"><div><h3 data-t="stoppers">Magnets &amp; Catchers</h3><span data-t="coll_d">Door magnets M2, M4 and M5 catcher</span><span class="tap" data-t="tap">Tap to see all</span></div><span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
     </div>
   </div>
 </section>
@@ -618,6 +626,10 @@ body.adm>:not(#admin):not(script):not(svg):not(.toast):not(.pdfwrap):not(iframe)
 .sign div{border-top:1px solid #181716;padding-top:6px}.sign div+div{text-align:right}
 .bfoot{margin-top:24px;text-align:center;font-size:13px;color:#555;border-top:1px dashed #c9cdd2;padding-top:12px}
 .bfoot b{color:#181716}
+#billPrint{display:none}
+@media print{.paper.scr{display:none!important}#billPrint{display:block}#billPrint .bill.bpg{width:210mm;height:296.6mm;min-height:0;margin:0;break-after:page;page-break-after:always}#billPrint .bill.bpg:last-child{break-after:auto;page-break-after:auto}html,body{background:#fff}}
+.bill.bpg{height:1123px;min-height:0;box-shadow:none;overflow:hidden}.bch{align-items:center;padding-bottom:12px;margin-bottom:14px}.bch .bb b{font-size:20px}.bch .bt div{font-size:13.5px}.bpn{position:absolute;left:52px;right:52px;bottom:16px;display:flex;justify-content:space-between;font-size:11.5px;color:#666}
+.items tr,.btot,.sign,.bfoot{break-inside:avoid;page-break-inside:avoid}.items thead{display:table-header-group}.sign,.bfoot{break-before:avoid;page-break-before:avoid}
 .book{padding-block:20px 60px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -762,7 +774,7 @@ footer h3{color:#fff}footer p,footer li,footer .muted{color:#a09c97}footer b,foo
 .shpn{display:block;font-size:17px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .shw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.shw b{display:block;font-size:15.5px}.shw small{color:#5d5a56;font-size:13.5px}.shw .shv{white-space:nowrap}
 .shtot{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;font-weight:700}.shtot b{font-size:20px}
-.shnote{display:block;padding-top:8px;color:#5d5a56;font-size:13.5px;font-weight:600}
+.shnote{display:block;padding-top:8px;color:#5d5a56;font-size:13.5px;font-weight:600}.cnote{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#fff4d6;border:1.5px solid #c9962e;color:#4a3608;font-weight:700;font-size:15.5px;line-height:1.35}.wanote{margin:8px 2px 0;font-size:14.5px;line-height:1.35;color:#55524e;font-weight:600;text-align:center}.mbar.hit{animation:mhit .9s ease 1}.mbar.hit .mmsg{color:#8c1d18;font-weight:800}@keyframes mhit{0%,100%{transform:none}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.mbar.hit{animation:none}}.pdfmsg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 8px 8px 12px;border-radius:10px;background:#fdecea;color:#8c1d18;font-size:14.5px;font-weight:600}.pdfmsg button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #b3261e;background:#fff;color:#8c1d18;font-weight:800;font-size:14.5px}
 .shwa{width:100%;min-height:56px}
 .sh2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.sh2.one{grid-template-columns:1fr}.sh2 .btn{min-height:50px;padding:0 10px;font-size:16px}
 .shbox{margin-top:10px}.shbox small{display:block;margin-bottom:6px;font-weight:700;color:#8a5f1c}
@@ -1025,14 +1037,58 @@ const imgTag = (key, i, cls, alt) => IMG[key]?.[i] ? `<img class="${cls} ok${i =
 const st = {cat:'', q:'', size:'', fin:''};
 let cart = [], cust = {};
 try { cart = JSON.parse(localStorage.getItem('se-cart4')) || []; cust = JSON.parse(localStorage.getItem('se-cust')) || {}; } catch (e) {}
-cart = cart.filter(l => byId[l.id]?.v.some(v => v.s === l.s));
-const saveCart = () => { try { localStorage.setItem('se-cart4', JSON.stringify(cart)); } catch (e) {} };
+const cartKey = l => l.id + '|' + l.s;
+const newLine = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// every cart line carries its own id (n). A line that is removed and added again is a new line, even for the same product and size.
+const cleanCart = c => Array.isArray(c) ? c.filter(l => l && byId[l.id]?.v.some(v => v.s === l.s) && Number.isInteger(l.qty) && l.qty >= 1).map(l => ({id:l.id, s:l.s, qty:l.qty, n:typeof l.n === 'string' && l.n ? l.n : '0'})) : [];
+const readCart = () => { try { return cleanCart(JSON.parse(localStorage.getItem('se-cart4')) || []); } catch (e) { return null; } };   // null: the browser's storage cannot be read
+cart = cleanCart(cart);
+// The saved cart belongs to every open tab of this browser. cartBase is what this tab and the saved cart last agreed on, so a save can tell
+// "changed here" from "changed in another tab": lines touched only elsewhere are kept, lines touched only here are written, and nothing newer is wiped.
+// If the browser refuses to store the cart (storeOK false) the cart lives on in this page only and the customer is told.
+let cartBase = JSON.stringify(cart), cartNote = false, sendSig = '', storeOK = true, storeTold = false, RESYNC = false;
+function saveCart(typing) {
+  for (const l of cart) if (!l.n) l.n = newLine();
+  let moved = false, clash = false; const theirs = readCart();   // always reconciled with what is saved, also while saving is failing and at the moment it works again
+  if (theirs) { let base = []; try { base = JSON.parse(cartBase); } catch (e) {}
+    const B = new Map(base.map(l => [cartKey(l), l])), M = new Map(cart.map(l => [cartKey(l), l])), out = [], seen = new Set(), same = (a, b) => (a ? a.qty + '/' + a.n : '') === (b ? b.qty + '/' + b.n : '');
+    for (const l of theirs) { const k = cartKey(l), m = M.get(k); seen.add(k);
+      if (same(m, B.get(k))) { out.push(l); continue; }                           // not touched in this tab: the other tab's line stands
+      if (!same(B.get(k), l) && !same(m, l)) clash = true;                        // touched in both: this tab's deliberate, latest change is kept and the customer is told
+      if (m) out.push({id:m.id, s:m.s, qty:m.qty, n:m.n}); }
+    for (const l of cart) { const k = cartKey(l); if (seen.has(k) || same(l, B.get(k))) continue; if (B.has(k)) clash = true; out.push({id:l.id, s:l.s, qty:l.qty, n:l.n}); }   // new here, or changed here after being removed elsewhere
+    moved = JSON.stringify(out) !== JSON.stringify(cart); cart = out; }
+  try { localStorage.setItem('se-cart4', JSON.stringify(cart)); cartBase = JSON.stringify(cart); storeOK = true; storeTold = false; }
+  catch (e) { storeOK = false; if (theirs) cartBase = JSON.stringify(theirs);   // what is saved has been taken into account: only this page's own unsaved changes still differ from it
+    if (!storeTold) { storeTold = true; toast(t('cart_nosave')); } }
+  if (moved) { try { cartChanged(typing); } catch (x) {} } else cartNote = false;   // lines from another tab came in with this save: every view is redrawn. Otherwise the customer has changed the cart here since the notice, so it has been seen
+  if (clash) toast(t('cart_clash'));
+}
+function syncCart() {   // take the saved cart if another tab has changed it; true when this tab's cart was different
+  if (!storeOK) { const before = JSON.stringify(cart); saveCart(typingIn()); return JSON.stringify(cart) !== before; }   // saving has been failing: merge what other tabs saved into the in-page cart and try to save again
+  const theirs = readCart(); if (!theirs) return false;
+  const now = JSON.stringify(theirs); cartBase = now;
+  if (now === JSON.stringify(cart)) return false;
+  const typing = typingIn(); cart = theirs; cartChanged(typing); return true;
+}
+// a quantity being typed in the cart when a background update arrives: which line, and what has been typed so far
+function typingIn() { const a = document.activeElement; if (!a || !a.matches || !a.matches('#lines [data-ci]')) return null; const l = cart[+a.dataset.ci]; return l ? {k:cartKey(l), v:a.value.trim() !== String(l.qty) ? a.value : null} : null; }   // v is null when the field was only focused, not changed
+function cartChanged(typing) {
+  if (typing === undefined) typing = null;
+  if (dmode === 'details' && !buyNow) { dmode = 'cart'; cartNote = true; }        // the order changed while its details were being filled in: back to the cart to review it
+  RESYNC = true;   // while views are redrawn, nothing typed-but-unfinished is ever saved. Quick Order rows are refreshed in place, so a field in use is left exactly as it is
+  try { renderCart();
+    if (typing) { const i = cart.findIndex(l => cartKey(l) === typing.k), el = i < 0 ? null : document.querySelector(`#lines [data-ci="${i}"]`); if (el && typing.v === null) el.focus();   // only focused: the field shows the newer quantity
+      else if (el) { el.value = typing.v; el.dataset.pend = '1'; el.focus(); el.dispatchEvent(new Event('input', {bubbles:true})); } } }   // pend: the browser no longer knows this text was typed, so Enter or leaving the field is passed on by hand
+  finally { RESYNC = false; }
+}
 const tier = q => 0;   // one listed price for every order
 const norm = s => s.toLowerCase().replace(/[×*]/g, 'x');
 
 // ---------- WhatsApp order ----------
 const waLink = text => 'https://wa.me/' + OWNER_WHATSAPP + '?text=' + encodeURIComponent(text);
 function newId() { const n = new Date(), p = x => String(x).padStart(2, '0'); return `SE-${String(n.getFullYear()).slice(2)}${p(n.getMonth() + 1)}${p(n.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`; }
+function unitsText(items) { let bx = 0, pc = 0; for (const l of items) { const v = byId[l.id].v.find(x => x.s === l.s); if (v.box) bx += l.qty; else pc += l.qty; } return [bx ? t('c_boxes')(bx) : '', pc ? t('c_pcs')(pc) : ''].filter(Boolean).join(' · '); }
 function totals(items, mode) {
   let sub = 0, disc = 0, n = 0;
   for (const l of items) { const v = byId[l.id].v.find(x => x.s === l.s); sub += v.p * l.qty; disc += v.p * l.qty * tier(l.qty); n += l.qty; }
@@ -1052,8 +1108,11 @@ function whenText() {
   return 'As soon as possible';
 }
 function openDetails(items) {
-  { const tt = totals(items || cart, 'D'); if (tt.total < MIN_ORDER) { toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } }
-  buyNow = items; dmode = 'details'; pendingId = newId();
+  if (!items && syncCart()) { cartNote = true; renderCart(); show('drawer'); return; }   // checked against the saved cart before checkout starts
+  { const tt = totals(items || cart, 'D'); if (tt.total < MIN_ORDER) { const bar = !items && document.querySelector('#sumT .mbar');
+      if (bar) { bar.classList.remove('hit'); void bar.offsetWidth; bar.classList.add('hit'); bar.setAttribute('role', 'alert'); bar.scrollIntoView({block:'nearest'}); }   // said in place, above the buttons, so Share List stays clear
+      else toast(t('min_more')(inr(MIN_ORDER), inr(MIN_ORDER - tt.total))); return; } }
+  cartNote = false; buyNow = items; dmode = 'details'; pendingId = newId();
   if (!cust.mode) cust.mode = 'D'; if (!cust.when) cust.when = 'soon';
   closeAll(true); renderCart(); show('drawer');
 }
@@ -1072,7 +1131,7 @@ function renderDetails() {
     <div class="err" id="fErr" role="alert"></div>
     <p class="muted" style="margin:0;font-size:15px">${esc(t('saved_next'))} <button type="button" id="clearMe" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline">${esc(t('clear_me'))}</button></p>
   </form>`;
-  $('#sum').innerHTML = `<a class="btn wa" id="sendWa" data-order="${pendingId}" href="#" target="_blank" rel="noopener"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('send_order'))}</a>
+  $('#sum').innerHTML = `<a class="btn wa" id="sendWa" data-order="${pendingId}" href="#" target="_blank" rel="noopener"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('send_order'))}</a><p class="wanote">${esc(t('wa_note'))}</p>
     <button class="back" id="backCart">← ${esc(buyNow ? t('back_shop') : t('back'))}</button>`;
   updateSend();
 }
@@ -1082,7 +1141,7 @@ const saveCust = () => { try { localStorage.setItem('se-cust', JSON.stringify(cu
 function updateSend() {
   const a = $('#sendWa'); if (!a) return;
   const ok = !!cust.name && mobOk(cleanMob(cust.mobile)) && (cust.when !== 'date' || dateOk());
-  a.href = ok ? waLink(orderText(orderItems(), pendingId)) : '#';
+  a.href = ok ? waLink(orderText(orderItems(), pendingId)) : '#'; sendSig = JSON.stringify(orderItems());
   a.dataset.ok = ok ? '1' : '';
   a.style.opacity = ok ? 1 : .6;
 }
@@ -1131,10 +1190,13 @@ document.addEventListener('click', e => {
     if (navigator.share) navigator.share({title:text, text, url}).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
   if (e.target.closest('#clearMe')) { cust = {mode:'D', when:'soon'}; saveCust(); renderDetails(); }
 });
-let pendingLast = null;
+let pendingLast = null, pendingSent = [];
 document.addEventListener('click', e => {
+  const sent = pendingSent;
   if (e.target.closest('[data-sent]') && pendingLast) { try { localStorage.setItem('se-last2', JSON.stringify(pendingLast)); } catch (x) {} pendingLast = null; renderAgain(); }
-  if (e.target.closest('[data-sent="1"]')) { cart = []; saveCart(); renderCart(); }
+  if (e.target.closest('[data-sent="1"]')) { syncCart();   // only what was in the order that was sent leaves the cart; anything added since, here or in another tab, stays
+    for (const [id, sz, q, n] of sent) { const i = cart.findIndex(x => x.id === id && x.s === sz && x.n === n); if (i < 0) continue; if (cart[i].qty > q) cart[i].qty -= q; else cart.splice(i, 1); }   // a line removed and added again since is a new line and stays
+    pendingSent = []; saveCart(); renderCart(); }
 }, true);
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-order]'); if (!a) return;
@@ -1143,8 +1205,9 @@ document.addEventListener('click', e => {
     const bad = !cust.name ? ['fName', 'err_name'] : !mobOk(cleanMob(cust.mobile)) ? ['fMob', 'err_mob'] : ['fDate', 'err_date'];
     $('#fErr').textContent = t(bad[1]); $('#' + bad[0])?.focus(); return;
   }
+  if (a.id === 'sendWa' && !buyNow && (syncCart() || JSON.stringify(cart) !== sendSig)) { e.preventDefault(); dmode = 'cart'; cartNote = true; renderCart(); return; }   // checked once more at the moment of sending: an older draft never goes out
   const id = a.dataset.order, href = a.href; sentFrom = buyNow ? 'item' : 'cart';
-  pendingLast = {t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])};   // kept aside; it becomes the Buy Again order only on "Yes, I sent it"
+  pendingLast = {t:Date.now(), it:orderItems().map(l => [l.id, l.s, l.qty])}; pendingSent = buyNow ? [] : cart.map(l => [l.id, l.s, l.qty, l.n]);   // kept aside; it becomes the Buy Again order only on "Yes, I sent it"
   setTimeout(() => showSent(id, href), 300);
 });
 function showSent(id, href) {
@@ -1245,9 +1308,9 @@ Object.assign(T.gu, {"why_t": "9 મુખ્ય કારણો", "why_e": "ક
 Object.assign(T.en, {fit_t:'Screws to fit it', fit_d:'The usual size for fixing this hinge.'});
 Object.assign(T.hi, {fit_t:'इसे लगाने के स्क्रू', fit_d:'इस कब्ज़े को लगाने का आम साइज़।'});
 Object.assign(T.gu, {fit_t:'તેને લગાવવાના સ્ક્રૂ', fit_d:'આ મિજાગરું લગાવવા માટેની સામાન્ય સાઇઝ.'});
-Object.assign(T.en, {stoppers:'Door stoppers', coll_d:'Door magnets M2, M4 and M5 catcher'});
-Object.assign(T.hi, {stoppers:'डोर स्टॉपर', coll_d:'डोर मैग्नेट M2, M4 और M5 कैचर'});
-Object.assign(T.gu, {stoppers:'ડોર સ્ટોપર', coll_d:'ડોર મેગ્નેટ M2, M4 અને M5 કેચર'});
+Object.assign(T.en, {cart_nosave:'Your cart cannot be saved on this device. Keep this page open until you send your order.', cart_other:'Your order was changed in another tab. Check the quantities and total, then continue.', cart_clash:'This item was also changed in another tab. Please check its quantity.', wa_note:'WhatsApp will open with your order written out. Tap Send there to place it.', c_boxes:n => n === 1 ? '1 box' : `${n.toLocaleString('en-IN')} boxes`, c_pcs:n => n === 1 ? '1 piece' : `${n.toLocaleString('en-IN')} pieces`, stoppers:'Magnets & Catchers', coll_d:'Door magnets M2, M4 and M5 catcher'});
+Object.assign(T.hi, {cart_nosave:'इस डिवाइस पर आपका कार्ट सेव नहीं हो पा रहा है। ऑर्डर भेजने तक यह पेज खुला रखें।', cart_other:'आपका ऑर्डर दूसरे टैब में बदला गया है। मात्रा और कुल रकम देखकर आगे बढ़ें।', cart_clash:'यह आइटम दूसरे टैब में भी बदला गया था। कृपया इसकी मात्रा देख लें।', wa_note:'WhatsApp खुलेगा और आपका ऑर्डर लिखा होगा। ऑर्डर भेजने के लिए वहाँ Send दबाएँ।', c_boxes:n => `${n.toLocaleString('en-IN')} बॉक्स`, c_pcs:n => `${n.toLocaleString('en-IN')} पीस`, stoppers:'मैग्नेट और कैचर', coll_d:'डोर मैग्नेट M2, M4 और M5 कैचर'});
+Object.assign(T.gu, {cart_nosave:'આ ડિવાઇસ પર તમારું કાર્ટ સેવ થઈ શકતું નથી. ઓર્ડર મોકલો ત્યાં સુધી આ પેજ ખુલ્લું રાખો.', cart_other:'તમારો ઓર્ડર બીજા ટૅબમાં બદલાયો છે. જથ્થો અને કુલ રકમ તપાસીને આગળ વધો.', cart_clash:'આ આઇટમ બીજા ટૅબમાં પણ બદલાઈ હતી. કૃપા કરીને તેનો જથ્થો તપાસો.', wa_note:'WhatsApp ખૂલશે અને તમારો ઓર્ડર લખેલો હશે. ઓર્ડર મોકલવા ત્યાં Send દબાવો.', c_boxes:n => `${n.toLocaleString('en-IN')} બોક્સ`, c_pcs:n => `${n.toLocaleString('en-IN')} નંગ`, stoppers:'મેગ્નેટ અને કેચર', coll_d:'ડોર મેગ્નેટ M2, M4 અને M5 કેચર'});
 MAT['magnet-white'] = MAT['magnet-ivory'] = {en:'Plastic body, metal plate, strong magnet', hi:'प्लास्टिक बॉडी, मेटल प्लेट, मज़बूत मैग्नेट', gu:'પ્લાસ્ટિક બોડી, મેટલ પ્લેટ, મજબૂત મેગ્નેટ'};
 USES['magnet-white'] = USES['magnet-ivory'] = 'door stopper stop magnet magnetic catcher holder wall floor दरवाज़ा स्टॉपर मैग्नेट દરવાજો સ્ટોપર મેગ્નેટ';
 MAT.lhinge = MAT['core9-csk'] = MAT['core9-pan'] = {en:'Stainless steel, grade 304', hi:'स्टेनलेस स्टील, ग्रेड 304', gu:'સ્ટેનલેસ સ્ટીલ, ગ્રેડ 304'};
@@ -1315,12 +1378,13 @@ function qoBad() { const bad = !!document.querySelector('#qoR .qr.bad'); for (co
 function qoSum() {
   const el = document.getElementById('qoS'); if (!el) return; const tt = totals(cart);
   if (!document.getElementById('qoGo')) el.innerHTML = '<div id="qoSB"></div><button class="btn" id="qoGo"></button>';   // the Review button is made once and kept, so a tap on it is never lost to a redraw
-  document.getElementById('qoSB').innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length)) : ''}</small></h3>` +
+  document.getElementById('qoSB').innerHTML = `<h3>${esc(t('qo_order'))}<small>${cart.length ? esc(t('qo_items')(cart.length) + ' · ' + unitsText(cart)) : ''}</small></h3>` +
     (cart.length ? `<div class="qlist">` + cart.map((l, i) => { const p = byId[l.id], v = p.v.find(x => x.s === l.s); return `<div class="ql"><div><b>${esc(tr(p.n))} · ${esc(l.s)}</b><small>${l.qty} × ${esc(unit(p, v))} · ${inr(v.p)}</small></div><span class="am">${inr(v.p * l.qty)}</span><button class="qx" data-qrm="${i}" aria-label="${esc(t('remove'))}">✕</button></div>`; }).join('') + `</div>` : `<p class="qempty">${esc(t('qo_empty'))}</p>`) +
     minBar(tt.total) + `<div class="qtot"><small>${esc(t('total'))}</small><b>${inr(tt.total)}</b></div><p class="qfree">${esc(t('freedel'))}</p>`;
   document.getElementById('qoGo').textContent = t('qo_review');
   qfSync(); qoBad();
-  document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); if (document.activeElement !== inp && !r.classList.contains('bad')) inp.value = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
+  document.querySelectorAll('#qoR .qr').forEach(r => { const q = qtyOf(r.dataset.id, r.dataset.s), inp = r.querySelector('.qi'); const shown = inp.dataset.q ?? inp.getAttribute('value'), editing = r.classList.contains('bad') || (document.activeElement === inp && inp.value.trim() !== String(shown));   // editing: the text differs from the quantity this field last showed
+    if (!editing) inp.value = q; inp.dataset.q = q; r.classList.toggle('has', q > 0); r.querySelector('[data-qd="-1"]').disabled = !q; });
 }
 // phone only: while Quick Order is on screen and something is picked, a slim bar keeps the count, total and minimum-order gap in sight. It steps aside only when the summary's own total and Review button are on screen, so switching product never makes it vanish
 const QF = {quick:false, sum:false};
@@ -1342,8 +1406,8 @@ function renderQO() {
   const groups = !multi && p0.grouped ? [...new Set(p0.v.map(v => v.g))] : [];
   if (groups.length && !groups.includes(QO.g[tab[0]])) QO.g[tab[0]] = (p0.pose && p0.v.find(x => x.len === p0.pose.len && x.gauge === p0.pose.gauge)?.g) || groups[0];
   const g = QO.g[tab[0]];
-  $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length;
-  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b>${v.box ? `<small class="qpk">${esc(t('pcs_box')(v.box.toLocaleString('en-IN')))}</small><small class="q100">${esc(t('per100')(inr(v.rate)))}</small>` : ''}<small class="qerr" role="alert"></small></div><span class="pz">${inr(v.p)}<small>${v.box ? esc(t('per_box')) : '/ ' + esc(UNITS[p.u][LI()])}</small></span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
+  $('#qoG').innerHTML = groups.map(x => `<button data-qg="${esc(x)}" aria-pressed="${x === g}">${esc(x)}</button>`).join(''); $('#qoG').hidden = !groups.length; $('#qoG').dataset.k = tab[0];
+  $('#qoR').innerHTML = prods.flatMap(p => p.v.filter(v => !groups.length || v.g === g).map(v => `<div class="qr${v.box ? ' pk' : multi ? ' lg' : ''}" data-id="${p.id}" data-s="${esc(v.s)}"><div><b>${esc(multi ? tr(p.n) + ' · ' + v.s : v.s)}</b>${v.box ? `<small class="qpk">${esc(t('pcs_box')(v.box.toLocaleString('en-IN')))}</small><small class="q100">${esc(t('per100')(inr(v.rate)))}</small>` : ''}<small class="qerr" role="alert"></small></div><span class="pz">${inr(v.p)}<small>${v.box ? esc(t('per_box')) : '/ ' + esc(UNITS[p.u][LI()])}</small></span><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input class="qi" type="number" min="0" value="0" inputmode="numeric" aria-label="Quantity"><button data-qd="1" aria-label="More">+</button></div></div>`)).join('');
   qoSum();
 }
 $('#quick').addEventListener('click', e => {
@@ -1359,7 +1423,7 @@ $('#quick').addEventListener('click', e => {
 function qiVal(i) { const v = i.value.trim(); return v === '' ? (i.validity && i.validity.badInput ? null : 0) : qv(v, 0); }
 $('#quick').addEventListener('input', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target);   // while typing: only checked, never saved
   r.classList.toggle('bad', n === null); r.querySelector('.qerr').textContent = n === null ? t('sl_badq') : ''; qoBad(); });
-$('#quick').addEventListener('change', e => { if (!e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target); if (e.target.value.trim() === '' && n !== null) { e.target.value = qtyOf(r.dataset.id, r.dataset.s); qoBad(); return; }   // left blank: the saved quantity comes back. Removing takes a 0, the minus button or the ✕
+$('#quick').addEventListener('change', e => { if (RESYNC || !e.target.classList.contains('qi')) return; const r = e.target.closest('.qr'), n = qiVal(e.target); if (e.target.value.trim() === '' && n !== null) { e.target.value = qtyOf(r.dataset.id, r.dataset.s); qoBad(); return; }   // left blank: the saved quantity comes back. Removing takes a 0, the minus button or the ✕
   if (n !== null) setQty(r.dataset.id, r.dataset.s, n); });   // finished and valid: saved. Not valid: the earlier quantity stays
 $('#quick').addEventListener('focusout', e => { const i = e.target; if (!i.classList || !i.classList.contains('qi')) return; const r = i.closest('.qr'); if (!r.classList.contains('bad') && i.value.trim() === '') i.value = qtyOf(r.dataset.id, r.dataset.s); });
 $('#quick').addEventListener('focusin', e => { if (e.target.classList.contains('qi')) e.target.select(); });
@@ -1371,7 +1435,7 @@ if (location.hash === '#bulk') location.replace('#partner');   // the old addres
 const DF = {type:'r', name:'', city:'', int:''};
 function dfLink() {
   const a = document.getElementById('dealerLink'); if (!a) return; const ok = !!DF.name.trim() && !!DF.city.trim();
-  const en = {r:'Retailer', w:'Wholesaler', d:'Distributor', c:'Contractor'}, pi = {'':'All products', screws:'Screws', hinges:'Hinges', stoppers:'Door stoppers'};
+  const en = {r:'Retailer', w:'Wholesaler', d:'Distributor', c:'Contractor'}, pi = {'':'All products', screws:'Screws', hinges:'Hinges', stoppers:'Magnets & Catchers'};
   a.href = ok ? waLink(`Hello Shah Enterprises, ${DF.type === 'c' ? 'I would like to enquire about project supply from Core-9.' : 'I would like to partner with Core-9.'}\nBusiness type: ${en[DF.type]}\nBusiness name: ${DF.name.trim()}\nCity and state: ${DF.city.trim()}\nProduct interest: ${pi[DF.int]}`) : '#';
   a.classList.toggle('off', !ok); a.dataset.ok = ok ? '1' : '';
   const c = DF.type === 'c', sp = a.querySelector('span'), nt = document.getElementById('dfNote'); if (sp) sp.textContent = t(c ? 'df_send_c' : 'df_send'); if (nt) nt.textContent = t(c ? 'df_note_c' : 'df_note');
@@ -1792,7 +1856,7 @@ function voMake(P) {
   return {parse, tokens, groups, merge, name};
 }
 const VO = voMake(P);
-Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'Speak your order', vo_t_type:'Type or paste your order', vo_lang:'Speaking language', vo_tap:'Tap to speak', vo_tap_more:'Speak more items', vo_live:'Listening… tap when done',
+Object.assign(T.en, {vo_btn:'Speak or Paste', vo_btn_type:'Paste your list', vo_t:'Speak your order', vo_t_type:'Type or paste your order', vo_lang:'Speaking language', vo_tap:'Tap to speak', vo_tap_more:'Speak more items', vo_live:'Listening… tap when done',
   vo_type:'Type or paste your order instead', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'Read my list', vo_rev:'Review your order', vo_ok:'Confirm and add to order', vo_fix:'Complete or remove the marked items first.',
   vo_sub:'Subtotal', vo_heard:x => `Heard: “${x}”`, vo_word:w => `Not understood: “${w}”. Is this the right item?`, vo_yes:'Yes, this item', vo_skip:x => `Not added, as you asked: “${x}”`, vo_cap:(h, n) => n > 0 ? `Your cart already has ${h} of this. You can add up to ${n} more.` : `Your cart already has ${h} of this, the most for one order.`, vo_na:'Not available', vo_na_p:'Core-9 does not have this item. Remove it, or say another item.', vo_unk:'Not understood', vo_unk_p:'Say or type this item again, or remove it.', vo_in:(a, b) => `Already in your order: ${a}. After adding: ${b}.`, vo_twice:(a, b) => `Said more than once: ${a} = ${b}`, vo_sel:'Select…', vo_added:'Added to your order',
   vo_head:'CSK or Pan head? Choose one.', vo_size:'Choose the size.', vo_nosize:x => x ? `${x} is not in our range. Choose from these.` : 'Choose from these.', vo_variant:'Choose the exact type.', vo_qty:'Enter the quantity.',
@@ -1800,7 +1864,7 @@ Object.assign(T.en, {vo_btn:'Voice Order', vo_btn_type:'Paste your list', vo_t:'
   vo_e_mic:'The microphone is blocked. Allow it in your browser, or type your order below.', vo_e_net:'Voice needs an internet connection. What was heard is kept. You can also type your order.', vo_e_none:'Nothing was heard. Tap and speak again, or type your order.',
   vo_e_nomic:'No microphone was found. Type your order below.', vo_e_lang:'This speaking language is not available on this phone. Choose another, or type your order.', vo_e_fail:'Voice did not start in this browser. Type or paste your order below.',
   vo_priv:'Your voice is turned into text by your browser’s speech service. Core-9 does not record or keep audio.'});
-Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अपनी लिस्ट पेस्ट करें', vo_t:'अपना ऑर्डर बोलें', vo_t_type:'अपना ऑर्डर लिखें या पेस्ट करें', vo_lang:'बोलने की भाषा', vo_tap:'बोलने के लिए दबाएँ', vo_tap_more:'और आइटम बोलें', vo_live:'सुन रहे हैं… पूरा होने पर दबाएँ',
+Object.assign(T.hi, {vo_btn:'बोलें या पेस्ट करें', vo_btn_type:'अपनी लिस्ट पेस्ट करें', vo_t:'अपना ऑर्डर बोलें', vo_t_type:'अपना ऑर्डर लिखें या पेस्ट करें', vo_lang:'बोलने की भाषा', vo_tap:'बोलने के लिए दबाएँ', vo_tap_more:'और आइटम बोलें', vo_live:'सुन रहे हैं… पूरा होने पर दबाएँ',
   vo_type:'इसके बजाय लिखें या पेस्ट करें', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'मेरी लिस्ट पढ़ें', vo_rev:'अपना ऑर्डर जाँचें', vo_ok:'पक्का करें और ऑर्डर में जोड़ें', vo_fix:'पहले निशान वाले आइटम पूरे करें या हटाएँ।',
   vo_sub:'उप-योग', vo_heard:x => `सुना: “${x}”`, vo_word:w => `समझ नहीं आया: “${w}”। क्या यह सही आइटम है?`, vo_yes:'हाँ, यही आइटम', vo_skip:x => `आपके कहने पर नहीं जोड़ा: “${x}”`, vo_cap:(h, n) => n > 0 ? `कार्ट में यह पहले से ${h} है। आप ${n} और जोड़ सकते हैं।` : `कार्ट में यह पहले से ${h} है, एक ऑर्डर में इससे ज़्यादा नहीं।`, vo_na:'उपलब्ध नहीं', vo_na_p:'यह आइटम Core-9 में नहीं है। इसे हटा दें, या दूसरा आइटम बोलें।', vo_unk:'समझ नहीं आया', vo_unk_p:'यह आइटम दोबारा बोलें या लिखें, या हटा दें।', vo_in:(a, b) => `आपके ऑर्डर में पहले से: ${a}। जोड़ने के बाद: ${b}।`, vo_twice:(a, b) => `एक से ज़्यादा बार बोला: ${a} = ${b}`, vo_sel:'चुनें…', vo_added:'आपके ऑर्डर में जोड़ दिया',
   vo_head:'CSK या पैन हेड? एक चुनें।', vo_size:'साइज़ चुनें।', vo_nosize:x => x ? `${x} हमारे पास नहीं है। इनमें से चुनें।` : 'इनमें से चुनें।', vo_variant:'सही प्रकार चुनें।', vo_qty:'मात्रा भरें।',
@@ -1808,7 +1872,7 @@ Object.assign(T.hi, {vo_btn:'बोलकर ऑर्डर', vo_btn_type:'अ�
   vo_e_mic:'माइक्रोफ़ोन बंद है। ब्राउज़र में अनुमति दें, या नीचे अपना ऑर्डर लिखें।', vo_e_net:'बोलकर ऑर्डर के लिए इंटरनेट चाहिए। जो सुना गया वह सुरक्षित है। आप ऑर्डर लिख भी सकते हैं।', vo_e_none:'कुछ सुनाई नहीं दिया। दबाकर दोबारा बोलें, या ऑर्डर लिखें।',
   vo_e_nomic:'माइक्रोफ़ोन नहीं मिला। नीचे अपना ऑर्डर लिखें।', vo_e_lang:'यह बोलने की भाषा इस फ़ोन पर उपलब्ध नहीं है। दूसरी चुनें, या ऑर्डर लिखें।', vo_e_fail:'इस ब्राउज़र में आवाज़ शुरू नहीं हुई। नीचे अपना ऑर्डर लिखें या पेस्ट करें।',
   vo_priv:'आपकी आवाज़ को आपके ब्राउज़र की स्पीच सेवा शब्दों में बदलती है। Core-9 आवाज़ रिकॉर्ड या सुरक्षित नहीं करता।'});
-Object.assign(T.gu, {vo_btn:'બોલીને ઓર્ડર', vo_btn_type:'તમારી યાદી પેસ્ટ કરો', vo_t:'તમારો ઓર્ડર બોલો', vo_t_type:'તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો', vo_lang:'બોલવાની ભાષા', vo_tap:'બોલવા માટે દબાવો', vo_tap_more:'વધુ આઇટમ બોલો', vo_live:'સાંભળીએ છીએ… પૂરું થાય ત્યારે દબાવો',
+Object.assign(T.gu, {vo_btn:'બોલો અથવા પેસ્ટ કરો', vo_btn_type:'તમારી યાદી પેસ્ટ કરો', vo_t:'તમારો ઓર્ડર બોલો', vo_t_type:'તમારો ઓર્ડર લખો અથવા પેસ્ટ કરો', vo_lang:'બોલવાની ભાષા', vo_tap:'બોલવા માટે દબાવો', vo_tap_more:'વધુ આઇટમ બોલો', vo_live:'સાંભળીએ છીએ… પૂરું થાય ત્યારે દબાવો',
   vo_type:'તેના બદલે લખો અથવા પેસ્ટ કરો', vo_ph:'CSK 25 x 8 - 5 box\nPan 32 x 8 - 3 box\nL hinge 3 inch 10 x 6 - 20 pcs', vo_read:'મારી યાદી વાંચો', vo_rev:'તમારો ઓર્ડર તપાસો', vo_ok:'પાકું કરો અને ઓર્ડરમાં ઉમેરો', vo_fix:'પહેલા નિશાનવાળી આઇટમ પૂરી કરો અથવા કાઢી નાખો.',
   vo_sub:'પેટા સરવાળો', vo_heard:x => `સાંભળ્યું: “${x}”`, vo_word:w => `સમજાયું નહીં: “${w}”. શું આ સાચી આઇટમ છે?`, vo_yes:'હા, આ જ આઇટમ', vo_skip:x => `તમારા કહેવા મુજબ ઉમેર્યું નથી: “${x}”`, vo_cap:(h, n) => n > 0 ? `કાર્ટમાં આ પહેલેથી ${h} છે. તમે ${n} વધુ ઉમેરી શકો છો.` : `કાર્ટમાં આ પહેલેથી ${h} છે, એક ઓર્ડરમાં આથી વધુ નહીં.`, vo_na:'ઉપલબ્ધ નથી', vo_na_p:'આ આઇટમ Core-9 માં નથી. તેને કાઢી નાખો, અથવા બીજી આઇટમ બોલો.', vo_unk:'સમજાયું નહીં', vo_unk_p:'આ આઇટમ ફરી બોલો કે લખો, અથવા કાઢી નાખો.', vo_in:(a, b) => `તમારા ઓર્ડરમાં પહેલેથી: ${a}. ઉમેર્યા પછી: ${b}.`, vo_twice:(a, b) => `એકથી વધુ વાર બોલાયું: ${a} = ${b}`, vo_sel:'પસંદ કરો…', vo_added:'તમારા ઓર્ડરમાં ઉમેરાયું',
   vo_head:'CSK કે પેન હેડ? એક પસંદ કરો.', vo_size:'સાઇઝ પસંદ કરો.', vo_nosize:x => x ? `${x} અમારી પાસે નથી. આમાંથી પસંદ કરો.` : 'આમાંથી પસંદ કરો.', vo_variant:'ચોક્કસ પ્રકાર પસંદ કરો.', vo_qty:'જથ્થો ભરો.',
@@ -1933,9 +1997,9 @@ function voConfirm() {   // only now does anything reach the cart, and the sheet
   saveCart(); renderCart(); voClose(); toast('✓ ' + t('vo_added'), t('view_cart'), openCart);
 }
 // ---------- share order list: the list travels inside the link, nothing is stored anywhere ----------
-Object.assign(T.en, {sh_btn:'Share List', sh_t:'Share your list', sh_sub:'Share your material requirements with anyone.', sh_name:'List name (optional)', sh_name_ph:'e.g. Kitchen renovation', sh_p0:'Without prices', sh_p1:'With prices', sh_prev:'List preview', sh_default:'Material list', sh_more:n => `+ ${n} more`, sh_total:'Estimated total', sh_today:d => `Prices as of ${d}. Subject to change.`, sh_wa:'Share on WhatsApp', sh_copy:'Copy link', sh_pdf:'Save PDF', sh_pdf_wait:'Preparing PDF…', sh_pdf_ok:'PDF saved', sh_pdf_bad:'Could not make the PDF. Please try again.', sh_copied:'Link copied', sh_manual:'Press and hold to copy this link', sl_eb:'Shared Material List', sl_made:d => `Created ${d}`, sl_sub:'Check the quantities before adding to your cart.', sl_add:'Add to my cart', sl_added:'Added to your cart', sl_view:'View Cart →', sl_cont:'Continue shopping', sl_before:'You already added this list to your cart on this phone.', sl_badq:'Enter a whole number from 1 to 9,999.', p_miss:s => `Size ${s} is not available. Please choose a size.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} pcs`, sl_has:n => n === 1 ? 'Your cart already has 1 item. These will be added to it.' : `Your cart already has ${n} items. These will be added to them.`, sl_share:'Share again', sl_explore:'Explore the full Core-9 range →', sl_create:'Create your own material list →', sl_gone:n => n === 1 ? '1 item in this list is no longer available and was left out.' : `${n} items in this list are no longer available and were left out.`, sl_bad_t:'This list could not be opened', sl_bad_p:'The link may be incomplete. Ask the sender to share it again.', sl_quick:'Go to Quick Order', sl_empty:'No items left in this list.', n_items:n => n === 1 ? '1 item' : `${n} items`, n_boxes:n => n === 1 ? '1 box' : `${n.toLocaleString('en-IN')} boxes`, n_pcs:n => n === 1 ? '1 piece' : `${n.toLocaleString('en-IN')} pieces`});
-Object.assign(T.hi, {sh_btn:'लिस्ट शेयर करें', sh_t:'अपनी लिस्ट शेयर करें', sh_sub:'अपनी सामान की लिस्ट किसी के भी साथ शेयर करें।', sh_name:'लिस्ट का नाम (ज़रूरी नहीं)', sh_name_ph:'जैसे किचन का काम', sh_p0:'बिना दाम', sh_p1:'दाम के साथ', sh_prev:'लिस्ट की झलक', sh_default:'सामान की लिस्ट', sh_more:n => `+ ${n} और`, sh_total:'अनुमानित कुल', sh_today:d => `${d} के दाम। बदल सकते हैं।`, sh_wa:'WhatsApp पर शेयर करें', sh_copy:'लिंक कॉपी करें', sh_pdf:'PDF सेव करें', sh_pdf_wait:'PDF बन रहा है…', sh_pdf_ok:'PDF सेव हो गया', sh_pdf_bad:'PDF नहीं बन सका। फिर से कोशिश करें।', sh_copied:'लिंक कॉपी हो गया', sh_manual:'कॉपी करने के लिए इस लिंक को दबाकर रखें', sl_eb:'शेयर की गई सामान की लिस्ट', sl_made:d => `${d} को बनी`, sl_sub:'कार्ट में डालने से पहले मात्रा देख लें।', sl_add:'मेरे कार्ट में डालें', sl_added:'आपके कार्ट में डाल दिया', sl_view:'कार्ट देखें →', sl_cont:'ख़रीदारी जारी रखें', sl_before:'यह लिस्ट आप इस फ़ोन पर पहले ही कार्ट में डाल चुके हैं।', sl_badq:'1 से 9,999 तक की पूरी संख्या लिखें।', p_miss:s => `साइज़ ${s} उपलब्ध नहीं है। कृपया कोई साइज़ चुनें।`, x_pcs:n => `× ${n.toLocaleString('en-IN')} पीस`, sl_has:n => `आपके कार्ट में पहले से ${n} आइटम हैं। ये उनमें जुड़ जाएँगे।`, sl_share:'आगे शेयर करें', sl_explore:'Core-9 की पूरी रेंज देखें →', sl_create:'अपनी सामान की लिस्ट बनाएँ →', sl_gone:n => `इस लिस्ट के ${n} आइटम अब उपलब्ध नहीं हैं, इसलिए छोड़ दिए गए।`, sl_bad_t:'यह लिस्ट खुल नहीं सकी', sl_bad_p:'लिंक अधूरा हो सकता है। भेजने वाले से दोबारा शेयर करने को कहें।', sl_quick:'क्विक ऑर्डर पर जाएँ', sl_empty:'इस लिस्ट में कोई आइटम नहीं बचा।', n_items:n => `${n} आइटम`, n_boxes:n => `${n.toLocaleString('en-IN')} बॉक्स`, n_pcs:n => `${n.toLocaleString('en-IN')} पीस`});
-Object.assign(T.gu, {sh_btn:'લિસ્ટ શેર કરો', sh_t:'તમારી લિસ્ટ શેર કરો', sh_sub:'તમારી સામાનની લિસ્ટ કોઈની પણ સાથે શેર કરો.', sh_name:'લિસ્ટનું નામ (જરૂરી નથી)', sh_name_ph:'દા.ત. કિચનનું કામ', sh_p0:'ભાવ વગર', sh_p1:'ભાવ સાથે', sh_prev:'લિસ્ટની ઝલક', sh_default:'સામાનની લિસ્ટ', sh_more:n => `+ ${n} વધુ`, sh_total:'અંદાજિત કુલ', sh_today:d => `${d} ના ભાવ. બદલાઈ શકે છે.`, sh_wa:'WhatsApp પર શેર કરો', sh_copy:'લિંક કોપી કરો', sh_pdf:'PDF સેવ કરો', sh_pdf_wait:'PDF બની રહી છે…', sh_pdf_ok:'PDF સેવ થઈ ગઈ', sh_pdf_bad:'PDF બની શકી નહીં. ફરી પ્રયત્ન કરો.', sh_copied:'લિંક કોપી થઈ ગઈ', sh_manual:'કોપી કરવા આ લિંક દબાવી રાખો', sl_eb:'શેર કરેલી સામાનની લિસ્ટ', sl_made:d => `${d} ના રોજ બની`, sl_sub:'કાર્ટમાં ઉમેરતા પહેલાં જથ્થો જોઈ લો.', sl_add:'મારા કાર્ટમાં ઉમેરો', sl_added:'તમારા કાર્ટમાં ઉમેર્યું', sl_view:'કાર્ટ જુઓ →', sl_cont:'ખરીદી ચાલુ રાખો', sl_before:'આ લિસ્ટ તમે આ ફોન પર પહેલેથી કાર્ટમાં ઉમેરી ચૂક્યા છો.', sl_badq:'1 થી 9,999 સુધીની પૂર્ણ સંખ્યા લખો.', p_miss:s => `સાઇઝ ${s} ઉપલબ્ધ નથી. કૃપા કરીને સાઇઝ પસંદ કરો.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} પીસ`, sl_has:n => `તમારા કાર્ટમાં પહેલેથી ${n} આઇટમ છે. આ તેમાં ઉમેરાશે.`, sl_share:'આગળ શેર કરો', sl_explore:'Core-9 ની આખી રેન્જ જુઓ →', sl_create:'તમારી પોતાની સામાનની લિસ્ટ બનાવો →', sl_gone:n => `આ લિસ્ટની ${n} આઇટમ હવે ઉપલબ્ધ નથી, તેથી છોડી દીધી.`, sl_bad_t:'આ લિસ્ટ ખૂલી શકી નહીં', sl_bad_p:'લિંક અધૂરી હોઈ શકે. મોકલનારને ફરી શેર કરવા કહો.', sl_quick:'ક્વિક ઓર્ડર પર જાઓ', sl_empty:'આ લિસ્ટમાં કોઈ આઇટમ બાકી નથી.', n_items:n => `${n} આઇટમ`, n_boxes:n => `${n.toLocaleString('en-IN')} બોક્સ`, n_pcs:n => `${n.toLocaleString('en-IN')} નંગ`});
+Object.assign(T.en, {sh_btn:'Share List', sh_t:'Share your list', sh_sub:'Share your material requirements with anyone.', sh_name:'List name (optional)', sh_name_ph:'e.g. Kitchen renovation', sh_p0:'Without prices', sh_p1:'With prices', sh_prev:'List preview', sh_default:'Material list', sh_more:n => `+ ${n} more`, sh_total:'Estimated total', sh_today:d => `Prices as of ${d}. Subject to change.`, sh_wa:'Share on WhatsApp', sh_copy:'Copy link', sh_pdf:'Save PDF', sh_pdf_wait:'Preparing PDF…', sh_pdf_ok:'PDF saved', sh_pdf_bad:'Could not make the PDF. Please try again.', sh_pdf_fail:'Could not make the PDF.', sh_retry:'Try again', sh_copied:'Link copied', sh_manual:'Press and hold to copy this link', sl_eb:'Shared Material List', sl_made:d => `Created ${d}`, sl_sub:'Check the quantities before adding to your cart.', sl_add:'Add to my cart', sl_added:'Added to your cart', sl_view:'View Cart →', sl_cont:'Continue shopping', sl_before:'You already added this list to your cart on this phone.', sl_badq:'Enter a whole number from 1 to 9,999.', p_miss:s => `Size ${s} is not available. Please choose a size.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} pcs`, sl_has:n => n === 1 ? 'Your cart already has 1 item. These will be added to it.' : `Your cart already has ${n} items. These will be added to them.`, sl_share:'Share again', sl_explore:'Explore the full Core-9 range →', sl_create:'Add more products →', sl_gone:n => n === 1 ? '1 item in this list is no longer available and was left out.' : `${n} items in this list are no longer available and were left out.`, sl_bad_t:'This list could not be opened', sl_bad_p:'The link may be incomplete. Ask the sender to share it again.', sl_quick:'Go to Quick Order', sl_empty:'No items left in this list.', n_items:n => n === 1 ? '1 item' : `${n} items`, n_boxes:n => n === 1 ? '1 box' : `${n.toLocaleString('en-IN')} boxes`, n_pcs:n => n === 1 ? '1 piece' : `${n.toLocaleString('en-IN')} pieces`});
+Object.assign(T.hi, {sh_btn:'लिस्ट शेयर करें', sh_t:'अपनी लिस्ट शेयर करें', sh_sub:'अपनी सामान की लिस्ट किसी के भी साथ शेयर करें।', sh_name:'लिस्ट का नाम (ज़रूरी नहीं)', sh_name_ph:'जैसे किचन का काम', sh_p0:'बिना दाम', sh_p1:'दाम के साथ', sh_prev:'लिस्ट की झलक', sh_default:'सामान की लिस्ट', sh_more:n => `+ ${n} और`, sh_total:'अनुमानित कुल', sh_today:d => `${d} के दाम। बदल सकते हैं।`, sh_wa:'WhatsApp पर शेयर करें', sh_copy:'लिंक कॉपी करें', sh_pdf:'PDF सेव करें', sh_pdf_wait:'PDF बन रहा है…', sh_pdf_ok:'PDF सेव हो गया', sh_pdf_bad:'PDF नहीं बन सका। फिर से कोशिश करें।', sh_pdf_fail:'PDF नहीं बन सका।', sh_retry:'फिर से कोशिश करें', sh_copied:'लिंक कॉपी हो गया', sh_manual:'कॉपी करने के लिए इस लिंक को दबाकर रखें', sl_eb:'शेयर की गई सामान की लिस्ट', sl_made:d => `${d} को बनी`, sl_sub:'कार्ट में डालने से पहले मात्रा देख लें।', sl_add:'मेरे कार्ट में डालें', sl_added:'आपके कार्ट में डाल दिया', sl_view:'कार्ट देखें →', sl_cont:'ख़रीदारी जारी रखें', sl_before:'यह लिस्ट आप इस फ़ोन पर पहले ही कार्ट में डाल चुके हैं।', sl_badq:'1 से 9,999 तक की पूरी संख्या लिखें।', p_miss:s => `साइज़ ${s} उपलब्ध नहीं है। कृपया कोई साइज़ चुनें।`, x_pcs:n => `× ${n.toLocaleString('en-IN')} पीस`, sl_has:n => `आपके कार्ट में पहले से ${n} आइटम हैं। ये उनमें जुड़ जाएँगे।`, sl_share:'आगे शेयर करें', sl_explore:'Core-9 की पूरी रेंज देखें →', sl_create:'और प्रोडक्ट जोड़ें →', sl_gone:n => `इस लिस्ट के ${n} आइटम अब उपलब्ध नहीं हैं, इसलिए छोड़ दिए गए।`, sl_bad_t:'यह लिस्ट खुल नहीं सकी', sl_bad_p:'लिंक अधूरा हो सकता है। भेजने वाले से दोबारा शेयर करने को कहें।', sl_quick:'क्विक ऑर्डर पर जाएँ', sl_empty:'इस लिस्ट में कोई आइटम नहीं बचा।', n_items:n => `${n} आइटम`, n_boxes:n => `${n.toLocaleString('en-IN')} बॉक्स`, n_pcs:n => `${n.toLocaleString('en-IN')} पीस`});
+Object.assign(T.gu, {sh_btn:'લિસ્ટ શેર કરો', sh_t:'તમારી લિસ્ટ શેર કરો', sh_sub:'તમારી સામાનની લિસ્ટ કોઈની પણ સાથે શેર કરો.', sh_name:'લિસ્ટનું નામ (જરૂરી નથી)', sh_name_ph:'દા.ત. કિચનનું કામ', sh_p0:'ભાવ વગર', sh_p1:'ભાવ સાથે', sh_prev:'લિસ્ટની ઝલક', sh_default:'સામાનની લિસ્ટ', sh_more:n => `+ ${n} વધુ`, sh_total:'અંદાજિત કુલ', sh_today:d => `${d} ના ભાવ. બદલાઈ શકે છે.`, sh_wa:'WhatsApp પર શેર કરો', sh_copy:'લિંક કોપી કરો', sh_pdf:'PDF સેવ કરો', sh_pdf_wait:'PDF બની રહી છે…', sh_pdf_ok:'PDF સેવ થઈ ગઈ', sh_pdf_bad:'PDF બની શકી નહીં. ફરી પ્રયત્ન કરો.', sh_pdf_fail:'PDF બની શકી નહીં.', sh_retry:'ફરી પ્રયત્ન કરો', sh_copied:'લિંક કોપી થઈ ગઈ', sh_manual:'કોપી કરવા આ લિંક દબાવી રાખો', sl_eb:'શેર કરેલી સામાનની લિસ્ટ', sl_made:d => `${d} ના રોજ બની`, sl_sub:'કાર્ટમાં ઉમેરતા પહેલાં જથ્થો જોઈ લો.', sl_add:'મારા કાર્ટમાં ઉમેરો', sl_added:'તમારા કાર્ટમાં ઉમેર્યું', sl_view:'કાર્ટ જુઓ →', sl_cont:'ખરીદી ચાલુ રાખો', sl_before:'આ લિસ્ટ તમે આ ફોન પર પહેલેથી કાર્ટમાં ઉમેરી ચૂક્યા છો.', sl_badq:'1 થી 9,999 સુધીની પૂર્ણ સંખ્યા લખો.', p_miss:s => `સાઇઝ ${s} ઉપલબ્ધ નથી. કૃપા કરીને સાઇઝ પસંદ કરો.`, x_pcs:n => `× ${n.toLocaleString('en-IN')} પીસ`, sl_has:n => `તમારા કાર્ટમાં પહેલેથી ${n} આઇટમ છે. આ તેમાં ઉમેરાશે.`, sl_share:'આગળ શેર કરો', sl_explore:'Core-9 ની આખી રેન્જ જુઓ →', sl_create:'વધુ પ્રોડક્ટ ઉમેરો →', sl_gone:n => `આ લિસ્ટની ${n} આઇટમ હવે ઉપલબ્ધ નથી, તેથી છોડી દીધી.`, sl_bad_t:'આ લિસ્ટ ખૂલી શકી નહીં', sl_bad_p:'લિંક અધૂરી હોઈ શકે. મોકલનારને ફરી શેર કરવા કહો.', sl_quick:'ક્વિક ઓર્ડર પર જાઓ', sl_empty:'આ લિસ્ટમાં કોઈ આઇટમ બાકી નથી.', n_items:n => `${n} આઇટમ`, n_boxes:n => `${n.toLocaleString('en-IN')} બોક્સ`, n_pcs:n => `${n.toLocaleString('en-IN')} નંગ`});
 
 const SLC = {'core9-csk':'c', 'core9-pan':'p', 'lhinge':'h', 'magnet-white':'w', 'magnet-ivory':'i', 'm5-ivory':'v', 'm5-brown':'b'}, SLP = Object.fromEntries(Object.entries(SLC).map(([k, v]) => [v, k]));
 const slKey = s => String(s).toLowerCase().replace(/×/g, 'x').replace(/\./g, 'p').replace(/[^a-z0-9]/g, '');
@@ -1988,7 +2052,7 @@ function slText(items, name, prices) {
   const F = T.en, show = items.length > 40 ? items.slice(0, 30) : items, day = slDateEn(slToday()), nm = String(name || '').trim().slice(0, 40);
   const lines = show.map((l, k) => { const p = byId[l.id], v = slVar(l); return `${k + 1}. ${p.n.en} · ${l.s}\n    ${v.box ? slPack(l, F) : `${l.qty.toLocaleString('en-IN')} pcs`}${prices ? ` — ${inr(v.p * l.qty)}` : ''}`; });
   if (show.length < items.length) lines.push(`+ ${items.length - show.length} more in the link`);
-  return ['CORE-9 | Material List', nm || null, day, '', ...lines, '', slCountText(items, F).replace(/ · /g, ' | '), prices ? `Estimated total: ${inr(slSum(items))} (prices as of ${day})` : null, '',
+  return ['CORE-9 | Material List', nm || null, day, '', ...lines, '', slCountText(items, F).replace(/ · /g, ' | '), prices ? `Estimated total: ${inr(slSum(items))}` : null, prices ? `Prices as of ${day}. Subject to change.` : null, '',
     'View, edit or order this list ↓', slUrl(items, name, prices), '', 'CORE-9 by Shah Enterprises', 'Perfection at the core.'].filter(x => x !== null).join('\n');
 }
 
@@ -2000,8 +2064,8 @@ function slRows(items, prices, max) {
     return `<div class="shw"><div><b>${esc(tr(p.n))} ${esc(l.s)}</b><small>${esc(slPack(l, slF()))}</small></div>${prices ? `<b class="shv">${inr(v.p * l.qty)}</b>` : ''}</div>`; }).join('')
     + (show.length < items.length ? `<div class="shw shm"><small>${esc(t('sh_more')(items.length - show.length))}</small></div>` : '');
 }
-const slFoot = (items, prices) => prices
-  ? `<div class="shtot"><span>${esc(t('sh_total'))}</span><b>${inr(slSum(items))}</b></div><small class="shnote">${esc(t('sh_today')(slDate(slToday())))}</small>`
+const slFoot = (items, prices, note = true) => prices
+  ? `<div class="shtot"><span>${esc(t('sh_total'))}</span><b>${inr(slSum(items))}</b></div>${note ? `<small class="shnote">${esc(t('sh_today')(slDate(slToday())))}</small>` : ''}`
   : `<small class="shnote">${esc(slCountText(items, slF()))}</small>`;
 function shSync() {   // the preview is exactly what leaves the phone
   const nm = SH.name.trim();
@@ -2033,6 +2097,9 @@ function shClose() {
 // the PDF is drawn page by page so no line is ever cut in half; it is in English like the WhatsApp text, so anyone it is forwarded to can read it
 function slPages(items, name, prices, date) {
   const first = 20, rest = 25, chunks = [items.slice(0, first)]; for (let k = first; k < items.length; k += rest) chunks.push(items.slice(k, k + rest));
+  if (chunks.length > 1) { const last = chunks[chunks.length - 1], prev = chunks[chunks.length - 2], room = prices ? (chunks.length === 2 ? 2 : 1) : 3, few = 6;   // room: extra rows a final page can take beside the total and still clear the footer
+    if (last.length <= room) { prev.push(...last); chunks.pop(); }
+    else if (last.length < few) last.unshift(...prev.splice(prev.length - (few - last.length))); }
   let n = 0; const dd = date || localDay().replace(/-/g, '');
   return chunks.map((ch, pg) => `<div class="lp"><div class="lph"><div><b>CORE-9</b><span>by Shah Enterprises</span></div><em>Material list</em></div>
     ${pg ? '' : `<h1>${esc(name || T.en.sh_default)}</h1><p class="lps">${esc(slDateEn(dd))} · ${esc(slCountText(items, T.en))}</p><p class="lpl"><span>View, edit or order this list online</span></p><div class="lpq"></div>`}
@@ -2041,11 +2108,14 @@ function slPages(items, name, prices, date) {
     ${pg === chunks.length - 1 && prices ? `<p class="lpt">Estimated total <b>${inr(slSum(items))}</b></p><p class="lpn">Prices as of ${esc(slDateEn(slToday()))}. Subject to change.</p>` : ''}
     <p class="lpf"><span>Core-9 by Shah Enterprises · Perfection at the core. · ${esc(SITE_URL.replace(/^https?:\/\//, ''))}</span><span>Page ${pg + 1} of ${chunks.length}</span></p></div>`);
 }
+let PDFBUSY = false;
 async function slPdf(btn, items, name, prices, date) {
-  if (!items.length || btn.disabled) return; const old = btn.innerHTML; btn.disabled = true; btn.textContent = t('sh_pdf_wait');
-  try { const pages = slPages(items, name, prices, date); window.__lastListPdf = await window.SHOP.listPdf(pages, `Core-9 list ${(name || 'Material list').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Material list'}.pdf`, slUrl(items, name, prices)); toast('✓ ' + t('sh_pdf_ok')); }
-  catch (e) { console.warn('pdf', e?.code || e?.message || e); if (e?.code !== 'declined') toast(t('sh_pdf_bad')); }
-  finally { btn.disabled = false; btn.innerHTML = old; }
+  if (!items.length || btn.disabled || PDFBUSY) return; PDFBUSY = true; const old = btn.innerHTML, msg = () => btn.parentElement && btn.parentElement.parentElement.querySelector('.pdfmsg'); btn.disabled = true; btn.textContent = t('sh_pdf_wait'); btn.setAttribute('aria-busy', 'true'); msg()?.remove();
+  try { const pages = slPages(items, name, prices, date), job = window.SHOP.listPdf(pages, `Core-9 list ${(name || 'Material list').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'Material list'}.pdf`, slUrl(items, name, prices));
+    window.__lastListPdf = await Promise.race([job, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 60000))]); toast('✓ ' + t('sh_pdf_ok')); }
+  catch (e) { console.warn('pdf', e?.code || e?.message || e); window.__lastListPdf = {status:'failed'};
+    if (e?.code !== 'declined' && btn.isConnected) { const m = document.createElement('p'); m.className = 'pdfmsg'; m.setAttribute('role', 'alert'); m.innerHTML = `<span>${esc(t('sh_pdf_fail'))}</span><button type="button" data-pdfretry>${esc(t('sh_retry'))}</button>`; btn.parentElement.after(m); m.querySelector('button').onclick = () => { m.remove(); btn.click(); }; } }
+  finally { PDFBUSY = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = old; }
 }
 function slRender() {
   const d = SL.data, box = $('#slBody'), lang = `<div class="sllang" role="group" aria-label="Language">${[['en', 'EN'], ['hi', 'हिं'], ['gu', 'ગુ']].map(([k, n]) => `<button type="button" data-sll="${k}" aria-pressed="${L === k}">${n}</button>`).join('')}</div>`;
@@ -2060,7 +2130,7 @@ function slRender() {
     <button type="button" class="btn gold slgo" id="slView">${esc(t('sl_view'))}</button><button type="button" class="slcont" id="slCont">${esc(t('sl_cont'))}</button>
     <div class="sh2"><button type="button" class="btn ghost" id="slShare">${esc(t('sl_share'))}</button><button type="button" class="btn ghost" id="slPdf">${esc(t('sh_pdf'))}</button></div>` : `
     ${rows}${d.gone ? `<p class="vosk">${esc(t('sl_gone')(d.gone))}</p>` : ''}
-    ${any ? `<div class="slf" id="slFt">${good.length ? slFoot(good, d.prices) : ''}</div>` : ''}
+    ${any ? `<div class="slf" id="slFt">${good.length ? slFoot(good, d.prices, !d.again) : ''}</div>` : ''}
     ${any && SL.seen ? `<p class="slhas">${esc(t('sl_before'))}</p>` : ''}
     ${any && cart.length ? `<p class="slhas">${esc(t('sl_has')(cart.length))}</p>` : ''}
     ${any ? `<button type="button" class="btn gold slgo" id="slAdd"${over || bad ? ' disabled' : ''}>${esc(t('sl_add'))}</button>
@@ -2072,7 +2142,7 @@ function slSync(row, l) {
   row.classList.toggle('bad', !!l.bad); set('.slerr', l.bad ? esc(t('sl_badq')) : ''); set('.slcap', cap ? esc(t('vo_cap')(c.qty, MAXQ - c.qty)) : '');
   if (d.prices) set('.slpx', l.bad ? '' : `${inr(v.p)} × ${l.qty} = <b>${inr(v.p * l.qty)}</b>`);
   const good = d.items.filter(x => !x.bad), bad = good.length < d.items.length, over = good.some(x => { const y = cart.find(z => z.id === x.id && z.s === x.s); return y && y.qty + x.qty > MAXQ; });
-  const ft = $('#slFt'); if (ft) ft.innerHTML = good.length ? slFoot(good, d.prices) : '';
+  const ft = $('#slFt'); if (ft) ft.innerHTML = good.length ? slFoot(good, d.prices, !d.again) : '';
   const a = $('#slAdd'); if (a) a.disabled = over || bad; for (const id of ['#slShare', '#slPdf']) { const b = $(id); if (b) b.disabled = bad; }
 }
 function slShow() { SL.open = true; const el = $('#sl'); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); SL.ov = document.body.style.overflow; document.body.style.overflow = 'hidden'; slRender(); }
@@ -2247,26 +2317,26 @@ $('#mbox').addEventListener('click', e => {
 $('#mbox').addEventListener('input', e => { if (e.target.id === 'ang') { $('#angOut').textContent = e.target.value + '°'; window.SE3D?.angle(+e.target.value); } });
 $('#mbox').addEventListener('input', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); cur.bad = n === null; cur.err = cur.bad ? t('sl_badq') : '';   // while typing: only checked
   $('#pErr').textContent = cur.err; e.target.closest('.acts').classList.toggle('bad', cur.bad); $('#pAdd').disabled = $('#pOrder').disabled = cur.bad || !!cur.miss; });
-$('#mbox').addEventListener('change', e => { if (e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); if (n !== null) cur.qty = n; });
+$('#mbox').addEventListener('change', e => { if (RESYNC || e.target.id !== 'pQty' || !cur) return; const n = qv(e.target.value, 1); if (n !== null) cur.qty = n; });
 
 // ---------- cart ----------
-const sumRows = tt => `<div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
+const sumRows = tt => `<div class="r cnt"><span>${esc(t('qo_items')(cart.length))}</span><span>${esc(unitsText(cart))}</span></div><div class="r"><span>${esc(t('subtotal'))}</span><span>${inr(tt.sub)}</span></div>
     <div class="r"><span>${esc(t('delivery'))}</span><span>${tt.ship ? inr(tt.ship) : esc(t('free'))}</span></div>
     ${minBar(tt.total)}
     <div class="r tot"><span>${esc(t('total'))}</span><span>${inr(tt.total)}</span></div>`;
 function renderCart() {
   qoSum();
-  if (dmode === 'details') { $('#cartCount').textContent = totals(cart).n; renderDetails(); return; }
+  if (dmode === 'details') { $('#cartCount').textContent = cart.length; renderDetails(); return; }
   $('#dTitle').textContent = t('your_cart');
   const tt = totals(cart);
-  $('#cartCount').textContent = tt.n;
-  $('#lines').innerHTML = cart.length ? cart.map((l, i) => {
+  $('#cartCount').textContent = cart.length;
+  $('#lines').innerHTML = (!storeOK ? `<div class="cnote" role="alert">${esc(t('cart_nosave'))}</div>` : '') + (cartNote ? `<div class="cnote" role="alert">${esc(t('cart_other'))}</div>` : '') + (cart.length ? cart.map((l, i) => {
     const p = byId[l.id], v = p.v.find(x => x.s === l.s), d = tier(l.qty);
     return `<div class="line"><div class="th">${imgTag(p.id, 0, '', tr(p.n))}</div>
       <div><b>${esc(tr(p.n))}</b><span class="m">${esc(l.s)} · ${inr(v.p)} / ${esc(unit(p, v))}</span>
       <div class="lrow"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><input data-ci="${i}" type="number" min="1" value="${l.qty}" aria-label="Quantity"><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><span class="lt">${inr(v.p * l.qty * (1 - d))}</span></div><small class="qerr" role="alert"></small>
       <button class="rm" data-rmi="${i}">${esc(t('remove'))}</button></div></div>`;
-  }).join('') : `<div class="empty" style="margin-top:20px"><h3 style="font-size:24px;margin-bottom:14px">${esc(t('empty'))}</h3><button class="btn" data-close data-goshop>${esc(t('see'))}</button></div>`;
+  }).join('') : `<div class="empty" style="margin-top:20px"><h3 style="font-size:24px;margin-bottom:14px">${esc(t('empty'))}</h3><button class="btn" data-close data-goshop>${esc(t('see'))}</button></div>`);
   $('#sum').innerHTML = cart.length ? `<div id="sumT">${sumRows(tt)}</div>
     <button class="btn wa${tt.total < MIN_ORDER ? ' low' : ''}" id="placeOrder" style="width:100%;min-height:64px;font-size:19px"><svg width="26" height="26"><use href="#i-wa"/></svg>${esc(t('place_order'))}</button>
     <button type="button" class="btn ghost shbtn" id="shOpen">${esc(t('sh_btn'))}</button>` : '';
@@ -2291,10 +2361,17 @@ $('#lines').addEventListener('click', e => {
 $('#lines').addEventListener('input', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const row = e.target.closest('.line'), n = qv(e.target.value, 1);   // while typing: only checked, never saved
   row.classList.toggle('bad', n === null); row.querySelector('.qerr').textContent = n === null ? t('sl_badq') : '';
   const bad = !!document.querySelector('#lines .line.bad'); $('#placeOrder').disabled = bad; const sh = $('#shOpen'); if (sh) sh.disabled = bad; });
-$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (i == null || dmode !== 'cart') return; const l = cart[+i], row = e.target.closest('.line'), n = qv(e.target.value, 1); if (n === null || !l) return;   // finished and valid: saved, and only the numbers are refreshed so Place order works on the first tap
-  l.qty = n; saveCart(); const v = byId[l.id].v.find(x => x.s === l.s), tt = totals(cart); row.querySelector('.lt').textContent = inr(v.p * n); $('#sumT').innerHTML = sumRows(tt); $('#cartCount').textContent = tt.n; $('#placeOrder').classList.toggle('low', tt.total < MIN_ORDER); qoSum(); });
+const pendDone = e => { const el = e.target; if (RESYNC || !el.dataset || !el.dataset.pend || (e.type === 'keydown' && e.key !== 'Enter')) return; const l = cart[+el.dataset.ci];
+  if (!l || el.value.trim() === String(l.qty)) { delete el.dataset.pend; return; }   // the text is the saved quantity: there is nothing to pass on
+  el.dispatchEvent(new Event('change', {bubbles:true})); };
+$('#lines').addEventListener('focusout', pendDone); $('#lines').addEventListener('keydown', pendDone);
+$('#lines').addEventListener('change', e => { const i = e.target.dataset.ci; if (RESYNC || i == null || dmode !== 'cart') return; delete e.target.dataset.pend; const l = cart[+i], row = e.target.closest('.line'), n = qv(e.target.value, 1); if (n === null || !l) return;   // finished and valid: saved, and only the numbers are refreshed so Place order works on the first tap
+  l.qty = n; saveCart(); const v = byId[l.id].v.find(x => x.s === l.s), tt = totals(cart); row.querySelector('.lt').textContent = inr(v.p * n); $('#sumT').innerHTML = sumRows(tt); $('#cartCount').textContent = cart.length; $('#placeOrder').classList.toggle('low', tt.total < MIN_ORDER); qoSum(); });
 $('#cartOpen').addEventListener('click', () => openCart());
-function openCart() { closeAll(); dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
+function openCart() { closeAll(); syncCart(); cartNote = false; dmode = 'cart'; buyNow = null; renderCart(); show('drawer'); }
+window.addEventListener('storage', e => { if (e.key === 'se-cart4' || e.key === null) syncCart(); if (e.key === 'se-last2') renderAgain(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCart(); });
+window.addEventListener('focus', () => syncCart()); window.addEventListener('pageshow', () => syncCart());
 
 // ---------- overlays ----------
 let lastFocus = null;
@@ -2354,9 +2431,10 @@ const SHOP = {addr:'Shop No. 5, Patel Nagar, M.G. Road, Kandivali (W), Mumbai 40
 const STATUSES = ['New', 'Confirmed', 'Ready', 'Delivered', 'Picked up', 'Cancelled'];
 const LOGO = '';
 const capCache = {};
+const HOSTED = (() => { try { return window.self !== window.top || /claude|anthropic/i.test(location.hostname); } catch (e) { return true; } })();   // the Claude preview shows the page inside a frame; the customer site is a page of its own and has no helpers to wait for
 function cap(name) {
   return capCache[name] || (capCache[name] = (async () => {
-    for (let i = 0; i < 20 && !window.claude?.use; i++) await new Promise(r => setTimeout(r, 250));
+    for (let i = 0; HOSTED && i < 20 && !window.claude?.use; i++) await new Promise(r => setTimeout(r, 250));
     if (!window.claude?.use) return null;
     try { return await Promise.race([window.claude.use(name), new Promise(r => setTimeout(() => r(null), 20000))]); } catch (e) { return null; }
   })());
@@ -2384,24 +2462,31 @@ function billData(o) {
   const ship = !items.length || o.d === 'P' || after >= FREE_SHIP ? 0 : SHIP;
   return {items, sub, disc, ship, total:after + ship};
 }
-function billHTML(o, b, pdf) {
-  const dt = new Date(o.t), m = String(o.m || '');
-  return `<div class="bill" id="billDoc">
-    <div class="bh"><div class="bb"><div><b class="wm">C${pdf ? 'O' : `<svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;margin:0 .065em -.055em .05em;flex:none" aria-hidden="true"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#201f1d"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#bn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg>`}RE-9<sup>TM</sup></b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
+const billTop = (o, pdf) => { const dt = new Date(o.t), m = String(o.m || ''); return `<div class="bh"><div class="bb"><div><b class="wm">C${pdf ? 'O' : `<svg viewBox="0 0 100 86.5" style="width:1em;height:.865em;display:block;margin:0 .065em -.055em .05em;flex:none" aria-hidden="true"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4e55"/><stop offset=".5" stop-color="#201f1d"/><stop offset="1" stop-color="#000"/></linearGradient></defs><path fill="url(#bn)" fill-rule="evenodd" d="M20 0H80L100 43.25 80 86.5H20L0 43.25zM50 19a31 24.25 0 1 0 0 48.5 31 24.25 0 0 0 0-48.5z"/></svg>`}RE-9<sup>TM</sup></b><span>by Shah Enterprises</span><em>Perfection at the core.</em></div></div>
       <div class="bt"><h2 style="font-size:22px">ORDER REQUEST</h2><div>Order no: <b>${esc(o.i)}</b></div><div>Date: <b>${dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'})}</b></div><div>Time: ${dt.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})}</div></div></div>
     <div class="from">${esc(SHOP.addr)}${SHOP.phone ? ' · Phone: ' + esc(SHOP.phone) : ''}${SHOP.gstin ? ' · GSTIN: ' + esc(SHOP.gstin) : ''}</div>
     <div class="parties">
       <div><small>BILL TO</small><b>${esc(o.n || '—')}</b><span>Mobile: +91 ${esc(m.slice(0, 5))} ${esc(m.slice(5))}</span>${o.s ? `<span>${esc(o.s)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</div>
       <div><small>ORDER</small><b>${o.d === 'P' ? 'Pickup from shop' : 'Home delivery'}</b><span>When: ${esc(o.w || 'As soon as possible')}</span><span>Ordered on WhatsApp${o.l && o.l !== 'en' ? ' · ' + ({hi:'Hindi', gu:'Gujarati'})[o.l] : ''}</span></div>
-    </div>
-    <table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
-    ${b.items.map((x, k) => `<tr><td>${k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Price today: ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}
-    </tbody></table>
-    <div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(Math.floor(b.total + 1e-9))}${Math.round(b.total * 100) % 100 ? ' and ' + words(Math.round(b.total * 100) % 100) + ' Paise' : ''} only</div>
+    </div>`; };
+const billRows = (items, from) => `<table class="items"><thead><tr><th>#</th><th>Item</th><th>Size</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${items.map((x, k) => `<tr><td>${from + k + 1}</td><td><b>${esc(x.name)}</b><small>${esc(x.unit)}</small>${x.warn ? `<small class="warn">Price today: ${inr(x.warn)}</small>` : ''}</td><td>${esc(x.size)}</td><td class="n">${x.q}</td><td class="n">${inr(x.rate)}</td><td class="n"><b>${inr(x.amt)}</b></td></tr>`).join('')}</tbody></table>`;
+const billEnd = b => `<div class="btot"><div class="words"><b>Amount in words</b>Rupees ${words(Math.floor(b.total + 1e-9))}${Math.round(b.total * 100) % 100 ? ' and ' + words(Math.round(b.total * 100) % 100) + ' Paise' : ''} only</div>
       <table class="tbl"><tr><td>Subtotal</td><td>${inr(b.sub)}</td></tr><tr><td>Delivery</td><td>${b.ship ? inr(b.ship) : 'Free'}</td></tr><tr class="gt"><td>Total</td><td>${inr(b.total)}</td></tr></table></div>
     <div class="sign"><div>Customer signature</div><div>For Shah Enterprises<br>Authorised signatory</div></div>
-    <div class="bfoot">Order request: becomes final when Shah Enterprises confirms it on WhatsApp · Prices include GST · <b>Thank you for choosing Core-9</b></div>
-  </div>`;
+    <div class="bfoot">Order request: becomes final when Shah Enterprises confirms it on WhatsApp · Prices include GST · <b>Thank you for choosing Core-9</b></div>`;
+function billHTML(o, b, pdf) { return `<div class="bill" id="billDoc">${billTop(o, pdf)}${billRows(b.items, 0)}${billEnd(b)}</div>`; }
+// The PDF is built one A4 page at a time from whole rows. Every page carries the order number, the column headings and its page number;
+// the totals, amount in words, signatures and confirmation line always sit together on the last page, with rows above them.
+function billPages(o, b) {
+  const cont = `<div class="bh bch"><div class="bb"><div><b class="wm">CORE-9<sup>TM</sup></b></div></div><div class="bt"><div><b>ORDER REQUEST</b> · continued</div><div>Order no: <b>${esc(o.i)}</b></div></div></div>`;
+  const page = (k, n, items, from, last) => `<div class="bill bpg">${k ? cont : billTop(o, true)}${billRows(items, from)}${last ? billEnd(b) : ''}<div class="bpn"><span>Order no: ${esc(o.i)}</span><span>Page ${k + 1} of ${n}</span></div></div>`;
+  const wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.innerHTML = page(0, 1, b.items, 0, true) + page(1, 1, b.items.slice(0, 1), 0, false); document.body.appendChild(wrap);
+  let rows, y1, y2, tail; try { const p0 = wrap.children[0], p1 = wrap.children[1]; p0.style.height = p1.style.height = 'auto'; const top = e => e.getBoundingClientRect().top, tb = p0.querySelector('tbody');
+    rows = [...tb.rows].map(r => r.getBoundingClientRect().height); y1 = top(tb) - top(p0); y2 = top(p1.querySelector('tbody')) - top(p1); tail = p0.querySelector('.bfoot').getBoundingClientRect().bottom - tb.getBoundingClientRect().bottom; } finally { wrap.remove(); }
+  const LIMIT = 1123 - 46, chunks = [[]]; let y = y1;   // 46 px at the foot of each page is kept for the page-number line
+  rows.forEach((h, i) => { let c = chunks[chunks.length - 1]; if (y + h > LIMIT && c.length) { c = []; chunks.push(c); y = y2; } c.push(i); y += h; });
+  if (y + tail > LIMIT) { const lastC = chunks[chunks.length - 1], moved = lastC.splice(Math.max(1, lastC.length - 3)); if (moved.length) chunks.push(moved); else chunks.push(lastC.splice(lastC.length - 1)); }   // the closing block goes over with the last rows, never alone
+  return chunks.filter(c => c.length).map((c, k, all) => page(k, all.length, c.map(i => b.items[i]), c[0], k === all.length - 1));
 }
 const adminOn = () => { closeAll(true); document.body.classList.add('adm'); window.scrollTo(0, 0); $('#admin').scrollTop = 0; };
 let curBill = null;
@@ -2420,8 +2505,9 @@ function showBill(code) {
       <a class="btn ghost" href="#orders"><svg width="22" height="22"><use href="#i-book"/></svg>Order book</a>
       <a class="btn ghost" href="#top">Shop</a></div>
       <div class="wrap st" id="bSt"></div></div>
-    <div class="paper"><div class="sc" id="sc">${billHTML(o, b)}</div></div>`;
-  fitBill(); saveOrder(o, b, code);
+    <div class="paper scr"><div class="sc" id="sc">${billHTML(o, b)}</div></div><div id="billPrint" aria-hidden="true"></div>`;
+  fitBill(); try { $('#billPrint').innerHTML = billPages(o, b).join(''); } catch (e) {}   // what the browser prints: the PDF's own pages
+  saveOrder(o, b, code);
 }
 function fitBill() {
   const sc = $('#sc'); if (!sc) return;
@@ -2458,7 +2544,8 @@ async function saveOrder(o, b, code) {
     if (box()) box().innerHTML = `<span class="tagno">The order book can’t be reached right now. The bill still works.</span>`;
   }
 }
-const loadJs = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+const jsLoads = {};
+const loadJs = src => jsLoads[src] || (jsLoads[src] = new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => { el.remove(); delete jsLoads[src]; rej(new Error('script')); }; document.head.appendChild(el); }));
 async function saveFile(name, data) {
   const dl = await cap('downloads');
   if (dl) return dl.save({filename:name, data});
@@ -2473,14 +2560,15 @@ async function billPdf() {
     await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
     await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     await document.fonts.ready;
-    const wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.innerHTML = billHTML(curBill.o, curBill.b, true); wrap.firstElementChild.removeAttribute('id'); document.body.appendChild(wrap);
-    let canvas;
-    try { canvas = await window.html2canvas(wrap.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false, width:794, windowWidth:1200, scrollX:0, scrollY:0}); } finally { wrap.remove(); }
-    if (!canvas.width || !canvas.height) throw new Error('empty canvas');
-    const pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', compress:true});
-    const w = 210, h = canvas.height * w / canvas.width, img = canvas.toDataURL('image/jpeg', .93);
-    for (let y = 0; y < h - .5; y += 297) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, w, h); }
-    window.__lastPdf = await saveFile(`Core-9 bill ${curBill.o.i}.pdf`, pdf.output('blob'));
+    const pages = billPages(curBill.o, curBill.b), pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', compress:true});
+    for (let k = 0; k < pages.length; k++) {
+      const wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.innerHTML = pages[k]; document.body.appendChild(wrap);
+      let canvas; try { canvas = await window.html2canvas(wrap.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false, width:794, windowWidth:1200, scrollX:0, scrollY:0}); } finally { wrap.remove(); }
+      if (!canvas.width || !canvas.height) throw new Error('empty canvas');
+      if (k) pdf.addPage(); pdf.addImage(canvas.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 210, 297);
+    }
+    const blob = pdf.output('blob'); window.__lastBillBlob = blob;
+    window.__lastPdf = {...await saveFile(`Core-9 bill ${curBill.o.i}.pdf`, blob), pages:pages.length};
     toast('Bill PDF ready to print');
   } catch (e) {
     console.warn('pdf', e?.code || e?.message || e);
